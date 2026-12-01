@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kartela elektronike | SPITALI GVM</title>
+<title>Kartela elektronike | Spitali GVM</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#071522;--panel:#0d2131;--panel2:#102b3e;--line:rgba(132,190,218,.18);--text:#edf8ff;--muted:#9bb5c5;--blue:#168bd1;--cyan:#18b9d2}
@@ -48,16 +48,16 @@ button{font-family:inherit}
 <body>
 <div class="layout">
 <aside class="sidebar">
-  <div class="brand"><strong>SPITALI GVM</strong><span>AMBULATORI GVM</span></div>
+  <div class="brand"><strong>Spitali GVM</strong><span>Group Vila Maria</span></div>
   <a class="nav" href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
   <a class="nav" href="patients.html"><span class="nav-icon">♙</span>Pacientët</a>
   <a class="nav active" href="patient-documents.html"><span class="nav-icon">▤</span>Kartelat &amp; Dokumente</a>
   <a class="nav" href="reports.html"><span class="nav-icon">▥</span>Raporte</a>
   <button class="nav" id="logoutButton" type="button"><span class="nav-icon">↪</span>Dil</button>
-  <div class="side-foot">SPITALI GVM<br>AMBULATORI GVM<br>Dokumentacioni mjekësor</div>
+  <div class="side-foot">Spitali GVM<br>Group Vila Maria<br>Dokumentacioni mjekësor</div>
 </aside>
 <main class="main">
-<header class="topbar"><div class="logo"><div class="logo-mark">✚</div><div><div class="hospital">SPITALI GVM</div><div class="ambulatory">AMBULATORI GVM</div></div></div><div id="today"></div></header>
+<header class="topbar"><div class="logo"><div class="logo-mark">✚</div><div><div class="hospital">Spitali GVM</div><div class="ambulatory">Group Vila Maria</div></div></div><div id="today"></div></header>
 <div class="content">
   <div class="heading"><div><h1>Kartela elektronike e pacientit</h1><p>Kërko pacientin dhe hap ose ngarko dokumentet e skanuara nga mjeku.</p></div><a class="back" href="dashboard.html">← Kthehu te Dashboard</a></div>
   <div id="message" class="message"></div>
@@ -289,7 +289,7 @@ async function loadVisits(){
    const w=window.open("","_blank","noopener");
    if(!w){showMessage("Lejo hapjen e dritares për printim.","err");return;}
    const rows=[["Data / Date",v.visit_date],["Mjeku / Physician",v.physician],["Ankesat / Complaints",v.complaints],["Anamneza / Medical History",v.medical_history],["Ekzaminimi / Physical Examination",v.physical_examination],["TA / Blood Pressure",v.blood_pressure],["Pulsi / Pulse",v.pulse],["Temperatura / Temperature",v.temperature],["SpO₂",v.spo2],["Pesha / Weight",v.weight],["Gjatësia / Height",v.height],["Diagnoza / Diagnosis",v.diagnosis],["Trajtimi dhe rekomandimet / Treatment and Recommendations",v.treatment_recommendations],["Çmimi / Price",v.price_eur==null?"":Number(v.price_eur).toFixed(2)+" EUR"],["Rikontrolli / Follow-up",v.follow_up]];
-   w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Medical Visit</title><style>body{font:14px Arial;padding:25px;color:#111}h1{font-size:20px}h2{font-size:16px;margin-top:4px}table{width:100%;border-collapse:collapse}td{border:1px solid #bbb;padding:9px;vertical-align:top;white-space:pre-wrap}td:first-child{width:32%;font-weight:bold}</style></head><body><h1>SPITALI GVM</h1><h2>Kartela e vizitës / Medical Visit</h2><p><b>Pacienti / Patient:</b> "+esc(currentPatient.full_name)+" · <b>Kartela / Card:</b> "+esc(currentPatient.card_number||"—")+"</p><table>"+rows.map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1]||"")+"</td></tr>").join("")+"</table><script>window.onload=()=>window.print()<\\/script></body></html>");
+   w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Medical Visit</title><style>body{font:14px Arial;padding:25px;color:#111}h1{font-size:20px}h2{font-size:16px;margin-top:4px}table{width:100%;border-collapse:collapse}td{border:1px solid #bbb;padding:9px;vertical-align:top;white-space:pre-wrap}td:first-child{width:32%;font-weight:bold}</style></head><body><h1 style="margin-bottom:2px">Spitali GVM</h1><div style="font-size:12px;margin-bottom:14px">Group Vila Maria</div><h2>Kartela e vizitës / Medical Visit</h2><p><b>Pacienti / Patient:</b> "+esc(currentPatient.full_name)+" · <b>Kartela / Card:</b> "+esc(currentPatient.card_number||"—")+"</p><table>"+rows.map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1]||"")+"</td></tr>").join("")+"</table><script>window.onload=()=>window.print()<\\/script></body></html>");
    w.document.close();
   });
  });
