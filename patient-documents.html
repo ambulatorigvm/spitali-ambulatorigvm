@@ -112,21 +112,13 @@ button{font-family:inherit}
           <div class="visit-field"><label for="visitDate">Data / Date</label><input id="visitDate" type="date" required></div>
           <div class="visit-field"><label>Mjeku / Physician</label><div class="doctor-signature"><strong>Prof. Dr. Kenan Bayrakci</strong><span>Ortoped Traumatolog</span></div><input id="visitDoctor" type="hidden" value="Prof. Dr. Kenan Bayrakci — Ortoped Traumatolog"></div>
           <div class="visit-field full"><label for="visitComplaints">Ankesat / Complaints</label><textarea id="visitComplaints" placeholder="Shkruani ankesat e pacientit / Enter the patient's complaints"></textarea></div>
-          <div class="visit-field full"><label for="visitHistory">Anamneza / Medical History</label><textarea id="visitHistory" placeholder="Anamneza / Medical history"></textarea></div>
           <div class="visit-field full"><label for="visitExamination">Ekzaminimi objektiv / Physical Examination</label><textarea id="visitExamination" placeholder="Gjetjet e ekzaminimit / Examination findings"></textarea></div>
-          <div class="visit-field"><label for="visitBP">TA / Blood Pressure</label><input id="visitBP" type="text" placeholder="p.sh. 120/80 mmHg"></div>
-          <div class="visit-field"><label for="visitPulse">Pulsi / Pulse (bpm)</label><input id="visitPulse" type="number" min="0"></div>
-          <div class="visit-field"><label for="visitTemp">Temperatura / Temperature (°C)</label><input id="visitTemp" type="number" step="0.1"></div>
-          <div class="visit-field"><label for="visitSpo2">SpO₂ (%)</label><input id="visitSpo2" type="number" min="0" max="100"></div>
-          <div class="visit-field"><label for="visitWeight">Pesha / Weight (kg)</label><input id="visitWeight" type="number" step="0.1" min="0"></div>
-          <div class="visit-field"><label for="visitHeight">Gjatësia / Height (cm)</label><input id="visitHeight" type="number" step="0.1" min="0"></div>
           <div class="visit-field full"><label for="visitDiagnosis">Diagnoza / Diagnosis</label><textarea id="visitDiagnosis" placeholder="Diagnoza / Diagnosis"></textarea></div>
           <div class="visit-field full"><label for="visitPlan">Trajtimi dhe rekomandimet / Treatment and Recommendations</label><textarea id="visitPlan" placeholder="Trajtimi, medikamentet dhe rekomandimet / Treatment, medication and recommendations"></textarea></div>
           <div class="visit-field full">
-            <label for="visitPrice">Çmimi i vizitës / Visit Price</label>
+            <label for="visitPrice">Çmimi / Price</label>
             <div class="price-row"><input id="visitPrice" type="number" step="0.01" min="0" placeholder="Shëno shumën / Enter amount"><div class="currency">EUR (€)</div></div>
           </div>
-          <div class="visit-field full"><label for="visitFollowup">Rikontrolli / Follow-up</label><input id="visitFollowup" type="text" placeholder="Data ose udhëzimi / Date or instruction"></div>
         </div>
         <div class="visit-actions">
           <button class="primary" id="saveVisitButton" type="submit">💾 Ruaj vizitën / Save Visit</button>
@@ -248,7 +240,7 @@ async function loadDocuments(){
 }
 function formatSize(bytes){const n=Number(bytes||0);if(n<1024)return n+" B";if(n<1024*1024)return (n/1024).toFixed(1)+" KB";return (n/1024/1024).toFixed(1)+" MB";}
 
-const visitFields=["visitDate","visitDoctor","visitComplaints","visitHistory","visitExamination","visitBP","visitPulse","visitTemp","visitSpo2","visitWeight","visitHeight","visitDiagnosis","visitPlan","visitPrice","visitFollowup"];
+const visitFields=["visitDate","visitDoctor","visitComplaints","visitExamination","visitDiagnosis","visitPlan","visitPrice"];
 function resetVisitForm(){
  $("visitForm").reset();
  $("visitDoctor").value="Prof. Dr. Kenan Bayrakci — Ortoped Traumatolog";
@@ -263,18 +255,10 @@ function visitPayload(){
   visit_date:$("visitDate").value,
   physician:$("visitDoctor").value.trim()||null,
   complaints:$("visitComplaints").value.trim()||null,
-  medical_history:$("visitHistory").value.trim()||null,
   physical_examination:$("visitExamination").value.trim()||null,
-  blood_pressure:$("visitBP").value.trim()||null,
-  pulse:$("visitPulse").value||null,
-  temperature:$("visitTemp").value||null,
-  spo2:$("visitSpo2").value||null,
-  weight:$("visitWeight").value||null,
-  height:$("visitHeight").value||null,
   diagnosis:$("visitDiagnosis").value.trim()||null,
   treatment_recommendations:$("visitPlan").value.trim()||null,
   price_eur:$("visitPrice").value===""?null:Number($("visitPrice").value),
-  follow_up:$("visitFollowup").value.trim()||null
  };
 }
 $("visitForm").addEventListener("submit",async e=>{
@@ -305,7 +289,7 @@ async function loadVisits(){
  box.querySelectorAll(".visit-record").forEach((el,i)=>{
   const v=visits[i];
   el.querySelector(".edit-visit").addEventListener("click",()=>{
-   const map={visitDate:"visit_date",visitDoctor:"physician",visitComplaints:"complaints",visitHistory:"medical_history",visitExamination:"physical_examination",visitBP:"blood_pressure",visitPulse:"pulse",visitTemp:"temperature",visitSpo2:"spo2",visitWeight:"weight",visitHeight:"height",visitDiagnosis:"diagnosis",visitPlan:"treatment_recommendations",visitPrice:"price_eur",visitFollowup:"follow_up"};
+   const map={visitDate:"visit_date",visitDoctor:"physician",visitComplaints:"complaints",visitExamination:"physical_examination",visitDiagnosis:"diagnosis",visitPlan:"treatment_recommendations",visitPrice:"price_eur",};
    Object.entries(map).forEach(([field,key])=>$(field).value=v[key]??"");
    $("visitDoctor").value="Prof. Dr. Kenan Bayrakci — Ortoped Traumatolog";
    $("saveVisitButton").dataset.editId=v.id;showMessage("Vizita u hap për editim. / Visit opened for editing.");
@@ -314,7 +298,7 @@ async function loadVisits(){
   el.querySelector(".print-visit").addEventListener("click",()=>{
    const w=window.open("","_blank","noopener");
    if(!w){showMessage("Lejo hapjen e dritares për printim.","err");return;}
-   const rows=[["Data / Date",v.visit_date],["Mjeku / Physician",v.physician],["Ankesat / Complaints",v.complaints],["Anamneza / Medical History",v.medical_history],["Ekzaminimi / Physical Examination",v.physical_examination],["TA / Blood Pressure",v.blood_pressure],["Pulsi / Pulse",v.pulse],["Temperatura / Temperature",v.temperature],["SpO₂",v.spo2],["Pesha / Weight",v.weight],["Gjatësia / Height",v.height],["Diagnoza / Diagnosis",v.diagnosis],["Trajtimi dhe rekomandimet / Treatment and Recommendations",v.treatment_recommendations],["Çmimi / Price",v.price_eur==null?"":Number(v.price_eur).toFixed(2)+" EUR"],["Rikontrolli / Follow-up",v.follow_up]];
+   const rows=[["Data / Date",v.visit_date],["Mjeku / Physician",v.physician],["Ankesat / Complaints",v.complaints],["Ekzaminimi / Physical Examination",v.physical_examination],["Diagnoza / Diagnosis",v.diagnosis],["Trajtimi dhe rekomandimet / Treatment and Recommendations",v.treatment_recommendations],["Çmimi / Price",v.price_eur==null?"":Number(v.price_eur).toFixed(2)+" EUR"]];
    w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Medical Visit</title><style>body{font:14px Arial;padding:25px;color:#111}h1{font-size:20px}h2{font-size:16px;margin-top:4px}table{width:100%;border-collapse:collapse}td{border:1px solid #bbb;padding:9px;vertical-align:top;white-space:pre-wrap}td:first-child{width:32%;font-weight:bold}</style></head><body><h1 style='margin-bottom:2px'>Spitali GVM</h1><div style='font-size:12px;margin-bottom:14px'>Group Vila Maria</div><h2>Kartela e vizitës / Medical Visit</h2><p><b>Pacienti / Patient:</b> "+esc(currentPatient.full_name)+" · <b>Kartela / Card:</b> "+esc(currentPatient.card_number||"—")+"</p><table>"+rows.map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1]||"")+"</td></tr>").join("")+"</table><script>window.onload=()=>window.print()<\\/script></body></html>");
    w.document.close();
   });
