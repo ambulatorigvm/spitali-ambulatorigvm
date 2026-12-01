@@ -24,6 +24,25 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 10%,rgba
 .empty,.loading{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.message{display:none;padding:13px 15px;border-radius:10px;margin-bottom:15px;font-size:13px;font-weight:700}.message.show{display:block}.message.ok{background:rgba(45,181,111,.13);color:#80e2ad;border:1px solid rgba(90,218,145,.28)}.message.err{background:rgba(225,70,83,.13);color:#ff9ca4;border:1px solid rgba(225,70,83,.28)}
 button{font-family:inherit}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:10px;display:grid;grid-template-columns:repeat(3,1fr)}.brand,.side-foot{display:none}.nav{justify-content:center;padding:10px 6px;font-size:12px;gap:5px}.topbar{padding:14px 15px}.content{padding:18px 12px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:25px}.back{width:100%;text-align:center}.card-body{padding:15px}.upload-grid{grid-template-columns:1fr}.primary{width:100%}.doc{align-items:flex-start;flex-wrap:wrap}.doc-actions{width:100%;justify-content:flex-end}.selected-patient{align-items:flex-start;flex-direction:column}.change-patient{width:100%}}
+
+.visit-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.visit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.visit-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.visit-field.full{grid-column:1/-1}
+.visit-field label{font-size:13px;font-weight:800;color:#b7d0dd;line-height:1.45}
+.visit-field input,.visit-field textarea,.visit-field select{width:100%;background:#081a29;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px inherit;min-width:0}
+.visit-field textarea{min-height:100px;resize:vertical;line-height:1.5}
+.visit-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.secondary{width:auto;height:auto;padding:12px 16px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:10px;color:#d8edf5;font-weight:800;cursor:pointer}
+.visit-record{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(6,22,34,.55);margin-bottom:10px}
+.visit-record h3{margin:0 0 7px;font-size:15px}
+.visit-record .visit-preview{color:var(--muted);font-size:13px;white-space:pre-wrap;line-height:1.5}
+.visit-record .doc-actions{margin-top:12px}
+.price-row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:end}
+.price-row .currency{background:#081a29;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-weight:800;text-align:center}
+@media(max-width:800px){.visit-grid{grid-template-columns:1fr}.price-row{grid-template-columns:1fr 90px}}
+@media print{body{background:white!important;color:#111!important}.sidebar,.topbar,.heading,.card:not(#visitFormCard),#visitHistoryCard,.visit-actions,.message{display:none!important}.layout{display:block}.content{padding:0;max-width:none}.card{background:white!important;border:0!important;box-shadow:none!important}.card-head,.card-body{padding:8px 0!important;border:0!important}.visit-field label{color:#111!important}.visit-field input,.visit-field textarea{background:white!important;color:#111!important;border:1px solid #777!important}.visit-field textarea{min-height:70px}.visit-field.full{break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -65,6 +84,47 @@ button{font-family:inherit}
       <div class="note">Maksimumi 20 MB për dokument. Dokumentet ruhen në arkiv privat dhe hapen vetëm pas hyrjes në sistem.</div>
     </div>
   </section>
+
+  <section class="card" id="visitFormCard" hidden>
+    <div class="card-head"><h2>③ Vizita mjekësore / Medical Visit</h2><p>Formular elektronik për plotësimin dhe ruajtjen e vizitës në kartelën e pacientit.</p></div>
+    <div class="card-body">
+      <form id="visitForm">
+        <div class="visit-grid">
+          <div class="visit-field"><label for="visitDate">Data / Date</label><input id="visitDate" type="date" required></div>
+          <div class="visit-field"><label for="visitDoctor">Mjeku / Physician</label><input id="visitDoctor" type="text" autocomplete="name"></div>
+          <div class="visit-field full"><label for="visitComplaints">Ankesat / Complaints</label><textarea id="visitComplaints" placeholder="Shkruani ankesat e pacientit / Enter the patient's complaints"></textarea></div>
+          <div class="visit-field full"><label for="visitHistory">Anamneza / Medical History</label><textarea id="visitHistory" placeholder="Anamneza / Medical history"></textarea></div>
+          <div class="visit-field full"><label for="visitExamination">Ekzaminimi objektiv / Physical Examination</label><textarea id="visitExamination" placeholder="Gjetjet e ekzaminimit / Examination findings"></textarea></div>
+          <div class="visit-field"><label for="visitBP">TA / Blood Pressure</label><input id="visitBP" type="text" placeholder="p.sh. 120/80 mmHg"></div>
+          <div class="visit-field"><label for="visitPulse">Pulsi / Pulse (bpm)</label><input id="visitPulse" type="number" min="0"></div>
+          <div class="visit-field"><label for="visitTemp">Temperatura / Temperature (°C)</label><input id="visitTemp" type="number" step="0.1"></div>
+          <div class="visit-field"><label for="visitSpo2">SpO₂ (%)</label><input id="visitSpo2" type="number" min="0" max="100"></div>
+          <div class="visit-field"><label for="visitWeight">Pesha / Weight (kg)</label><input id="visitWeight" type="number" step="0.1" min="0"></div>
+          <div class="visit-field"><label for="visitHeight">Gjatësia / Height (cm)</label><input id="visitHeight" type="number" step="0.1" min="0"></div>
+          <div class="visit-field full"><label for="visitDiagnosis">Diagnoza / Diagnosis</label><textarea id="visitDiagnosis" placeholder="Diagnoza / Diagnosis"></textarea></div>
+          <div class="visit-field full"><label for="visitPlan">Trajtimi dhe rekomandimet / Treatment and Recommendations</label><textarea id="visitPlan" placeholder="Trajtimi, medikamentet dhe rekomandimet / Treatment, medication and recommendations"></textarea></div>
+          <div class="visit-field full">
+            <label for="visitPrice">Çmimi i vizitës / Visit Price</label>
+            <div class="price-row"><input id="visitPrice" type="number" step="0.01" min="0" placeholder="Shëno shumën / Enter amount"><div class="currency">EUR (€)</div></div>
+          </div>
+          <div class="visit-field full"><label for="visitFollowup">Rikontrolli / Follow-up</label><input id="visitFollowup" type="text" placeholder="Data ose udhëzimi / Date or instruction"></div>
+        </div>
+        <div class="visit-actions">
+          <button class="primary" id="saveVisitButton" type="submit">💾 Ruaj vizitën / Save Visit</button>
+          <button class="secondary" id="newVisitButton" type="button">＋ Vizitë e re / New Visit</button>
+          <button class="secondary" id="printVisitButton" type="button">⎙ Printo / Print</button>
+        </div>
+        <div class="note">Formulari ruhet në kartelën elektronike të pacientit. Çmimi regjistrohet në euro.</div>
+      </form>
+    </div>
+  </section>
+  <section class="card" id="visitHistoryCard" hidden>
+    <div class="card-body">
+      <div class="docs-head"><h2>④ Historiku i vizitave / Visit History</h2><span id="visitCount" class="patient-meta"></span></div>
+      <div id="visitList" class="doc-list"><div class="loading">Zgjidh pacientin për të parë vizitat.</div></div>
+    </div>
+  </section>
+
   <section class="card" id="documentsCard" hidden>
     <div class="card-body">
       <div class="docs-head"><h2>③ Dokumentet e pacientit</h2><span id="docCount" class="patient-meta"></span></div>
@@ -95,13 +155,13 @@ function setPatient(p){
  $("selectedPatient").classList.add("show");
  $("selectedName").textContent=p.full_name||"Pacient";
  $("selectedMeta").textContent="Nr. i kartelës: "+(p.card_number||"—");
- $("uploadCard").hidden=false;$("documentsCard").hidden=false;
+ $("uploadCard").hidden=false;$("documentsCard").hidden=false;$("visitFormCard").hidden=false;$("visitHistoryCard").hidden=false;
  $("uploadButton").disabled=!$("scanFile").files.length;
- loadDocuments();
+ loadDocuments();loadVisits();resetVisitForm();
 }
 function resetPatient(){
  currentPatient=null;$("searchArea").style.display="block";$("selectedPatient").classList.remove("show");
- $("uploadCard").hidden=true;$("documentsCard").hidden=true;$("patientSearch").value="";$("patientResults").innerHTML="";$("scanFile").value="";clearMessage();
+ $("uploadCard").hidden=true;$("documentsCard").hidden=true;$("visitFormCard").hidden=true;$("visitHistoryCard").hidden=true;$("patientSearch").value="";$("patientResults").innerHTML="";$("scanFile").value="";clearMessage();
 }
 function renderPatients(list){
  const box=$("patientResults");
@@ -163,6 +223,78 @@ async function loadDocuments(){
  });
 }
 function formatSize(bytes){const n=Number(bytes||0);if(n<1024)return n+" B";if(n<1024*1024)return (n/1024).toFixed(1)+" KB";return (n/1024/1024).toFixed(1)+" MB";}
+
+const visitFields=["visitDate","visitDoctor","visitComplaints","visitHistory","visitExamination","visitBP","visitPulse","visitTemp","visitSpo2","visitWeight","visitHeight","visitDiagnosis","visitPlan","visitPrice","visitFollowup"];
+function resetVisitForm(){
+ $("visitForm").reset();
+ $("visitDate").value=new Date().toISOString().slice(0,10);
+ $("saveVisitButton").dataset.editId="";
+}
+function visitPayload(){
+ return {
+  patient_card_id:String(currentPatient.id),
+  patient_name:currentPatient.full_name,
+  card_number:currentPatient.card_number||null,
+  visit_date:$("visitDate").value,
+  physician:$("visitDoctor").value.trim()||null,
+  complaints:$("visitComplaints").value.trim()||null,
+  medical_history:$("visitHistory").value.trim()||null,
+  physical_examination:$("visitExamination").value.trim()||null,
+  blood_pressure:$("visitBP").value.trim()||null,
+  pulse:$("visitPulse").value||null,
+  temperature:$("visitTemp").value||null,
+  spo2:$("visitSpo2").value||null,
+  weight:$("visitWeight").value||null,
+  height:$("visitHeight").value||null,
+  diagnosis:$("visitDiagnosis").value.trim()||null,
+  treatment_recommendations:$("visitPlan").value.trim()||null,
+  price_eur:$("visitPrice").value===""?null:Number($("visitPrice").value),
+  follow_up:$("visitFollowup").value.trim()||null
+ };
+}
+$("visitForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearMessage();if(!currentPatient)return;
+ const button=$("saveVisitButton"),editId=button.dataset.editId;
+ button.disabled=true;button.textContent="Po ruhet... / Saving...";
+ try{
+  const payload=visitPayload();
+  let result;
+  if(editId)result=await db.from("patient_visits").update(payload).eq("id",editId);
+  else result=await db.from("patient_visits").insert(payload);
+  if(result.error)throw result.error;
+  showMessage(editId?"Vizita u përditësua. / Visit updated.":"Vizita u ruajt. / Visit saved.");
+  resetVisitForm();await loadVisits();
+ }catch(error){showMessage("Ruajtja dështoi: "+(error.message||String(error))+". Kontrollo tabelën patient_visits dhe RLS.","err");}
+ finally{button.disabled=false;button.textContent="💾 Ruaj vizitën / Save Visit";}
+});
+$("newVisitButton").addEventListener("click",()=>{resetVisitForm();clearMessage();});
+$("printVisitButton").addEventListener("click",()=>window.print());
+async function loadVisits(){
+ if(!currentPatient)return;
+ const box=$("visitList");box.innerHTML='<div class="loading">Po ngarkohen vizitat...</div>';
+ const result=await db.from("patient_visits").select("*").eq("patient_card_id",String(currentPatient.id)).order("visit_date",{ascending:false}).order("created_at",{ascending:false});
+ if(result.error){box.innerHTML='<div class="empty">Nuk u ngarkuan vizitat. Kontrollo tabelën patient_visits.</div>';return;}
+ const visits=result.data||[];$("visitCount").textContent=visits.length+" vizitë(a)";
+ if(!visits.length){box.innerHTML='<div class="empty">Nuk ka ende vizita të regjistruara. Plotëso formularin e mësipërm.</div>';return;}
+ box.innerHTML=visits.map(v=>`<article class="visit-record" data-visit="${esc(v.id)}"><h3>${esc(v.visit_date||"—")} · ${esc(v.physician||"Mjeku / Physician")}</h3><div class="visit-preview"><strong>Complaints:</strong> ${esc(v.complaints||"—")}<br><strong>Diagnosis:</strong> ${esc(v.diagnosis||"—")}<br><strong>Treatment &amp; Recommendations:</strong> ${esc(v.treatment_recommendations||"—")}<br><strong>Price:</strong> ${v.price_eur==null?"—":esc(Number(v.price_eur).toFixed(2)+" €")}</div><div class="doc-actions"><button type="button" class="edit-visit">Hap / Edit</button><button type="button" class="print-visit">Printo</button></div></article>`).join("");
+ box.querySelectorAll(".visit-record").forEach((el,i)=>{
+  const v=visits[i];
+  el.querySelector(".edit-visit").addEventListener("click",()=>{
+   const map={visitDate:"visit_date",visitDoctor:"physician",visitComplaints:"complaints",visitHistory:"medical_history",visitExamination:"physical_examination",visitBP:"blood_pressure",visitPulse:"pulse",visitTemp:"temperature",visitSpo2:"spo2",visitWeight:"weight",visitHeight:"height",visitDiagnosis:"diagnosis",visitPlan:"treatment_recommendations",visitPrice:"price_eur",visitFollowup:"follow_up"};
+   Object.entries(map).forEach(([field,key])=>$(field).value=v[key]??"");
+   $("saveVisitButton").dataset.editId=v.id;showMessage("Vizita u hap për editim. / Visit opened for editing.");
+   $("visitFormCard").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  el.querySelector(".print-visit").addEventListener("click",()=>{
+   const w=window.open("","_blank","noopener");
+   if(!w){showMessage("Lejo hapjen e dritares për printim.","err");return;}
+   const rows=[["Data / Date",v.visit_date],["Mjeku / Physician",v.physician],["Ankesat / Complaints",v.complaints],["Anamneza / Medical History",v.medical_history],["Ekzaminimi / Physical Examination",v.physical_examination],["TA / Blood Pressure",v.blood_pressure],["Pulsi / Pulse",v.pulse],["Temperatura / Temperature",v.temperature],["SpO₂",v.spo2],["Pesha / Weight",v.weight],["Gjatësia / Height",v.height],["Diagnoza / Diagnosis",v.diagnosis],["Trajtimi dhe rekomandimet / Treatment and Recommendations",v.treatment_recommendations],["Çmimi / Price",v.price_eur==null?"":Number(v.price_eur).toFixed(2)+" EUR"],["Rikontrolli / Follow-up",v.follow_up]];
+   w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Medical Visit</title><style>body{font:14px Arial;padding:25px;color:#111}h1{font-size:20px}h2{font-size:16px;margin-top:4px}table{width:100%;border-collapse:collapse}td{border:1px solid #bbb;padding:9px;vertical-align:top;white-space:pre-wrap}td:first-child{width:32%;font-weight:bold}</style></head><body><h1>SPITALI GVM</h1><h2>Kartela e vizitës / Medical Visit</h2><p><b>Pacienti / Patient:</b> "+esc(currentPatient.full_name)+" · <b>Kartela / Card:</b> "+esc(currentPatient.card_number||"—")+"</p><table>"+rows.map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1]||"")+"</td></tr>").join("")+"</table><script>window.onload=()=>window.print()<\\/script></body></html>");
+   w.document.close();
+  });
+ });
+}
+
 $("logoutButton").addEventListener("click",async()=>{const r=await db.auth.signOut();if(r.error){showMessage("Dalja dështoi: "+r.error.message,"err");return;}location.href="index.html";});
 async function init(){
  try{
