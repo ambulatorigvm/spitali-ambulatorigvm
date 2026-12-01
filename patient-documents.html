@@ -41,8 +41,14 @@ button{font-family:inherit}
 .price-row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:end}
 .price-row .currency{background:#081a29;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-weight:800;text-align:center}
 @media(max-width:800px){.visit-grid{grid-template-columns:1fr}.price-row{grid-template-columns:1fr 90px}}
+
+.recheck-note-area{width:100%;min-height:220px;background:#081a29;color:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font:15px inherit;line-height:1.6;resize:vertical}
+.recheck-date{max-width:260px;background:#081a29;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px inherit}
+.recheck-record{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(6,22,34,.55);margin-bottom:10px}
+.recheck-record h3{margin:0 0 8px;font-size:15px}.recheck-record p{white-space:pre-wrap;color:var(--muted);line-height:1.6;margin:0}
 @media print{body{background:white!important;color:#111!important}.sidebar,.topbar,.heading,.card:not(#visitFormCard),#visitHistoryCard,.visit-actions,.message{display:none!important}.layout{display:block}.content{padding:0;max-width:none}.card{background:white!important;border:0!important;box-shadow:none!important}.card-head,.card-body{padding:8px 0!important;border:0!important}.visit-field label{color:#111!important}.visit-field input,.visit-field textarea{background:white!important;color:#111!important;border:1px solid #777!important}.visit-field textarea{min-height:70px}.visit-field.full{break-inside:avoid}}
 
+.doctor-signature{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid #d8dee8;border-radius:10px;background:#f8fafc;color:#1f2937}.doctor-signature strong{font-size:15px}.doctor-signature span{font-size:13px;color:#64748b}
 </style>
 </head>
 <body>
@@ -85,13 +91,26 @@ button{font-family:inherit}
     </div>
   </section>
 
+  <section class="card" id="recheckNotesCard" hidden>
+    <div class="card-head"><h2>③ Rikontrolli — Shënimet e mjekut</h2><p>Vetëm data e rikontrollit dhe hapësirë për shënimet e mjekut. Formulari klinik nuk hapet.</p></div>
+    <div class="card-body">
+      <form id="recheckNotesForm">
+        <div class="visit-field" style="margin-bottom:14px"><label for="recheckDate">Data e rikontrollit</label><input class="recheck-date" id="recheckDate" type="date" required></div>
+        <div class="visit-field"><label for="recheckDoctorNotes">Shënimet e mjekut</label><textarea class="recheck-note-area" id="recheckDoctorNotes" placeholder="Shkruani shënimet e mjekut për rikontrollin..."></textarea></div>
+        <div class="visit-actions"><button class="primary" id="saveRecheckNotes" type="submit">💾 Ruaj shënimet</button><button class="secondary" id="printRecheckNotes" type="button">⎙ Printo</button></div>
+      </form>
+      <div class="docs-head" style="margin-top:24px"><h2>Historiku i rikontrolleve</h2><span id="recheckNotesCount" class="patient-meta"></span></div>
+      <div id="recheckNotesList" class="doc-list"><div class="loading">Shënimet e rikontrollit do të shfaqen këtu.</div></div>
+    </div>
+  </section>
+
   <section class="card" id="visitFormCard" hidden>
     <div class="card-head"><h2>③ Vizita mjekësore / Medical Visit</h2><p>Formular elektronik për plotësimin dhe ruajtjen e vizitës në kartelën e pacientit.</p></div>
     <div class="card-body">
       <form id="visitForm">
         <div class="visit-grid">
           <div class="visit-field"><label for="visitDate">Data / Date</label><input id="visitDate" type="date" required></div>
-          <div class="visit-field"><label for="visitDoctor">Mjeku / Physician</label><input id="visitDoctor" type="text" autocomplete="name"></div>
+          <div class="visit-field"><label>Mjeku / Physician</label><div class="doctor-signature"><strong>Prof. Dr. Kenan Bayrakci</strong><span>Ortoped Traumatolog</span></div><input id="visitDoctor" type="hidden" value="Prof. Dr. Kenan Bayrakci — Ortoped Traumatolog"></div>
           <div class="visit-field full"><label for="visitComplaints">Ankesat / Complaints</label><textarea id="visitComplaints" placeholder="Shkruani ankesat e pacientit / Enter the patient's complaints"></textarea></div>
           <div class="visit-field full"><label for="visitHistory">Anamneza / Medical History</label><textarea id="visitHistory" placeholder="Anamneza / Medical history"></textarea></div>
           <div class="visit-field full"><label for="visitExamination">Ekzaminimi objektiv / Physical Examination</label><textarea id="visitExamination" placeholder="Gjetjet e ekzaminimit / Examination findings"></textarea></div>
@@ -143,6 +162,10 @@ const MAX_FILE_SIZE=20*1024*1024;
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let currentPatient=null, searchTimer=null;
+const pageParams=new URLSearchParams(location.search);
+const recheckMode=pageParams.get("recheck")==="1";
+const recheckAppointmentId=pageParams.get("appointmentId")||null;
+const recheckRequestedDate=pageParams.get("date")||new Date().toISOString().slice(0,10);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function showMessage(text,type="ok"){const m=$("message");m.textContent=text;m.className="message show "+(type==="err"?"err":"ok");}
 function clearMessage(){$("message").className="message";}
@@ -155,13 +178,14 @@ function setPatient(p){
  $("selectedPatient").classList.add("show");
  $("selectedName").textContent=p.full_name||"Pacient";
  $("selectedMeta").textContent="Nr. i kartelës: "+(p.card_number||"—");
- $("uploadCard").hidden=false;$("documentsCard").hidden=false;$("visitFormCard").hidden=false;$("visitHistoryCard").hidden=false;
+ $("uploadCard").hidden=recheckMode;$("documentsCard").hidden=recheckMode;$("visitFormCard").hidden=recheckMode;$("visitHistoryCard").hidden=recheckMode;$("recheckNotesCard").hidden=!recheckMode;
  $("uploadButton").disabled=!$("scanFile").files.length;
- loadDocuments();loadVisits();resetVisitForm();
+ if(recheckMode){$("recheckDate").value=/^\d{4}-\d{2}-\d{2}$/.test(recheckRequestedDate)?recheckRequestedDate:new Date().toISOString().slice(0,10);$("recheckDoctorNotes").value="";loadRecheckNotes();}
+ else{loadDocuments();loadVisits();resetVisitForm();}
 }
 function resetPatient(){
  currentPatient=null;$("searchArea").style.display="block";$("selectedPatient").classList.remove("show");
- $("uploadCard").hidden=true;$("documentsCard").hidden=true;$("visitFormCard").hidden=true;$("visitHistoryCard").hidden=true;$("patientSearch").value="";$("patientResults").innerHTML="";$("scanFile").value="";clearMessage();
+ $("uploadCard").hidden=true;$("documentsCard").hidden=true;$("visitFormCard").hidden=true;$("visitHistoryCard").hidden=true;$("recheckNotesCard").hidden=true;$("patientSearch").value="";$("patientResults").innerHTML="";$("scanFile").value="";clearMessage();
 }
 function renderPatients(list){
  const box=$("patientResults");
@@ -227,6 +251,7 @@ function formatSize(bytes){const n=Number(bytes||0);if(n<1024)return n+" B";if(n
 const visitFields=["visitDate","visitDoctor","visitComplaints","visitHistory","visitExamination","visitBP","visitPulse","visitTemp","visitSpo2","visitWeight","visitHeight","visitDiagnosis","visitPlan","visitPrice","visitFollowup"];
 function resetVisitForm(){
  $("visitForm").reset();
+ $("visitDoctor").value="Prof. Dr. Kenan Bayrakci — Ortoped Traumatolog";
  $("visitDate").value=new Date().toISOString().slice(0,10);
  $("saveVisitButton").dataset.editId="";
 }
@@ -282,6 +307,7 @@ async function loadVisits(){
   el.querySelector(".edit-visit").addEventListener("click",()=>{
    const map={visitDate:"visit_date",visitDoctor:"physician",visitComplaints:"complaints",visitHistory:"medical_history",visitExamination:"physical_examination",visitBP:"blood_pressure",visitPulse:"pulse",visitTemp:"temperature",visitSpo2:"spo2",visitWeight:"weight",visitHeight:"height",visitDiagnosis:"diagnosis",visitPlan:"treatment_recommendations",visitPrice:"price_eur",visitFollowup:"follow_up"};
    Object.entries(map).forEach(([field,key])=>$(field).value=v[key]??"");
+   $("visitDoctor").value="Prof. Dr. Kenan Bayrakci — Ortoped Traumatolog";
    $("saveVisitButton").dataset.editId=v.id;showMessage("Vizita u hap për editim. / Visit opened for editing.");
    $("visitFormCard").scrollIntoView({behavior:"smooth",block:"start"});
   });
@@ -295,12 +321,41 @@ async function loadVisits(){
  });
 }
 
+async function loadRecheckNotes(){
+ if(!currentPatient)return;
+ const box=$("recheckNotesList");box.innerHTML='<div class="loading">Po ngarkohen shënimet...</div>';
+ const result=await db.from("patient_recheck_notes").select("id,visit_date,doctor_notes,created_at").eq("patient_card_id",String(currentPatient.id)).order("visit_date",{ascending:false}).order("created_at",{ascending:false});
+ if(result.error){box.innerHTML='<div class="empty">Nuk u ngarkuan shënimet. Ekzekuto SQL-në patient-recheck-notes-setup.sql në Supabase.</div>';return;}
+ const rows=result.data||[];$("recheckNotesCount").textContent=rows.length+" shënim(e)";
+ if(!rows.length){box.innerHTML='<div class="empty">Nuk ka ende shënime për rikontroll.</div>';return;}
+ box.innerHTML=rows.map(n=>`<article class="recheck-record"><h3>${esc(n.visit_date||"—")}</h3><p>${esc(n.doctor_notes||"—")}</p></article>`).join("");
+}
+$("recheckNotesForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentPatient)return;clearMessage();
+ const date=$("recheckDate").value,notes=$("recheckDoctorNotes").value.trim();
+ if(!date){showMessage("Vendos datën e rikontrollit.","err");return;}
+ if(!notes){showMessage("Shkruaj shënimet e mjekut para ruajtjes.","err");return;}
+ const button=$("saveRecheckNotes");button.disabled=true;button.textContent="Po ruhet...";
+ try{
+  const payload={patient_card_id:String(currentPatient.id),patient_name:currentPatient.full_name,card_number:currentPatient.card_number||null,visit_date:date,doctor_notes:notes,appointment_id:recheckAppointmentId};
+  const result=await db.from("patient_recheck_notes").insert(payload);
+  if(result.error)throw result.error;
+  showMessage("Shënimet e rikontrollit u ruajtën.");$("recheckDoctorNotes").value="";await loadRecheckNotes();
+ }catch(error){showMessage("Ruajtja dështoi: "+(error.message||String(error)),"err");}
+ finally{button.disabled=false;button.textContent="💾 Ruaj shënimet";}
+});
+$("printRecheckNotes").addEventListener("click",()=>{
+ const date=$("recheckDate").value||"—",notes=$("recheckDoctorNotes").value.trim();
+ const w=window.open("","_blank");if(!w){showMessage("Lejo hapjen e dritares për printim.","err");return;}
+ w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Rikontroll</title><style>body{font:15px Arial;padding:28px;color:#111}h1{font-size:21px}h2{font-size:17px}pre{white-space:pre-wrap;font:15px Arial;line-height:1.6;border:1px solid #aaa;padding:15px;min-height:250px}</style></head><body><h1>Spitali GVM</h1><div>Group Vila Maria</div><h2>Rikontroll — Shënimet e mjekut</h2><p><b>Pacienti:</b> "+esc(currentPatient.full_name)+" &nbsp; <b>Nr. kartele:</b> "+esc(currentPatient.card_number||"—")+"</p><p><b>Data:</b> "+esc(date)+"</p><pre>"+esc(notes)+"</pre><script>window.onload=()=>window.print()<\/script></body></html>");w.document.close();
+});
+
 $("logoutButton").addEventListener("click",async()=>{const r=await db.auth.signOut();if(r.error){showMessage("Dalja dështoi: "+r.error.message,"err");return;}location.href="index.html";});
 async function init(){
  try{
   const session=await db.auth.getSession();if(session.error)throw session.error;
   if(!session.data.session){location.href="index.html";return;}
-  const params=new URLSearchParams(location.search);
+  const params=pageParams;
   const card=params.get("card");
   if(card){
    $("patientSearch").value=card;
