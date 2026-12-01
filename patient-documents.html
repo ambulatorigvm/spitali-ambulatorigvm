@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartela elektronike | SPITALI GVM</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#071522;--panel:#0d2131;--panel2:#102b3e;--line:rgba(132,190,218,.18);--text:#edf8ff;--muted:#9bb5c5;--blue:#168bd1;--cyan:#18b9d2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 10%,rgba(24,185,210,.10),transparent 28%),linear-gradient(135deg,#06131f,#0a1d2c 55%,#071522);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.sidebar{background:rgba(5,17,28,.94);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:8px}
+.brand{padding:8px 12px 20px;border-bottom:1px solid var(--line);margin-bottom:8px}.brand strong{display:block;font-size:17px;letter-spacing:.08em}.brand span{display:block;color:var(--cyan);font-size:12px;margin-top:5px;font-weight:700;letter-spacing:.08em}
+.nav{display:flex;align-items:center;gap:12px;padding:13px 14px;border:0;border-radius:12px;background:transparent;color:#b8cbd6;text-decoration:none;font-size:14px;cursor:pointer;text-align:left}.nav:hover,.nav.active{background:linear-gradient(90deg,rgba(24,139,209,.22),rgba(24,185,210,.08));color:#fff}.nav-icon{width:22px;text-align:center;font-size:18px}.side-foot{margin-top:auto;color:#607b8b;font-size:11px;line-height:1.7;padding:12px}
+.main{min-width:0}.topbar{min-height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px;background:rgba(7,21,34,.72)}.logo{display:flex;align-items:center;gap:12px}.logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:900}.hospital{font-weight:800;letter-spacing:.08em}.ambulatory{font-size:12px;color:var(--cyan);letter-spacing:.1em;margin-top:3px}#today{color:var(--muted);font-size:13px;text-align:right}
+.content{padding:28px;max-width:1400px;margin:auto}.heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.heading h1{margin:0;font-size:30px}.heading p{margin:7px 0 0;color:var(--muted)}.back{color:#fff;text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:11px 15px;border-radius:11px}
+.card{background:linear-gradient(180deg,rgba(13,33,49,.96),rgba(9,27,41,.96));border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 45px rgba(0,0,0,.22);overflow:hidden;margin-bottom:18px}.card-head{padding:20px 22px;border-bottom:1px solid var(--line)}.card-head h2{margin:0;font-size:19px}.card-head p{margin:7px 0 0;color:var(--muted);font-size:13px}.card-body{padding:22px}
+.search-row{display:flex;gap:12px;align-items:center}.search{flex:1;min-width:0;background:#081a29;border:1px solid var(--line);color:#fff;border-radius:12px;padding:14px 15px;font-size:15px;outline:none}.search:focus{border-color:rgba(24,185,210,.65)}
+.results{display:grid;gap:8px;margin-top:12px}.patient-option{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:#0a1d2b;color:var(--text);text-align:left;cursor:pointer;width:100%;height:auto;box-shadow:none}.patient-option:hover{border-color:rgba(24,185,210,.55);background:#102b3e}.patient-option small{display:block;color:var(--muted);margin-top:4px}.patient-option .choose{color:var(--cyan);font-weight:800;white-space:nowrap}
+.selected-patient{display:none;align-items:center;justify-content:space-between;gap:15px;padding:16px;border:1px solid rgba(24,185,210,.26);border-radius:13px;background:rgba(24,139,209,.10)}.selected-patient.show{display:flex}.patient-name{font-size:18px;font-weight:850}.patient-meta{color:var(--muted);font-size:13px;margin-top:5px}.change-patient{width:auto;height:auto;padding:9px 12px;border:1px solid var(--line);background:rgba(255,255,255,.05);box-shadow:none;color:#d7edf5}
+.upload-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.field label{display:block;font-size:13px;font-weight:750;color:#b7d0dd;margin-bottom:7px}.field input,.field select{width:100%;background:#081a29;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}.primary{width:auto;height:auto;padding:13px 18px;background:linear-gradient(135deg,#1599cf,#0b6faf);border:1px solid rgba(120,220,240,.20);border-radius:10px;color:#fff;font-weight:850;cursor:pointer;box-shadow:0 8px 20px rgba(7,111,175,.22)}.primary:disabled{opacity:.45;cursor:not-allowed}.note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:10px}
+.docs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.docs-head h2{margin:0;font-size:19px}.doc-list{display:grid;gap:10px}.doc{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(6,22,34,.55)}.doc-icon{width:42px;height:42px;border-radius:10px;background:rgba(24,185,210,.12);display:grid;place-items:center;font-size:21px;color:#79e1ef;flex-shrink:0}.doc-info{min-width:0;flex:1}.doc-title{font-weight:800;overflow-wrap:anywhere}.doc-meta{color:var(--muted);font-size:12px;margin-top:5px}.doc-actions{display:flex;gap:8px;align-items:center}.doc-actions a,.doc-actions button{width:auto;height:auto;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#d8edf5;text-decoration:none;font-size:12px;font-weight:800;box-shadow:none;cursor:pointer}.doc-actions .delete{color:#ff9ca4;border-color:rgba(225,95,105,.25)}
+.empty,.loading{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.message{display:none;padding:13px 15px;border-radius:10px;margin-bottom:15px;font-size:13px;font-weight:700}.message.show{display:block}.message.ok{background:rgba(45,181,111,.13);color:#80e2ad;border:1px solid rgba(90,218,145,.28)}.message.err{background:rgba(225,70,83,.13);color:#ff9ca4;border:1px solid rgba(225,70,83,.28)}
+button{font-family:inherit}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:10px;display:grid;grid-template-columns:repeat(3,1fr)}.brand,.side-foot{display:none}.nav{justify-content:center;padding:10px 6px;font-size:12px;gap:5px}.topbar{padding:14px 15px}.content{padding:18px 12px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:25px}.back{width:100%;text-align:center}.card-body{padding:15px}.upload-grid{grid-template-columns:1fr}.primary{width:100%}.doc{align-items:flex-start;flex-wrap:wrap}.doc-actions{width:100%;justify-content:flex-end}.selected-patient{align-items:flex-start;flex-direction:column}.change-patient{width:100%}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><strong>SPITALI GVM</strong><span>AMBULATORI GVM</span></div>
+  <a class="nav" href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+  <a class="nav" href="patients.html"><span class="nav-icon">♙</span>Pacientët</a>
+  <a class="nav active" href="patient-documents.html"><span class="nav-icon">▤</span>Kartelat &amp; Dokumente</a>
+  <a class="nav" href="reports.html"><span class="nav-icon">▥</span>Raporte</a>
+  <button class="nav" id="logoutButton" type="button"><span class="nav-icon">↪</span>Dil</button>
+  <div class="side-foot">SPITALI GVM<br>AMBULATORI GVM<br>Dokumentacioni mjekësor</div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="logo"><div class="logo-mark">✚</div><div><div class="hospital">SPITALI GVM</div><div class="ambulatory">AMBULATORI GVM</div></div></div><div id="today"></div></header>
+<div class="content">
+  <div class="heading"><div><h1>Kartela elektronike e pacientit</h1><p>Kërko pacientin dhe hap ose ngarko dokumentet e skanuara nga mjeku.</p></div><a class="back" href="dashboard.html">← Kthehu te Dashboard</a></div>
+  <div id="message" class="message"></div>
+  <section class="card">
+    <div class="card-head"><h2>① Gjej pacientin</h2><p>Kërko me emër, mbiemër ose numër kartele.</p></div>
+    <div class="card-body">
+      <div id="searchArea">
+        <div class="search-row"><input id="patientSearch" class="search" type="search" placeholder="Shkruaj emrin ose nr. e kartelës..." autocomplete="off"></div>
+        <div id="patientResults" class="results"></div>
+      </div>
+      <div id="selectedPatient" class="selected-patient">
+        <div><div id="selectedName" class="patient-name"></div><div id="selectedMeta" class="patient-meta"></div></div>
+        <button id="changePatient" class="change-patient" type="button">Ndrysho pacientin</button>
+      </div>
+    </div>
+  </section>
+  <section class="card" id="uploadCard" hidden>
+    <div class="card-head"><h2>② Shto material të skanuar</h2><p>Ngarko dokumente PDF ose imazhe të skanuara (JPG, PNG, WEBP).</p></div>
+    <div class="card-body">
+      <div class="upload-grid">
+        <div class="field"><label for="scanFile">Zgjidh dokumentin</label><input id="scanFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"></div>
+        <button id="uploadButton" class="primary" type="button" disabled>＋ Ngarko dokumentin</button>
+      </div>
+      <div class="note">Maksimumi 20 MB për dokument. Dokumentet ruhen në arkiv privat dhe hapen vetëm pas hyrjes në sistem.</div>
+    </div>
+  </section>
+  <section class="card" id="documentsCard" hidden>
+    <div class="card-body">
+      <div class="docs-head"><h2>③ Dokumentet e pacientit</h2><span id="docCount" class="patient-meta"></span></div>
+      <div id="documentList" class="doc-list"><div class="loading">Zgjidh një pacient për të parë dokumentet.</div></div>
+    </div>
+  </section>
+</div>
+</main>
+</div>
+<script>
+"use strict";
+const SUPABASE_URL="https://ubpteaqdkxcriqyaxrux.supabase.co";
+const SUPABASE_KEY="sb_publishable_dirq3uo9Qy1ez37JkEnciA_sSmYleDZ";
+const BUCKET="patient-scans";
+const MAX_FILE_SIZE=20*1024*1024;
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentPatient=null, searchTimer=null;
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showMessage(text,type="ok"){const m=$("message");m.textContent=text;m.className="message show "+(type==="err"?"err":"ok");}
+function clearMessage(){$("message").className="message";}
+function safeFileName(name){return String(name||"scan").normalize("NFKD").replace(/[^\w.\-]+/g,"_").replace(/^_+|_+$/g,"").slice(-120)||"scan";}
+function dateLabel(value){try{return new Intl.DateTimeFormat("sq-AL",{day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(value));}catch{return value||"";}}
+$("today").textContent=new Intl.DateTimeFormat("sq-AL",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+function setPatient(p){
+ currentPatient=p;
+ $("searchArea").style.display="none";
+ $("selectedPatient").classList.add("show");
+ $("selectedName").textContent=p.full_name||"Pacient";
+ $("selectedMeta").textContent="Nr. i kartelës: "+(p.card_number||"—");
+ $("uploadCard").hidden=false;$("documentsCard").hidden=false;
+ $("uploadButton").disabled=!$("scanFile").files.length;
+ loadDocuments();
+}
+function resetPatient(){
+ currentPatient=null;$("searchArea").style.display="block";$("selectedPatient").classList.remove("show");
+ $("uploadCard").hidden=true;$("documentsCard").hidden=true;$("patientSearch").value="";$("patientResults").innerHTML="";$("scanFile").value="";clearMessage();
+}
+function renderPatients(list){
+ const box=$("patientResults");
+ if(!list.length){box.innerHTML=$("patientSearch").value.trim()?'<div class="empty">Nuk u gjet pacient me këtë kërkim.</div>':"";return;}
+ box.innerHTML=list.map(p=>`<button class="patient-option" type="button" data-id="${esc(p.id)}" data-name="${esc(p.full_name)}" data-card="${esc(p.card_number||"")}"><span><strong>${esc(p.full_name)}</strong><small>Nr. kartele: ${esc(p.card_number||"—")}</small></span><span class="choose">Hap →</span></button>`).join("");
+ box.querySelectorAll(".patient-option").forEach(btn=>btn.addEventListener("click",()=>setPatient({id:btn.dataset.id,full_name:btn.dataset.name,card_number:btn.dataset.card})));
+}
+async function searchPatients(){
+ const q=$("patientSearch").value.trim();if(q.length<2){$("patientResults").innerHTML="";return;}
+ const safe=q.replace(/[%,()]/g," ").trim();
+ const result=await db.from("patient_cards").select("id,full_name,card_number").or(`full_name.ilike.%${safe}%,card_number.ilike.%${safe}%`).order("full_name",{ascending:true}).limit(12);
+ if(result.error){showMessage("Gabim gjatë kërkimit të pacientit: "+result.error.message,"err");return;}
+ renderPatients(result.data||[]);
+}
+$("patientSearch").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(searchPatients,250);});
+$("changePatient").addEventListener("click",resetPatient);
+$("scanFile").addEventListener("change",()=>{$("uploadButton").disabled=!currentPatient||!$("scanFile").files.length;});
+$("uploadButton").addEventListener("click",async()=>{
+ clearMessage();const file=$("scanFile").files[0];if(!currentPatient||!file)return;
+ if(file.size>MAX_FILE_SIZE){showMessage("Dokumenti është mbi 20 MB. Zgjidh një skedar më të vogël.","err");return;}
+ const allowed=["application/pdf","image/jpeg","image/png","image/webp"];
+ if(!allowed.includes(file.type)){showMessage("Lejohen vetëm PDF, JPG, PNG ose WEBP.","err");return;}
+ const button=$("uploadButton");button.disabled=true;button.textContent="Po ngarkohet...";
+ const path=String(currentPatient.id)+"/"+crypto.randomUUID()+"_"+safeFileName(file.name);
+ try{
+  const upload=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+  if(upload.error)throw upload.error;
+  const inserted=await db.from("patient_documents").insert({
+   patient_card_id:String(currentPatient.id),patient_name:currentPatient.full_name,
+   card_number:currentPatient.card_number||null,file_name:file.name,storage_path:path,
+   mime_type:file.type,file_size:file.size
+  });
+  if(inserted.error){await db.storage.from(BUCKET).remove([path]);throw inserted.error;}
+  $("scanFile").value="";showMessage("Dokumenti u ruajt me sukses te kartela e pacientit.");await loadDocuments();
+ }catch(error){showMessage("Ngarkimi dështoi: "+(error.message||String(error)),"err");}
+ finally{button.disabled=!$("scanFile").files.length;button.textContent="＋ Ngarko dokumentin";}
+});
+async function loadDocuments(){
+ if(!currentPatient)return;
+ const box=$("documentList");box.innerHTML='<div class="loading">Po ngarkohen dokumentet...</div>';
+ const result=await db.from("patient_documents").select("id,file_name,storage_path,mime_type,file_size,created_at").eq("patient_card_id",String(currentPatient.id)).order("created_at",{ascending:false});
+ if(result.error){box.innerHTML='<div class="empty">Nuk u mundën të ngarkohen dokumentet.</div>';showMessage("Kontrollo konfigurimin e tabelës patient_documents dhe politikat RLS.","err");return;}
+ const docs=result.data||[];$("docCount").textContent=docs.length+" dokument(e)";
+ if(!docs.length){box.innerHTML='<div class="empty">Nuk ka ende dokumente të skanuara për këtë pacient. Mund të ngarkosh dokumentin e parë më sipër.</div>';return;}
+ box.innerHTML=docs.map(d=>`<article class="doc" data-doc="${esc(d.id)}"><div class="doc-icon">${d.mime_type==="application/pdf"?"▤":"▧"}</div><div class="doc-info"><div class="doc-title">${esc(d.file_name)}</div><div class="doc-meta">${esc(dateLabel(d.created_at))} · ${esc(formatSize(d.file_size))}</div></div><div class="doc-actions"><button type="button" class="open-doc">Hap / Shiko</button><button type="button" class="delete">Fshi</button></div></article>`).join("");
+ box.querySelectorAll(".doc").forEach((el,i)=>{
+  const d=docs[i];
+  el.querySelector(".open-doc").addEventListener("click",async()=>{
+   const signed=await db.storage.from(BUCKET).createSignedUrl(d.storage_path,300);
+   if(signed.error){showMessage("Nuk u hap dokumenti: "+signed.error.message,"err");return;}
+   window.open(signed.data.signedUrl,"_blank","noopener");
+  });
+  el.querySelector(".delete").addEventListener("click",async()=>{
+   if(!confirm("Të fshihet ky dokument nga kartela e pacientit?"))return;
+   const removed=await db.storage.from(BUCKET).remove([d.storage_path]);if(removed.error){showMessage("Dokumenti nuk u fshi nga arkivi: "+removed.error.message,"err");return;}
+   const deleted=await db.from("patient_documents").delete().eq("id",d.id);if(deleted.error){showMessage("Skedari u hoq, por metadata nuk u fshi: "+deleted.error.message,"err");return;}
+   showMessage("Dokumenti u fshi.");loadDocuments();
+  });
+ });
+}
+function formatSize(bytes){const n=Number(bytes||0);if(n<1024)return n+" B";if(n<1024*1024)return (n/1024).toFixed(1)+" KB";return (n/1024/1024).toFixed(1)+" MB";}
+$("logoutButton").addEventListener("click",async()=>{const r=await db.auth.signOut();if(r.error){showMessage("Dalja dështoi: "+r.error.message,"err");return;}location.href="index.html";});
+async function init(){
+ try{
+  const session=await db.auth.getSession();if(session.error)throw session.error;
+  if(!session.data.session){location.href="index.html";return;}
+  const card=new URLSearchParams(location.search).get("card");
+  if(card){$("patientSearch").value=card;const found=await db.from("patient_cards").select("id,full_name,card_number").eq("card_number",card).limit(1);if(found.data&&found.data[0])setPatient(found.data[0]);else searchPatients();}
+ }catch(error){showMessage("Nuk u lidh me sistemin: "+(error.message||String(error)),"err");}
+}
+init();
+</script>
+</body>
+</html>
