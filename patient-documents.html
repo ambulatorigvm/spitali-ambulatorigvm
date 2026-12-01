@@ -289,7 +289,7 @@ async function loadVisits(){
    const w=window.open("","_blank","noopener");
    if(!w){showMessage("Lejo hapjen e dritares për printim.","err");return;}
    const rows=[["Data / Date",v.visit_date],["Mjeku / Physician",v.physician],["Ankesat / Complaints",v.complaints],["Anamneza / Medical History",v.medical_history],["Ekzaminimi / Physical Examination",v.physical_examination],["TA / Blood Pressure",v.blood_pressure],["Pulsi / Pulse",v.pulse],["Temperatura / Temperature",v.temperature],["SpO₂",v.spo2],["Pesha / Weight",v.weight],["Gjatësia / Height",v.height],["Diagnoza / Diagnosis",v.diagnosis],["Trajtimi dhe rekomandimet / Treatment and Recommendations",v.treatment_recommendations],["Çmimi / Price",v.price_eur==null?"":Number(v.price_eur).toFixed(2)+" EUR"],["Rikontrolli / Follow-up",v.follow_up]];
-   w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Medical Visit</title><style>body{font:14px Arial;padding:25px;color:#111}h1{font-size:20px}h2{font-size:16px;margin-top:4px}table{width:100%;border-collapse:collapse}td{border:1px solid #bbb;padding:9px;vertical-align:top;white-space:pre-wrap}td:first-child{width:32%;font-weight:bold}</style></head><body><h1 style="margin-bottom:2px">Spitali GVM</h1><div style="font-size:12px;margin-bottom:14px">Group Vila Maria</div><h2>Kartela e vizitës / Medical Visit</h2><p><b>Pacienti / Patient:</b> "+esc(currentPatient.full_name)+" · <b>Kartela / Card:</b> "+esc(currentPatient.card_number||"—")+"</p><table>"+rows.map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1]||"")+"</td></tr>").join("")+"</table><script>window.onload=()=>window.print()<\\/script></body></html>");
+   w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Medical Visit</title><style>body{font:14px Arial;padding:25px;color:#111}h1{font-size:20px}h2{font-size:16px;margin-top:4px}table{width:100%;border-collapse:collapse}td{border:1px solid #bbb;padding:9px;vertical-align:top;white-space:pre-wrap}td:first-child{width:32%;font-weight:bold}</style></head><body><h1 style='margin-bottom:2px'>Spitali GVM</h1><div style='font-size:12px;margin-bottom:14px'>Group Vila Maria</div><h2>Kartela e vizitës / Medical Visit</h2><p><b>Pacienti / Patient:</b> "+esc(currentPatient.full_name)+" · <b>Kartela / Card:</b> "+esc(currentPatient.card_number||"—")+"</p><table>"+rows.map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1]||"")+"</td></tr>").join("")+"</table><script>window.onload=()=>window.print()<\\/script></body></html>");
    w.document.close();
   });
  });
@@ -300,8 +300,24 @@ async function init(){
  try{
   const session=await db.auth.getSession();if(session.error)throw session.error;
   if(!session.data.session){location.href="index.html";return;}
-  const card=new URLSearchParams(location.search).get("card");
-  if(card){$("patientSearch").value=card;const found=await db.from("patient_cards").select("id,full_name,card_number").eq("card_number",card).limit(1);if(found.data&&found.data[0])setPatient(found.data[0]);else searchPatients();}
+  const params=new URLSearchParams(location.search);
+  const card=params.get("card");
+  if(card){
+   $("patientSearch").value=card;
+   const found=await db.from("patient_cards").select("id,full_name,card_number").eq("card_number",card).limit(1);
+   if(found.data&&found.data[0]){
+    setPatient(found.data[0]);
+    if(params.get("newVisit")==="1"){
+     const requestedDate=params.get("date");
+     setTimeout(()=>{
+      resetVisitForm();
+      if(requestedDate && /^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) $("visitDate").value=requestedDate;
+      $("visitFormCard").scrollIntoView({behavior:"smooth",block:"start"});
+      $("visitComplaints").focus({preventScroll:true});
+     },350);
+    }
+   }else searchPatients();
+  }
  }catch(error){showMessage("Nuk u lidh me sistemin: "+(error.message||String(error)),"err");}
 }
 init();
