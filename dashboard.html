@@ -1,8 +1,4 @@
 
-
-
-
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -1872,7 +1868,7 @@ async function searchRegisteredPatients(){
     try{
         const encoded = encodeURIComponent(query);
         const url = SUPABASE_URL +
-            "/rest/v1/patient_cards?select=id,full_name,card_number" +
+            "/rest/v1/patient_cards_active?select=id,full_name,card_number" +
             "&or=(full_name.ilike.*" + encoded + "*,card_number.ilike.*" + encoded + "*)" +
             "&order=full_name.asc&limit=10";
 
@@ -2139,36 +2135,31 @@ async function resolveOrCreatePatient(name, card, ignoreCurrentSelection){
     if(!String(name||"").trim()) throw new Error("Shkruaj emrin dhe mbiemrin e pacientit.");
     name = String(name).trim();
     card = String(card||"").trim();
-    // Nëse u zgjodh nga lista, përdorim pacientin e saktë.
+    // Lista aktive është CSV-ja e re. ID-të marrin prefiks që të mos ngatërrohen
+    // me ID-të historike të tabelës patient_cards.
     if(!ignoreCurrentSelection && selectedPatientId && name === selectedPatientName){
-        const selected = await db.from("patient_cards").select("id,full_name,card_number").eq("id",selectedPatientId).limit(1);
+        const selected = await db.from("patient_cards_import_december")
+            .select("id,full_name,card_number").eq("id",selectedPatientId).limit(1);
         if(selected.error) throw selected.error;
-        if(selected.data && selected.data[0]) return selected.data[0];
+        if(selected.data && selected.data[0]) return {...selected.data[0], id:"csv:"+selected.data[0].id};
     }
-
-    // Nëse është shkruar numri i kartelës, kërkojmë pacientin me atë numër.
     if(card){
-        const byCard = await db.from("patient_cards").select("id,full_name,card_number").eq("card_number",card).limit(1);
+        const byCard = await db.from("patient_cards_import_december")
+            .select("id,full_name,card_number").eq("card_number",card).limit(2);
         if(byCard.error) throw byCard.error;
-        if(byCard.data && byCard.data[0]) return byCard.data[0];
+        if(byCard.data && byCard.data.length > 1)
+            throw new Error("Ky numër kartele është i përsëritur në listën e re. Zgjidh pacientin e saktë nga sugjerimet me emër.");
+        if(byCard.data && byCard.data[0]) return {...byCard.data[0], id:"csv:"+byCard.data[0].id};
     }
-
-    // Për emrin e saktë, rikthejmë pacientin ekzistues në vend që të krijojmë dublikatë.
-    const byName = await db.from("patient_cards").select("id,full_name,card_number").eq("full_name",name).limit(2);
+    if(ignoreCurrentSelection)
+        throw new Error("Vizita e vjetër nuk u lidh automatikisht: numri i kartelës nuk u gjet në listën e re. Historiku u la i paprekur.");
+    const byName = await db.from("patient_cards_import_december")
+        .select("id,full_name,card_number").eq("full_name",name).limit(2);
     if(byName.error) throw byName.error;
-    if(byName.data && byName.data.length === 1) return byName.data[0];
-    if(byName.data && byName.data.length > 1){
-        throw new Error("Ka disa pacientë me këtë emër. Zgjidh pacientin nga lista e sugjerimeve ose shkruaj numrin e kartelës.");
-    }
-
-    // Pacient i ri: SQL trigger gjeneron automatikisht numrin e kartelës në formatin GVM-000001.
-    const inserted = await db.from("patient_cards").insert({
-        full_name:name,
-        card_number:card || null
-    }).select("id,full_name,card_number").single();
-    if(inserted.error) throw inserted.error;
-    if(!inserted.data || !inserted.data.card_number) throw new Error("Pacienti u regjistrua, por numri automatik i kartelës nuk u kthye. Ekzekuto SQL për numërimin automatik.");
-    return inserted.data;
+    if(byName.data && byName.data.length === 1) return {...byName.data[0], id:"csv:"+byName.data[0].id};
+    if(byName.data && byName.data.length > 1)
+        throw new Error("Ka disa pacientë me këtë emër. Zgjidh pacientin e saktë nga lista e sugjerimeve.");
+    throw new Error("Pacienti nuk gjendet në listën e re të kartelave. Nuk u krijua kartelë e re automatike.");
 }
 
 /* =========================================================
@@ -3023,6 +3014,7 @@ async function loadVisits(){
                 }
                 const params = new URLSearchParams();
                 params.set("card",cardValue);
+                params.set("patientId",String(patient.id).replace(/^csv:/,""));
                 if(visit.visit_type === "Rikontroll"){
                     params.set("recheck","1");
                     params.set("date",String(visit.appointment_date||date).slice(0,10));
@@ -3972,7 +3964,7 @@ async function loadPatientsList(){
 
     try{
         let query = db
-          .from("patient_cards")
+          .from("patient_cards_active")
           .select("id,full_name,card_number", {count:"exact"})
           .order("full_name", {ascending:true})
           .range(from,to);
