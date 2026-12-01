@@ -1754,6 +1754,8 @@ const paymentBox = document.getElementById("paymentBox");
 const appointmentTime = document.getElementById("appointmentTime");
 const patientSuggestions = document.getElementById("patientSuggestions");
 let patientSearchTimer = null;
+let selectedPatientId = null;
+let selectedPatientName = "";
 
 /* =========================================================
    ORARI SIPAS PËRDORUESIT
@@ -1848,6 +1850,9 @@ function showPatientSuggestions(items){
             event.preventDefault();
             patientName.value = patient.full_name || "";
             cardNumber.value = patient.card_number || "";
+            cardNumber.dataset.selectedCard = patient.card_number || "";
+            selectedPatientId = patient.id || null;
+            selectedPatientName = patient.full_name || "";
             hidePatientSuggestions();
         });
         patientSuggestions.appendChild(row);
@@ -1900,8 +1905,21 @@ async function searchRegisteredPatients(){
     }
 }
 
+if(cardNumber){
+    cardNumber.addEventListener("input", function(){
+        if(cardNumber.value.trim() !== "" && cardNumber.value.trim() !== (document.getElementById("cardNumber").dataset.selectedCard || "")){
+            selectedPatientId = null;
+            selectedPatientName = "";
+        }
+    });
+}
+
 if(patientName){
     patientName.addEventListener("input", function(){
+        if(patientName.value.trim() !== selectedPatientName){
+            selectedPatientId = null;
+            selectedPatientName = "";
+        }
         clearTimeout(patientSearchTimer);
         patientSearchTimer = setTimeout(searchRegisteredPatients, 300);
     });
@@ -2115,6 +2133,45 @@ function showMessage(
 
 
 /* =========================================================
+   PACIENTI: GJEJ OSE REGJISTRO AUTOMATIKISHT
+========================================================= */
+async function resolveOrCreatePatient(name, card, ignoreCurrentSelection){
+    if(!String(name||"").trim()) throw new Error("Shkruaj emrin dhe mbiemrin e pacientit.");
+    name = String(name).trim();
+    card = String(card||"").trim();
+    // Nëse u zgjodh nga lista, përdorim pacientin e saktë.
+    if(!ignoreCurrentSelection && selectedPatientId && name === selectedPatientName){
+        const selected = await db.from("patient_cards").select("id,full_name,card_number").eq("id",selectedPatientId).limit(1);
+        if(selected.error) throw selected.error;
+        if(selected.data && selected.data[0]) return selected.data[0];
+    }
+
+    // Nëse është shkruar numri i kartelës, kërkojmë pacientin me atë numër.
+    if(card){
+        const byCard = await db.from("patient_cards").select("id,full_name,card_number").eq("card_number",card).limit(1);
+        if(byCard.error) throw byCard.error;
+        if(byCard.data && byCard.data[0]) return byCard.data[0];
+    }
+
+    // Për emrin e saktë, rikthejmë pacientin ekzistues në vend që të krijojmë dublikatë.
+    const byName = await db.from("patient_cards").select("id,full_name,card_number").eq("full_name",name).limit(2);
+    if(byName.error) throw byName.error;
+    if(byName.data && byName.data.length === 1) return byName.data[0];
+    if(byName.data && byName.data.length > 1){
+        throw new Error("Ka disa pacientë me këtë emër. Zgjidh pacientin nga lista e sugjerimeve ose shkruaj numrin e kartelës.");
+    }
+
+    // Pacient i ri: SQL trigger gjeneron automatikisht numrin e kartelës në formatin GVM-000001.
+    const inserted = await db.from("patient_cards").insert({
+        full_name:name,
+        card_number:card || null
+    }).select("id,full_name,card_number").single();
+    if(inserted.error) throw inserted.error;
+    if(!inserted.data || !inserted.data.card_number) throw new Error("Pacienti u regjistrua, por numri automatik i kartelës nuk u kthye. Ekzekuto SQL për numërimin automatik.");
+    return inserted.data;
+}
+
+/* =========================================================
    RUAJ VIZITEN
 ========================================================= */
 
@@ -2276,6 +2333,23 @@ async function saveVisit(){
     );
 
 
+    /* GJEJ / REGJISTRO PACIENTIN DHE MERR NUMRIN AUTOMATIK TË KARTELËS */
+    let patient;
+    try{
+        patient = await resolveOrCreatePatient(name, card);
+    }catch(err){
+        console.error("PATIENT REGISTER ERROR:",err);
+        showMessage("Nuk u regjistrua pacienti: "+(err.message||err),"error");
+        saveButton.disabled=false;
+        saveButton.textContent="Ruaj Vizitën";
+        return;
+    }
+
+    // Trego numrin e gjeneruar dhe lidhe agjendën me kartelën.
+    cardNumber.value = patient.card_number || "";
+    selectedPatientId = patient.id;
+    selectedPatientName = patient.full_name || name;
+
     /* INSERT SUPABASE */
 
     let result;
@@ -2286,8 +2360,9 @@ async function saveVisit(){
             .insert({
                 appointment_date: date,
                 appointment_time: time,
-                patient_name: name,
-                card_number: card || null,
+                patient_name: patient.full_name || name,
+                card_number: patient.card_number || card || null,
+                patient_card_id: String(patient.id),
                 visit_type: type,
                 payment_status: payment,
                 status: "scheduled"
@@ -2336,7 +2411,7 @@ async function saveVisit(){
     playGvmSound("save");
 
     showMessage(
-        "Vizita u ruajt me sukses.",
+        "Vizita u ruajt me sukses. Numri i kartelës së pacientit: " + (patient.card_number || "—"),
         "success"
     );
 
@@ -2348,6 +2423,9 @@ async function saveVisit(){
 
     cardNumber.value =
         "";
+    cardNumber.dataset.selectedCard = "";
+    selectedPatientId = null;
+    selectedPatientName = "";
 
     appointmentTime.value =
         "";
@@ -2572,7 +2650,7 @@ async function loadVisits(){
         await db
             .from("appointments")
             .select(
-                "id, appointment_date, appointment_time, patient_name, card_number, visit_type, payment_status, status"
+                "id, appointment_date, appointment_time, patient_name, card_number, patient_card_id, visit_type, payment_status, status"
             )
             .eq(
                 "appointment_date",
@@ -2925,6 +3003,38 @@ async function loadVisits(){
             openDeleteConfirm(visit.id);
         });
 
+        const recordButton = document.createElement("button");
+        recordButton.type = "button";
+        recordButton.className = "visit-status-button";
+        recordButton.textContent = visit.visit_type === "Rikontroll" ? "▣ Hap kartelën elektronike" : "✎ Hap formularin elektronik";
+        recordButton.style.fontWeight = "800";
+        recordButton.addEventListener("click", async function(event){
+            event.preventDefault();
+            event.stopPropagation();
+            recordButton.disabled = true;
+            try{
+                const patient = await resolveOrCreatePatient(visit.patient_name || "", visit.card_number || "", true);
+                const cardValue = patient.card_number || visit.card_number || "";
+                if(!cardValue) throw new Error("Numri i kartelës nuk u krijua.");
+                // Për takimet e vjetra, ruajmë numrin e kartelës dhe ID-në e pacientit.
+                if(!visit.patient_card_id || visit.patient_card_id !== String(patient.id) || visit.card_number !== cardValue){
+                    const linked = await db.from("appointments").update({patient_card_id:String(patient.id),card_number:cardValue}).eq("id",visit.id);
+                    if(linked.error) throw linked.error;
+                }
+                const params = new URLSearchParams();
+                params.set("card",cardValue);
+                if(visit.visit_type !== "Rikontroll"){
+                    params.set("newVisit","1");
+                    params.set("date",String(visit.appointment_date||date).slice(0,10));
+                }
+                window.location.href = "patient-documents.html?"+params.toString();
+            }catch(error){
+                showMessage("Nuk u hap kartela: "+(error.message||error),"error");
+                recordButton.disabled = false;
+            }
+        });
+
+        controls.appendChild(recordButton);
         controls.appendChild(arrived);
         controls.appendChild(finished);
         controls.appendChild(cancelled);
