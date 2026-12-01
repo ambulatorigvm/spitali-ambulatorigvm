@@ -593,7 +593,7 @@ async function loadPatients() {
   while (true) {
 
     const result = await db
-      .from("patient_cards")
+      .from("patient_cards_active")
       .select("id,full_name,card_number")
       .order("id", { ascending: true })
       .range(start, start + BATCH_SIZE - 1);
@@ -678,7 +678,7 @@ function renderPatients() {
         <td>${from + i + 1}</td>
         <td><strong>${escapeHtml(p.full_name)}</strong></td>
         <td class="number">${escapeHtml(p.card_number || "—")}</td>
-        <td><a class="open-record" href="patient-documents.html?card=${encodeURIComponent(p.card_number || "")}" aria-label="Hap dokumentet e pacientit">Hap kartelën →</a></td>
+        <td><a class="open-record" href="patient-documents.html?patientId=${encodeURIComponent(p.id)}&card=${encodeURIComponent(p.card_number || "")}" aria-label="Hap dokumentet e pacientit">Hap kartelën →</a></td>
       </tr>
     `).join("");
 
