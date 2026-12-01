@@ -1,9 +1,14 @@
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPITALI GVM — AMBULATORI GVM</title>
+<title>Spitali GVM — Group Vila Maria</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -715,7 +720,7 @@ input:focus,select:focus{
 
 <style id="mobile-friendly-gvm">
 /* =========================================================
-   MOBILE FRIENDLY – AMBULATORI GVM
+   MOBILE FRIENDLY – Group Vila Maria
 ========================================================= */
 html, body{
   max-width:100%;
@@ -1341,8 +1346,8 @@ tr.status-cancelled .appointment-time {
 <div class="app-shell">
   <aside class="sidebar">
     <div class="brand-mini">
-      <strong>SPITALI GVM</strong>
-      <span>AMBULATORI GVM</span>
+      <strong>Spitali GVM</strong>
+      <span>Group Vila Maria</span>
     </div>
     <button class="nav-item active" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
     <button class="nav-item" type="button" onclick="document.querySelector('.agenda-card').scrollIntoView({behavior:'smooth',block:'start'})"><span class="nav-icon">▣</span><span>Agjenda</span></button>
@@ -1354,7 +1359,7 @@ tr.status-cancelled .appointment-time {
     <button class="nav-item disabled" type="button" title="Modul që do të shtohet më vonë"><span class="nav-icon">⚙</span><span>Cilësimet</span></button>
     <button class="nav-item logout-nav" id="logoutButton" type="button"><span class="nav-icon">↪</span><span>Dil</span></button>
     <div class="sidebar-footer">
-      SPITALI GVM<br>AMBULATORI GVM<br>Sistemi i Menaxhimit të Vizitave
+      Spitali GVM<br>Group Vila Maria<br>Sistemi i Menaxhimit të Vizitave
     </div>
   </aside>
 
@@ -1363,9 +1368,9 @@ tr.status-cancelled .appointment-time {
       <div class="hospital-logo">
         <div class="logo-mark">✚</div>
         <div class="logo-names">
-          <div class="hospital-name">SPITALI GVM</div>
+          <div class="hospital-name">Spitali GVM</div>
           <div class="logo-divider"></div>
-          <div class="ambulatory-name">AMBULATORI GVM</div>
+          <div class="ambulatory-name">Group Vila Maria</div>
         </div>
       </div>
       <div class="top-date" id="topDate"></div>
@@ -1637,7 +1642,7 @@ const db =
         SUPABASE_KEY
     );
 
-console.log("AMBULATORI GVM: Supabase client u inicializua");
+console.log("Group Vila Maria: Supabase client u inicializua");
 
 
 /* =========================================================
@@ -3798,7 +3803,7 @@ async function checkAuth(){
     applyAddVisitAccess();
 
     console.log(
-        "AMBULATORI GVM: përdoruesi është i loguar",
+        "Group Vila Maria: përdoruesi është i loguar",
         currentUserEmail,
         getUserTimeRange()
     );
