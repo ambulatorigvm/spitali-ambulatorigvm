@@ -1447,6 +1447,17 @@ tr.status-cancelled .appointment-time {
       <label for="surgeryDetail">Procedura specifike *</label>
       <select id="surgeryDetail"><option value="">Zgjidhni procedurën</option></select>
     </div>
+    <div class="full" id="surgeryLesionZoneWrap" style="display:none">
+      <label for="surgeryLesionZone">Zona anatomike e lezionit *</label>
+      <select id="surgeryLesionZone">
+        <option value="">Zgjidhni zonën anatomike</option>
+        <option>Kraharor / klavikulë</option><option>Shpatull / skapulë</option><option>Humerus</option><option>Bërryl</option><option>Radius / ulna</option><option>Dorë / gishta</option><option>Pelvis</option><option>Koksofemorale</option><option>Femur</option><option>Gju</option><option>Tibia / fibula</option><option>Kyç këmbë / shputë</option><option>Inde të buta – gjymtyrë e sipërme</option><option>Inde të buta – gjymtyrë e poshtme</option><option>Inde të buta – trung</option><option>Rajon tjetër</option>
+      </select>
+    </div>
+    <div class="full" id="surgeryLesionZoneOtherWrap" style="display:none">
+      <label for="surgeryLesionZoneOther">Specifikoni zonën anatomike *</label>
+      <input id="surgeryLesionZoneOther" type="text" placeholder="Shkruani zonën anatomike të lezionit">
+    </div>
     <div class="full" id="surgeryMeniscusWrap" style="display:none">
       <label for="surgeryMeniscus">Trajtimi i meniskut *</label>
       <select id="surgeryMeniscus">
@@ -3474,6 +3485,10 @@ const surgerySide = document.getElementById("surgerySide");
 const surgeryStart = document.getElementById("surgeryStart");
 const surgeryEnd = document.getElementById("surgeryEnd");
 const surgeryPrice = document.getElementById("surgeryPrice");
+const surgeryLesionZoneWrap=document.getElementById("surgeryLesionZoneWrap");
+const surgeryLesionZone=document.getElementById("surgeryLesionZone");
+const surgeryLesionZoneOtherWrap=document.getElementById("surgeryLesionZoneOtherWrap");
+const surgeryLesionZoneOther=document.getElementById("surgeryLesionZoneOther");
 const surgeryBiopsy = document.getElementById("surgeryBiopsy");
 const surgeryBiopsyPrice = document.getElementById("surgeryBiopsyPrice");
 const surgeryBiopsyPriceWrap = document.getElementById("surgeryBiopsyPriceWrap");
@@ -3540,6 +3555,10 @@ function updateSurgerySpecificFields(detailValue){
     opts.forEach(function(label){const o=document.createElement('option');o.value=label;o.textContent=label;surgeryDetail.appendChild(o);});
     surgeryDetailWrap.style.display=opts.length?'block':'none';
     surgerySideWrap.style.display=type?'block':'none';
+    const isLesion=type==='Lezione';
+    if(surgeryLesionZoneWrap) surgeryLesionZoneWrap.style.display=isLesion?'block':'none';
+    if(!isLesion){if(surgeryLesionZone) surgeryLesionZone.value='';if(surgeryLesionZoneOther) surgeryLesionZoneOther.value='';}
+    if(surgeryLesionZoneOtherWrap) surgeryLesionZoneOtherWrap.style.display=(isLesion && surgeryLesionZone && surgeryLesionZone.value==='Rajon tjetër')?'block':'none';
     surgeryOtherWrap.style.display=(type==='Tjetër'||detailValue==='Tjetër – specifiko')?'block':'none';
     if(detailValue && opts.includes(detailValue)) surgeryDetail.value=detailValue;
     else if(detailValue && !opts.includes(detailValue) && type==='Tjetër') surgeryOtherType.value=detailValue;
@@ -3561,6 +3580,10 @@ surgeryDetail.addEventListener('change',function(){
     if(this.value!=='Tjetër – specifiko') surgeryOtherType.value='';
     updateMeniscusField();
 });
+if(surgeryLesionZone) surgeryLesionZone.addEventListener('change',function(){
+    if(surgeryLesionZoneOtherWrap) surgeryLesionZoneOtherWrap.style.display=this.value==='Rajon tjetër'?'block':'none';
+    if(this.value!=='Rajon tjetër' && surgeryLesionZoneOther) surgeryLesionZoneOther.value='';
+});
 function updateBiopsyFields(){
     const hasBiopsy=surgeryBiopsy && surgeryBiopsy.value==="Po";
     if(surgeryBiopsyPriceWrap) surgeryBiopsyPriceWrap.style.display=hasBiopsy?"block":"none";
@@ -3573,6 +3596,9 @@ function resetSurgeryForm(){
     surgeryPatientName.value="";
     surgeryType.value="";
     surgeryOtherType.value="";
+    if(surgeryLesionZone) surgeryLesionZone.value="";
+    if(surgeryLesionZoneOther) surgeryLesionZoneOther.value="";
+    if(surgeryLesionZoneOtherWrap) surgeryLesionZoneOtherWrap.style.display="none";
     surgeryDetail.value="";
     surgeryMeniscus.value="";
     surgeryMeniscusWrap.style.display="none";
@@ -3623,7 +3649,14 @@ async function saveSurgery(){
     const customDetail=surgeryOtherType.value.trim();
     const side=surgerySide.value;
     const meniscus=surgeryMeniscus.value;
-    const detail=(selectedType==='Tjetër'||selectedDetail==='Tjetër – specifiko')?customDetail:selectedDetail;
+    let detail=(selectedType==='Tjetër'||selectedDetail==='Tjetër – specifiko')?customDetail:selectedDetail;
+    const lesionZone=surgeryLesionZone?surgeryLesionZone.value:"";
+    const lesionZoneOther=surgeryLesionZoneOther?surgeryLesionZoneOther.value.trim():"";
+    if(selectedType==='Lezione'){
+        if(!lesionZone){showSurgeryMessage("Zgjidhni zonën anatomike të lezionit.",false);surgeryLesionZone.focus();return;}
+        if(lesionZone==='Rajon tjetër'&&!lesionZoneOther){showSurgeryMessage("Specifikoni zonën anatomike të lezionit.",false);surgeryLesionZoneOther.focus();return;}
+        detail += " [Zona: "+(lesionZone==='Rajon tjetër'?lesionZoneOther:lesionZone)+"]";
+    }
     const needsMeniscus=detail.includes("Rekonstruksion i ligamentit") || detail.includes("Rekonstruksion i ligamenteve");
     const type=[selectedType,detail,side,needsMeniscus?meniscus:""].filter(Boolean).join(' | ');
     const start=surgeryStart.value,end=surgeryEnd.value;
@@ -3687,7 +3720,10 @@ function editSurgery(row){
     }else surgeryDate.value="";
     const parts=String(row.intervention_type||"").split(" | ");
     const base=parts[0]||"";
-    const detail=parts.length>=3?parts[1]:"";
+    let detail=parts.length>=3?parts[1]:"";
+    const zoneMatch=detail.match(/ \[Zona: (.+)\]$/);
+    const savedLesionZone=zoneMatch?zoneMatch[1]:"";
+    if(zoneMatch) detail=detail.slice(0,zoneMatch.index);
     const side=parts.length>=3?parts[2]:"";
     const meniscus=parts.length>=4?parts[3]:"";
     if(known.includes(base)){
@@ -3702,6 +3738,12 @@ function editSurgery(row){
         updateSurgerySpecificFields();
         surgeryOtherType.value=parts.length>=3?detail:(row.intervention_type||"");
         surgeryOtherWrap.style.display="block";
+    }
+    if(base==='Lezione' && savedLesionZone && surgeryLesionZone){
+        const knownZone=Array.from(surgeryLesionZone.options).some(o=>o.value===savedLesionZone);
+        surgeryLesionZone.value=knownZone?savedLesionZone:"Rajon tjetër";
+        if(!knownZone && surgeryLesionZoneOther) surgeryLesionZoneOther.value=savedLesionZone;
+        if(surgeryLesionZoneOtherWrap) surgeryLesionZoneOtherWrap.style.display=knownZone?"none":"block";
     }
     surgerySide.value=side || "";
     surgeryMeniscus.value=meniscus || "";
