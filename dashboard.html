@@ -1438,6 +1438,8 @@ tr.status-cancelled .appointment-time {
         <option>Ndërhyrje në këmbë</option>
         <option>Ndërhyrje në shpatull</option>
         <option>Ruptura të tendinave</option>
+        <option>Lezione</option>
+        <option>Tumore</option>
         <option value="Tjetër">Tjetër</option>
       </select>
     </div>
@@ -1479,7 +1481,19 @@ tr.status-cancelled .appointment-time {
       <div id="surgeryDuration" class="surgery-duration">Kohëzgjatja: —</div>
     </div>
     <div class="full">
-      <label for="surgeryPrice">Çmimi (ALL) *</label>
+      <label for="surgeryBiopsy">A shoqërohet me biopsi?</label>
+      <select id="surgeryBiopsy">
+        <option value="Jo">Jo</option>
+        <option value="Po">Po</option>
+      </select>
+    </div>
+    <div class="full" id="surgeryBiopsyPriceWrap" style="display:none">
+      <label for="surgeryBiopsyPrice">Çmimi i biopsisë (ALL) *</label>
+      <input id="surgeryBiopsyPrice" type="number" min="0" step="1" placeholder="Vendosni çmimin e biopsisë në lekë">
+      <div class="surgery-help">Ky çmim ruhet veçmas nga çmimi i ndërhyrjes.</div>
+    </div>
+    <div class="full">
+      <label for="surgeryPrice">Çmimi i ndërhyrjes (ALL) *</label>
       <input id="surgeryPrice" type="number" min="0" step="1" placeholder="Vendosni çmimin në lekë">
       <div class="surgery-help">Çmimi vendoset manualisht dhe ruhet në lekë (ALL).</div>
     </div>
@@ -2583,7 +2597,7 @@ async function loadVisits(){
 
     const surgeryResult = await db
         .from("surgical_interventions")
-        .select("id,surgery_date,patient_name,intervention_type,start_time,end_time,price_all,status")
+        .select("id,surgery_date,patient_name,intervention_type,start_time,end_time,price_all,biopsy_price_all,status")
         .eq("surgery_date", date)
         .order("start_time", {ascending:true});
 
@@ -2951,7 +2965,8 @@ async function loadVisits(){
           '<div class="surgery-meta"><strong>NDËRHYRJA:</strong> '+escapeSurgeryHtml(surgery.intervention_type).toLocaleUpperCase("sq-AL")+'</div>'+
           '<div class="surgery-meta"><strong>ORARI:</strong> '+start+' – '+end+'</div>'+
           '<div class="surgery-meta"><strong>KOHËZGJATJA:</strong> '+formatSurgeryDuration(start,end)+'</div>'+
-          '<div class="surgery-price">ÇMIMI: '+Number(surgery.price_all||0).toLocaleString("sq-AL")+' ALL</div>'+
+          '<div class="surgery-price">ÇMIMI I NDËRHYRJES: '+Number(surgery.price_all||0).toLocaleString("sq-AL")+' ALL</div>'+
+          (String(surgery.intervention_type||"").includes("Biopsi: Po")?'<div class="surgery-price">ÇMIMI I BIOPSISË: '+Number(surgery.biopsy_price_all||0).toLocaleString("sq-AL")+' ALL</div>':'')+
           '<div class="surgery-controls">'+
           '<button type="button" class="surgery-start'+(surgeryStatus==="started"?' selected':'')+'" aria-pressed="'+(surgeryStatus==="started"?'true':'false')+'">'+(surgeryStatus==="started"?'✓ NË ZHVILLIM':'Nis ndërhyrjen')+'</button>'+
           '<button type="button" class="surgery-finish'+(surgeryStatus==="finished"?' selected':'')+'" aria-pressed="'+(surgeryStatus==="finished"?'true':'false')+'">'+(surgeryStatus==="finished"?'✓ E PËRFUNDUAR':'Mbaroi')+'</button>'+
@@ -3459,6 +3474,9 @@ const surgerySide = document.getElementById("surgerySide");
 const surgeryStart = document.getElementById("surgeryStart");
 const surgeryEnd = document.getElementById("surgeryEnd");
 const surgeryPrice = document.getElementById("surgeryPrice");
+const surgeryBiopsy = document.getElementById("surgeryBiopsy");
+const surgeryBiopsyPrice = document.getElementById("surgeryBiopsyPrice");
+const surgeryBiopsyPriceWrap = document.getElementById("surgeryBiopsyPriceWrap");
 const surgeryDuration = document.getElementById("surgeryDuration");
 const saveSurgeryButton = document.getElementById("saveSurgeryButton");
 const surgeryCardTitle = document.querySelector("#surgeryCard .card-title");
@@ -3511,7 +3529,9 @@ const surgeryProcedureOptions={
  "Ndërhyrje në dorë":["Sindroma e tunelit karpal","Sindroma e kanalit Guyon","Gishti në këmbëz (trigger finger)","Sëmundja Dupuytren","Ganglion / kist sinovial","Riparim tendini fleksor","Riparim tendini ekstensor","Riparim nervi periferik","Frakturë e gishtave – osteosintezë","Frakturë metakarpale – osteosintezë","Artroplastikë e gishtit","Tjetër – specifiko"],
  "Ndërhyrje në këmbë":["Hallux valgus (korrigjim bunioni)","Hallux rigidus","Gisht çekan / gisht kthetra","Neuroma Morton","Fashit plantar","Riparim tendini i Akilit","Riparim tendinash të tjera","Frakturë e metatarsaleve – osteosintezë","Frakturë e kyçit të këmbës – osteosintezë","Artrodezë e këmbës / kyçit","Heqje ganglioni / kisti","Tjetër – specifiko"],
  "Ndërhyrje në shpatull":["Artroskopi e shpatullës","Riparim i manshetës rotatore (Rotator Cuff)","Rupturë e tendinit supraspinatus – riparim","Rupturë e tendinit infraspinatus – riparim","Rupturë e tendinit subscapularis – riparim","Rupturë masive e manshetës rotatore – riparim","Tenodezë e tendinit të bicepsit","Tenotomi e tendinit të bicepsit","Riparim i labrumit (Bankart)","Stabilizim i shpatullës (Bankart)","Riparim SLAP","Dekompresion subakromial","Akromioplastikë","Heqje e kalcifikimeve të shpatullës","Artroplastikë / protezë totale e shpatullës","Protezë reverse e shpatullës","Tjetër – specifiko"],
- "Ruptura të tendinave":["Rupturë e tendinit të Akilit – riparim","Rupturë e tendinit patelar – riparim","Rupturë e tendinit të kuadricepsit – riparim","Rupturë e tendinit distal të bicepsit – riparim","Rupturë e tendinit proksimal të bicepsit – trajtim","Rupturë e manshetës rotatore – riparim","Rupturë e tendinit supraspinatus – riparim","Rupturë e tendinit infraspinatus – riparim","Rupturë e tendinit subscapularis – riparim","Rupturë e tendinave fleksore të dorës – riparim","Rupturë e tendinave ekstensore të dorës – riparim","Rupturë e tendinave të tjera – riparim","Tjetër – specifiko"]
+ "Ruptura të tendinave":["Rupturë e tendinit të Akilit – riparim","Rupturë e tendinit patelar – riparim","Rupturë e tendinit të kuadricepsit – riparim","Rupturë e tendinit distal të bicepsit – riparim","Rupturë e tendinit proksimal të bicepsit – trajtim","Rupturë e manshetës rotatore – riparim","Rupturë e tendinit supraspinatus – riparim","Rupturë e tendinit infraspinatus – riparim","Rupturë e tendinit subscapularis – riparim","Rupturë e tendinave fleksore të dorës – riparim","Rupturë e tendinave ekstensore të dorës – riparim","Rupturë e tendinave të tjera – riparim","Tjetër – specifiko"],
+ "Lezione":["Lezion kockor","Lezion i indeve të buta","Lezion kërcor","Lezion cistik","Lezion litik","Lezion sklerotik","Lezion i dyshimtë në imazheri","Lezion tjetër – specifiko"],
+ "Tumore":["Tumor kockor beninj","Tumor kockor malinj / i dyshimtë","Tumor i indeve të buta","Tumor periartikular","Tumor i lëkurës / nënlëkurës","Masë tumorale e papërcaktuar","Tumor tjetër – specifiko"]
 };
 function updateSurgerySpecificFields(detailValue){
     const type=surgeryType.value;
@@ -3541,6 +3561,12 @@ surgeryDetail.addEventListener('change',function(){
     if(this.value!=='Tjetër – specifiko') surgeryOtherType.value='';
     updateMeniscusField();
 });
+function updateBiopsyFields(){
+    const hasBiopsy=surgeryBiopsy && surgeryBiopsy.value==="Po";
+    if(surgeryBiopsyPriceWrap) surgeryBiopsyPriceWrap.style.display=hasBiopsy?"block":"none";
+    if(!hasBiopsy && surgeryBiopsyPrice) surgeryBiopsyPrice.value="";
+}
+if(surgeryBiopsy) surgeryBiopsy.addEventListener("change",updateBiopsyFields);
 function resetSurgeryForm(){
     editingSurgeryId=null;
     surgeryDate.value=formatDateDisplay(selectedDate);
@@ -3555,6 +3581,9 @@ function resetSurgeryForm(){
     surgeryStart.value="";
     surgeryEnd.value="";
     surgeryPrice.value="";
+    if(surgeryBiopsy) surgeryBiopsy.value="Jo";
+    if(surgeryBiopsyPrice) surgeryBiopsyPrice.value="";
+    updateBiopsyFields();
     updateSurgeryDuration();
     saveSurgeryButton.textContent="＋ Ruaj Ndërhyrjen";
     if(surgeryCardTitle) surgeryCardTitle.innerHTML=defaultSurgeryCardTitle;
@@ -3599,6 +3628,8 @@ async function saveSurgery(){
     const type=[selectedType,detail,side,needsMeniscus?meniscus:""].filter(Boolean).join(' | ');
     const start=surgeryStart.value,end=surgeryEnd.value;
     const price=Number(surgeryPrice.value);
+    const hasBiopsy=surgeryBiopsy && surgeryBiopsy.value==="Po";
+    const biopsyPrice=hasBiopsy?Number(surgeryBiopsyPrice.value):0;
     if(!name){showSurgeryMessage("Vendosni emrin dhe mbiemrin e pacientit.",false);surgeryPatientName.focus();return;}
     if(!selectedType){showSurgeryMessage("Zgjidhni llojin e ndërhyrjes.",false);return;}
     if(selectedType!=='Tjetër' && !selectedDetail){showSurgeryMessage("Zgjidhni procedurën specifike.",false);surgeryDetail.focus();return;}
@@ -3606,7 +3637,8 @@ async function saveSurgery(){
     if(!side){showSurgeryMessage("Zgjidhni anën e ndërhyrjes.",false);surgerySide.focus();return;}
     if(needsMeniscus && !meniscus){showSurgeryMessage("Zgjidhni nëse ndërhyrja kryhet me suturim apo pa suturim menisku.",false);surgeryMeniscus.focus();return;}
     if(!start||!end||minutesOf(end)<=minutesOf(start)){showSurgeryMessage("Ora e përfundimit duhet të jetë pas orës së fillimit.",false);return;}
-    if(!surgeryPrice.value.trim()||!Number.isFinite(price)||price<0){showSurgeryMessage("Vendosni çmimin në ALL.",false);surgeryPrice.focus();return;}
+    if(!surgeryPrice.value.trim()||!Number.isFinite(price)||price<0){showSurgeryMessage("Vendosni çmimin e ndërhyrjes në ALL.",false);surgeryPrice.focus();return;}
+    if(hasBiopsy && (!surgeryBiopsyPrice.value.trim()||!Number.isFinite(biopsyPrice)||biopsyPrice<0)){showSurgeryMessage("Vendosni çmimin e biopsisë në ALL.",false);surgeryBiopsyPrice.focus();return;}
     const date=parseDisplayDate(surgeryDate.value);
     if(!date){showSurgeryMessage("Vendosni datën në formatin DD/MM/YYYY, p.sh. 18/11/2026.",false);surgeryDate.focus();return;}
     saveSurgeryButton.disabled=true;saveSurgeryButton.textContent="Po ruhet...";
@@ -3614,7 +3646,8 @@ async function saveSurgery(){
         const check=await checkSurgeryConflicts(date,start,end,editingSurgeryId);
         if(check.error) throw check.error;
         if(check.conflict){showSurgeryMessage(check.conflict,false);return;}
-        const payload={surgery_date:date,patient_name:name,intervention_type:type,start_time:start,end_time:end,price_all:price};
+        const savedType=type+(hasBiopsy?" | Biopsi: Po":" | Biopsi: Jo");
+        const payload={surgery_date:date,patient_name:name,intervention_type:savedType,start_time:start,end_time:end,price_all:price,biopsy_price_all:biopsyPrice};
         let result;
         if(editingSurgeryId){
             result=await db.from("surgical_interventions").update(payload).eq("id",editingSurgeryId);
@@ -3676,6 +3709,10 @@ function editSurgery(row){
     surgeryStart.value=String(row.start_time||"").slice(0,5);
     surgeryEnd.value=String(row.end_time||"").slice(0,5);
     surgeryPrice.value=row.price_all??"";
+    const hasBiopsy=String(row.intervention_type||"").includes("Biopsi: Po");
+    if(surgeryBiopsy) surgeryBiopsy.value=hasBiopsy?"Po":"Jo";
+    if(surgeryBiopsyPrice) surgeryBiopsyPrice.value=row.biopsy_price_all??"";
+    updateBiopsyFields();
     updateSurgeryDuration();
     saveSurgeryButton.textContent="Ruaj Ndryshimet e Ndërhyrjes";
     if(surgeryCardTitle) surgeryCardTitle.textContent="✎ NDRYSHO NDËRHYRJEN KIRURGJIKALE";
