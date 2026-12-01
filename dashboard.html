@@ -3023,7 +3023,11 @@ async function loadVisits(){
                 }
                 const params = new URLSearchParams();
                 params.set("card",cardValue);
-                if(visit.visit_type !== "Rikontroll"){
+                if(visit.visit_type === "Rikontroll"){
+                    params.set("recheck","1");
+                    params.set("date",String(visit.appointment_date||date).slice(0,10));
+                    params.set("appointmentId",String(visit.id));
+                }else{
                     params.set("newVisit","1");
                     params.set("date",String(visit.appointment_date||date).slice(0,10));
                 }
