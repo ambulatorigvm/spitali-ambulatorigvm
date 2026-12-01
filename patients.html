@@ -370,6 +370,9 @@ tbody tr:hover {
     <a class="nav active" href="patients.html">
       <span class="nav-icon">♙</span>Pacientët
     </a>
+    <a class="nav" href="patient-documents.html">
+      <span class="nav-icon">▤</span>Dokumentet e skanuara
+    </a>
 
     <a class="nav" href="reports.html">
       <span class="nav-icon">▥</span>Raporte
@@ -449,13 +452,13 @@ tbody tr:hover {
               <tr>
                 <th>#</th>
                 <th>Emër + Mbiemër</th>
-                <th>Nr. i kartelës</th>
+                <th>Nr. i kartelës</th>\n                <th>Dokumentet</th>
               </tr>
             </thead>
 
             <tbody id="patientsBody">
               <tr>
-                <td colspan="3" class="loading">
+                <td colspan="4" class="loading">
                   Po ngarkohen kartelat...
                 </td>
               </tr>
@@ -564,7 +567,7 @@ function hideError() {
 function setLoading(message) {
 
   body.innerHTML =
-    '<tr><td colspan="3" class="loading">' +
+    '<tr><td colspan="4" class="loading">' +
     escapeHtml(message) +
     '</td></tr>';
 
@@ -660,7 +663,7 @@ function renderPatients() {
   if (!rows.length) {
 
     body.innerHTML =
-      '<tr><td colspan="3" class="empty">' +
+      '<tr><td colspan="4" class="empty">' +
       (
         term
           ? "Nuk u gjet asnjë kartelë për këtë kërkim."
@@ -675,6 +678,7 @@ function renderPatients() {
         <td>${from + i + 1}</td>
         <td><strong>${escapeHtml(p.full_name)}</strong></td>
         <td class="number">${escapeHtml(p.card_number || "—")}</td>
+        <td><a class="open-record" href="patient-documents.html?card=${encodeURIComponent(p.card_number || "")}" aria-label="Hap dokumentet e pacientit">Hap kartelën →</a></td>
       </tr>
     `).join("");
 
@@ -829,7 +833,7 @@ async function init() {
     showError(message);
 
     body.innerHTML =
-      '<tr><td colspan="3" class="empty">' +
+      '<tr><td colspan="4" class="empty">' +
       escapeHtml(message) +
       '</td></tr>';
 
