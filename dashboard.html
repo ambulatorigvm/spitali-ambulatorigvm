@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -2134,33 +2135,47 @@ async function resolveOrCreatePatient(name, card, ignoreCurrentSelection){
     if(!String(name||"").trim()) throw new Error("Shkruaj emrin dhe mbiemrin e pacientit.");
     name = String(name).trim();
     card = String(card||"").trim();
-    // Lista aktive është CSV-ja e re. ID-të marrin prefiks që të mos ngatërrohen
-    // me ID-të historike të tabelës patient_cards.
+
+    // Përdor të njëjtën listë aktive CSV që përdor edhe formulari elektronik.
+    const normalizeName = value => String(value||"")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("sq")
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim().replace(/\s+/g, " ");
+
     if(!ignoreCurrentSelection && selectedPatientId && name === selectedPatientName){
-        const selected = await db.from("patient_cards_import_december")
+        const selected = await db.from("patient_cards_active")
             .select("id,full_name,card_number").eq("id",selectedPatientId).limit(1);
         if(selected.error) throw selected.error;
-        if(selected.data && selected.data[0]) return {...selected.data[0], id:"csv:"+selected.data[0].id};
+        if(selected.data && selected.data[0]) return selected.data[0];
     }
+
     if(card){
-        const byCard = await db.from("patient_cards_import_december")
+        const byCard = await db.from("patient_cards_active")
             .select("id,full_name,card_number").eq("card_number",card).limit(2);
         if(byCard.error) throw byCard.error;
         if(byCard.data && byCard.data.length > 1)
-            throw new Error("Ky numër kartele është i përsëritur në listën e re. Zgjidh pacientin e saktë nga sugjerimet me emër.");
-        if(byCard.data && byCard.data[0]) return {...byCard.data[0], id:"csv:"+byCard.data[0].id};
+            throw new Error("Ky numër kartele është i përsëritur në listën CSV. Zgjidh pacientin e saktë.");
+        if(byCard.data && byCard.data[0]) return byCard.data[0];
     }
-    // Edhe kur vizita nuk ka numër kartele, kërko pacientin sipas emrit në CSV.
-    // Numri i kartelës mbetet bosh nëse CSV-ja nuk ka numër për këtë pacient.
-    const byName = await db.from("patient_cards_import_december")
-        .select("id,full_name,card_number").eq("full_name",name).limit(2);
-    if(byName.error) throw byName.error;
-    if(byName.data && byName.data.length === 1) return {...byName.data[0], id:"csv:"+byName.data[0].id};
-    if(byName.data && byName.data.length > 1)
-        throw new Error("Ka disa pacientë me këtë emër. Zgjidh pacientin e saktë nga lista e sugjerimeve.");
+
+    // Kërko fillimisht sipas emrit të parë, pastaj verifiko emrin e plotë.
+    // Kjo toleron ndryshime në hapësira, germa të mëdha/vogla dhe thekse.
+    const firstToken = name.split(/\s+/)[0];
+    const candidates = await db.from("patient_cards_active")
+        .select("id,full_name,card_number")
+        .ilike("full_name", "%" + firstToken + "%")
+        .limit(1000);
+    if(candidates.error) throw candidates.error;
+    const wanted = normalizeName(name);
+    const matches = (candidates.data||[]).filter(row => normalizeName(row.full_name) === wanted);
+    if(matches.length === 1) return matches[0];
+    if(matches.length > 1)
+        throw new Error("Ka disa pacientë me këtë emër në CSV. Duhet të zgjedhim pacientin e saktë.");
+
     if(ignoreCurrentSelection)
-        throw new Error("Pacienti nuk u gjet në listën CSV me këtë emër. Vizita nuk u ndryshua dhe nuk u krijua numër kartele.");
-    throw new Error("Pacienti nuk gjendet në listën e re të kartelave. Nuk u krijua kartelë e re automatike.");
+        throw new Error("Pacienti nuk u gjet në listën aktive CSV. Kontrollo që emri në vizitë të përputhet me emrin në CSV. Vizita nuk u ndryshua dhe nuk u krijua numër kartele.");
+    throw new Error("Pacienti nuk gjendet në listën aktive CSV. Nuk u krijua kartelë e re automatike.");
 }
 
 /* =========================================================
