@@ -165,7 +165,7 @@ const pageParams=new URLSearchParams(location.search);
 const recheckMode=pageParams.get("recheck")==="1";
 const recheckAppointmentId=pageParams.get("appointmentId")||null;
 const recheckRequestedDate=pageParams.get("date")||new Date().toISOString().slice(0,10);
-const patientStorageId=()=>currentPatient ? "csv:"+String(currentPatient.id) : "";
+const patientStorageId=()=>{if(!currentPatient)return "";const id=String(currentPatient.id||"");return id.startsWith("manual:")?id:"csv:"+id;};
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function showMessage(text,type="ok"){const m=$("message");m.textContent=text;m.className="message show "+(type==="err"?"err":"ok");}
 function clearMessage(){$("message").className="message";}
@@ -178,10 +178,16 @@ function setPatient(p){
  $("selectedPatient").classList.add("show");
  $("selectedName").textContent=p.full_name||"Pacient";
  $("selectedMeta").textContent="Nr. i kartelës: "+(p.card_number||"—");
- $("uploadCard").hidden=recheckMode;$("documentsCard").hidden=recheckMode;$("visitFormCard").hidden=recheckMode;$("visitHistoryCard").hidden=recheckMode;$("recheckNotesCard").hidden=!recheckMode;
+ // Rikontrolli hap hapësirën e kartelës dhe materialet e skanuara.
+ // Vizita hap formularin elektronik.
+ $("uploadCard").hidden=false;
+ $("documentsCard").hidden=false;
+ $("visitFormCard").hidden=recheckMode;
+ $("visitHistoryCard").hidden=recheckMode;
+ $("recheckNotesCard").hidden=true;
  $("uploadButton").disabled=!$("scanFile").files.length;
- if(recheckMode){$("recheckDate").value=/^\d{4}-\d{2}-\d{2}$/.test(recheckRequestedDate)?recheckRequestedDate:new Date().toISOString().slice(0,10);$("recheckDoctorNotes").value="";loadRecheckNotes();}
- else{loadDocuments();loadVisits();resetVisitForm();}
+ loadDocuments();
+ if(!recheckMode){loadVisits();resetVisitForm();}
 }
 function resetPatient(){
  currentPatient=null;$("searchArea").style.display="block";$("selectedPatient").classList.remove("show");
@@ -209,7 +215,8 @@ $("uploadButton").addEventListener("click",async()=>{
  const allowed=["application/pdf","image/jpeg","image/png","image/webp"];
  if(!allowed.includes(file.type)){showMessage("Lejohen vetëm PDF, JPG, PNG ose WEBP.","err");return;}
  const button=$("uploadButton");button.disabled=true;button.textContent="Po ngarkohet...";
- const path="csv-"+String(currentPatient.id)+"/"+crypto.randomUUID()+"_"+safeFileName(file.name);
+ const folder=patientStorageId().replace(/[^a-zA-Z0-9_-]/g,"_");
+ const path=folder+"/"+crypto.randomUUID()+"_"+safeFileName(file.name);
  try{
   const upload=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
   if(upload.error)throw upload.error;
@@ -356,6 +363,7 @@ async function init(){
   const params=pageParams;
   const card=params.get("card");
   const patientId=params.get("patientId");
+  const patientName=params.get("patientName")||"";
   if(patientId || card){
    $("patientSearch").value=card||"";
    let found;
@@ -383,6 +391,19 @@ async function init(){
     $("searchArea").style.display="block";
     searchPatients();
    }else searchPatients();
+  }else if(patientName){
+   // Hap hapësirë të veçantë pa numër kartele për emrin e lirë të agjendës.
+   const manualId="manual:"+encodeURIComponent(patientName.trim().toLocaleLowerCase("sq"));
+   setPatient({id:manualId,full_name:patientName.trim(),card_number:""});
+   if(params.get("newVisit")==="1"){
+    const requestedDate=params.get("date");
+    setTimeout(()=>{
+     resetVisitForm();
+     if(requestedDate && /^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) $("visitDate").value=requestedDate;
+     $("visitFormCard").scrollIntoView({behavior:"smooth",block:"start"});
+     $("visitComplaints").focus({preventScroll:true});
+    },350);
+   }
   }
  }catch(error){showMessage("Nuk u lidh me sistemin: "+(error.message||String(error)),"err");}
 }
