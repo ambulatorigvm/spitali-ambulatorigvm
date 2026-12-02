@@ -1854,7 +1854,7 @@ function showPatientSuggestions(items){
 }
 
 async function searchRegisteredPatients(){
-    const query = patientName.value.trim();
+    const query = String(patientName && patientName.value || "").trim();
     if(query.length < 2){
         hidePatientSuggestions();
         return;
@@ -1863,26 +1863,36 @@ async function searchRegisteredPatients(){
     console.log("Kërko pacient:", query);
 
     try{
-        const encoded = encodeURIComponent(query);
-        const url = SUPABASE_URL +
-            "/rest/v1/patient_cards_active?select=id,full_name,card_number" +
-            "&or=(full_name.ilike.*" + encoded + "*,card_number.ilike.*" + encoded + "*)" +
-            "&order=full_name.asc&limit=10";
+        /*
+          Supabase publishable key (sb_publishable_...) duhet të dërgohet
+          në header-in apikey. Mos e dërgo si Bearer/JWT.
+          URLSearchParams kodon saktë hapësirat dhe karakteret e kërkimit.
+        */
+        const filter = "full_name.ilike.*" + query.replace(/[,*()]/g, " ").trim() + "*";
+        const params = new URLSearchParams();
+        params.set("select", "id,full_name,card_number");
+        params.set("or", "(" + filter + ",card_number.ilike.*" + query.replace(/[,*()]/g, " ").trim() + "*)");
+        params.set("order", "full_name.asc");
+        params.set("limit", "10");
 
+        const url = SUPABASE_URL + "/rest/v1/patient_cards_active?" + params.toString();
         const response = await fetch(url, {
             method: "GET",
             headers: {
-                // Publishable key dërgohet në apikey; nuk është JWT/Bearer token.
-                "apikey": SUPABASE_KEY
+                "apikey": SUPABASE_KEY,
+                "Accept": "application/json"
             }
         });
 
-        const data = await response.json();
+        const responseText = await response.text();
+        let data = [];
+        try{ data = responseText ? JSON.parse(responseText) : []; }
+        catch(parseError){ data = { message: responseText || "Përgjigje e pavlefshme nga Supabase" }; }
+
         if(!response.ok){
-            console.error("PATIENT SEARCH ERROR:", data);
-            showPatientSuggestions([]);
+            console.error("PATIENT SEARCH ERROR — HTTP " + response.status + ":", data);
             if(patientSuggestions){
-                patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit të pacientëve.</div>';
+                patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit të pacientëve (HTTP ' + response.status + '). Kontrollo API key dhe aksesin e Supabase.</div>';
                 patientSuggestions.style.display = "block";
             }
             return;
@@ -1897,7 +1907,6 @@ async function searchRegisteredPatients(){
         }
     }
 }
-
 if(cardNumber){
     cardNumber.addEventListener("input", function(){
         if(cardNumber.value.trim() !== "" && cardNumber.value.trim() !== (document.getElementById("cardNumber").dataset.selectedCard || "")){
