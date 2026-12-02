@@ -1837,26 +1837,22 @@ async function searchRegisteredPatients(){
     console.log("Kërko pacient:", query);
 
     try{
-        const encoded = encodeURIComponent(query);
-        const url = SUPABASE_URL +
-            "/rest/v1/patient_cards?select=id,full_name,card_number" +
-            "&or=(full_name.ilike.*" + encoded + "*,card_number.ilike.*" + encoded + "*)" +
-            "&order=full_name.asc&limit=10";
+        const safe = query.replace(/[%,_()]/g, " ").trim();
 
-        const response = await fetch(url, {
-            method: "GET",
-            headers: {
-                "apikey": SUPABASE_KEY,
-                "Authorization": "Bearer " + SUPABASE_KEY
-            }
-        });
+        const { data, error } = await db
+            .from("patient_cards")
+            .select("id, full_name, card_number")
+            .or(
+                "full_name.ilike.%" + safe + "%,card_number.ilike.%" + safe + "%"
+            )
+            .order("full_name", { ascending: true })
+            .limit(10);
 
-        const data = await response.json();
-        if(!response.ok){
-            console.error("PATIENT SEARCH ERROR:", data);
-            showPatientSuggestions([]);
+        if(error){
+            console.error("PATIENT SEARCH ERROR:", error);
             if(patientSuggestions){
-                patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit të pacientëve.</div>';
+                patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit: ' +
+                    (error.message || "Nuk mund të kërkohen pacientët.") + '</div>';
                 patientSuggestions.style.display = "block";
             }
             return;
