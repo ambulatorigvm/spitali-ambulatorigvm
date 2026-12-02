@@ -2853,8 +2853,23 @@ async function loadVisits(){
         card.className =
             "visit-line";
 
-        // Numri i kartelës nuk shfaqet te vizitat; ai qëndron te menuja Pacientët.
-        card.innerHTML = "<strong>Nr. Kartelës:</strong> —";
+        // Shfaq numrin ekzistues nga CSV në agjendë, pa e ruajtur te vizita.
+        // Fusha card_number e appointments mbetet bosh; numri lexohet vetëm nga patient_cards_active.
+        card.innerHTML = "<strong>Nr. Kartelës:</strong> " +
+            (visit.card_number ? escapePatientHtml(String(visit.card_number)) : "—");
+        if(!visit.card_number && visit.patient_name){
+            (async function(){
+                try{
+                    const csvPatient = await findCsvPatient(visit.patient_name);
+                    if(csvPatient && csvPatient.card_number){
+                        card.innerHTML = "<strong>Nr. Kartelës:</strong> " +
+                            escapePatientHtml(String(csvPatient.card_number));
+                    }
+                }catch(error){
+                    console.warn("Nuk u lexua numri i kartelës për agjendën:", error);
+                }
+            })();
+        }
 
         const statusLine =
             document.createElement("div");
