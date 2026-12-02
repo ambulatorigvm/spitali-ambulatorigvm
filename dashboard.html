@@ -2191,8 +2191,8 @@ async function resolveOrCreatePatient(name, card, ignoreCurrentSelection){
     const created=await db.rpc("gvm_register_patient",{p_full_name:name});
     if(created.error) throw created.error;
     const patient=Array.isArray(created.data)?created.data[0]:created.data;
-    if(!patient || !patient.id || !patient.card_number)
-        throw new Error("Regjistrimi nuk ktheu ID dhe numër kartele. Kontrollo funksionin gvm_register_patient në Supabase.");
+    if(!patient || !patient.id)
+        throw new Error("Regjistrimi nuk ktheu ID të pacientit. Kontrollo funksionin gvm_register_patient në Supabase.");
     return patient;
 }
 
@@ -2358,7 +2358,7 @@ async function saveVisit(){
     );
 
 
-    /* GJEJ / REGJISTRO PACIENTIN DHE MERR NUMRIN AUTOMATIK TË KARTELËS */
+    /* GJEJ / REGJISTRO PACIENTIN; PACIENTËT E RINJ MUND TË KENË KARTELË BOSH */
     let patient;
     try{
         patient = await resolveOrCreatePatient(name, card);
@@ -2370,7 +2370,7 @@ async function saveVisit(){
         return;
     }
 
-    // Trego numrin e gjeneruar dhe lidhe agjendën me kartelën.
+    // Lidhe vizitën me pacientin; numri i kartelës mbetet bosh kur nuk ekziston.
     cardNumber.value = patient.card_number || "";
     selectedPatientId = patient.id;
     selectedPatientName = patient.full_name || name;
