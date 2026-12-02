@@ -1,9 +1,14 @@
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spitali GVM — Group Vila Maria</title>
+<title>SPITALI GVM — AMBULATORI GVM</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -715,7 +720,7 @@ input:focus,select:focus{
 
 <style id="mobile-friendly-gvm">
 /* =========================================================
-   MOBILE FRIENDLY – Group Vila Maria
+   MOBILE FRIENDLY – AMBULATORI GVM
 ========================================================= */
 html, body{
   max-width:100%;
@@ -1341,20 +1346,19 @@ tr.status-cancelled .appointment-time {
 <div class="app-shell">
   <aside class="sidebar">
     <div class="brand-mini">
-      <strong>Spitali GVM</strong>
-      <span>Group Vila Maria</span>
+      <strong>SPITALI GVM</strong>
+      <span>AMBULATORI GVM</span>
     </div>
     <button class="nav-item active" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
     <button class="nav-item" type="button" onclick="document.querySelector('.agenda-card').scrollIntoView({behavior:'smooth',block:'start'})"><span class="nav-icon">▣</span><span>Agjenda</span></button>
     <button class="nav-item" type="button" onclick="document.querySelector('#visits').scrollIntoView({behavior:'smooth',block:'start'})"><span class="nav-icon">♙</span><span>Vizitat</span></button>
     <button class="nav-item" type="button" onclick="document.getElementById('surgeryCard').scrollIntoView({behavior:'smooth',block:'start'})"><span class="nav-icon">✚</span><span>Ndërhyrjet</span></button>
     <button class="nav-item disabled" type="button" title="Modul që do të shtohet më vonë"><span class="nav-icon">⌕</span><span>Kërko</span></button>
-    <button class="nav-item" type="button" onclick="window.location.href='patient-documents.html'"><span class="nav-icon">▤</span><span>Kartelat &amp; Dokumente</span></button>
     <button class="nav-item" type="button" onclick="window.location.href='reports.html'"><span class="nav-icon">▥</span><span>Raporte</span></button>
     <button class="nav-item disabled" type="button" title="Modul që do të shtohet më vonë"><span class="nav-icon">⚙</span><span>Cilësimet</span></button>
     <button class="nav-item logout-nav" id="logoutButton" type="button"><span class="nav-icon">↪</span><span>Dil</span></button>
     <div class="sidebar-footer">
-      Spitali GVM<br>Group Vila Maria<br>Sistemi i Menaxhimit të Vizitave
+      SPITALI GVM<br>AMBULATORI GVM<br>Sistemi i Menaxhimit të Vizitave
     </div>
   </aside>
 
@@ -1363,9 +1367,9 @@ tr.status-cancelled .appointment-time {
       <div class="hospital-logo">
         <div class="logo-mark">✚</div>
         <div class="logo-names">
-          <div class="hospital-name">Spitali GVM</div>
+          <div class="hospital-name">SPITALI GVM</div>
           <div class="logo-divider"></div>
-          <div class="ambulatory-name">Group Vila Maria</div>
+          <div class="ambulatory-name">AMBULATORI GVM</div>
         </div>
       </div>
       <div class="top-date" id="topDate"></div>
@@ -1402,7 +1406,7 @@ tr.status-cancelled .appointment-time {
           </div>
 
           <label for="cardNumber">Nr. kartelës <span style="font-weight:500;color:#8aa0aa">(opsionale)</span></label>
-          <input type="text" id="cardNumber" placeholder="" autocomplete="off" readonly>
+          <input type="text" id="cardNumber" placeholder="Shkruani nr. e kartelës" autocomplete="off">
 
           <label for="appointmentTime">Orari *</label>
           <select id="appointmentTime"><option value="">Zgjidh orën</option></select>
@@ -1432,27 +1436,12 @@ tr.status-cancelled .appointment-time {
         <option>Heqje materiali osteosinteze</option>
         <option>Ndërhyrje në dorë</option>
         <option>Ndërhyrje në këmbë</option>
-        <option>Ndërhyrje në shpatull</option>
-        <option>Ruptura të tendinave</option>
-        <option>Lezione</option>
-        <option>Tumore</option>
         <option value="Tjetër">Tjetër</option>
       </select>
     </div>
     <div class="full" id="surgeryDetailWrap" style="display:none">
       <label for="surgeryDetail">Procedura specifike *</label>
       <select id="surgeryDetail"><option value="">Zgjidhni procedurën</option></select>
-    </div>
-    <div class="full" id="surgeryLesionZoneWrap" style="display:none">
-      <label for="surgeryLesionZone">Zona anatomike e lezionit *</label>
-      <select id="surgeryLesionZone">
-        <option value="">Zgjidhni zonën anatomike</option>
-        <option>Kraharor / klavikulë</option><option>Shpatull / skapulë</option><option>Humerus</option><option>Bërryl</option><option>Radius / ulna</option><option>Dorë / gishta</option><option>Pelvis</option><option>Koksofemorale</option><option>Femur</option><option>Gju</option><option>Tibia / fibula</option><option>Kyç këmbë / shputë</option><option>Inde të buta – gjymtyrë e sipërme</option><option>Inde të buta – gjymtyrë e poshtme</option><option>Inde të buta – trung</option><option>Rajon tjetër</option>
-      </select>
-    </div>
-    <div class="full" id="surgeryLesionZoneOtherWrap" style="display:none">
-      <label for="surgeryLesionZoneOther">Specifikoni zonën anatomike *</label>
-      <input id="surgeryLesionZoneOther" type="text" placeholder="Shkruani zonën anatomike të lezionit">
     </div>
     <div class="full" id="surgeryMeniscusWrap" style="display:none">
       <label for="surgeryMeniscus">Trajtimi i meniskut *</label>
@@ -1488,19 +1477,7 @@ tr.status-cancelled .appointment-time {
       <div id="surgeryDuration" class="surgery-duration">Kohëzgjatja: —</div>
     </div>
     <div class="full">
-      <label for="surgeryBiopsy">A shoqërohet me biopsi?</label>
-      <select id="surgeryBiopsy">
-        <option value="Jo">Jo</option>
-        <option value="Po">Po</option>
-      </select>
-    </div>
-    <div class="full" id="surgeryBiopsyPriceWrap" style="display:none">
-      <label for="surgeryBiopsyPrice">Çmimi i biopsisë (ALL) *</label>
-      <input id="surgeryBiopsyPrice" type="number" min="0" step="1" placeholder="Vendosni çmimin e biopsisë në lekë">
-      <div class="surgery-help">Ky çmim ruhet veçmas nga çmimi i ndërhyrjes.</div>
-    </div>
-    <div class="full">
-      <label for="surgeryPrice">Çmimi i ndërhyrjes (ALL) *</label>
+      <label for="surgeryPrice">Çmimi (ALL) *</label>
       <input id="surgeryPrice" type="number" min="0" step="1" placeholder="Vendosni çmimin në lekë">
       <div class="surgery-help">Çmimi vendoset manualisht dhe ruhet në lekë (ALL).</div>
     </div>
@@ -1567,7 +1544,7 @@ tr.status-cancelled .appointment-time {
   <div class="edit-box">
     <div class="edit-head"><h3>✎ Ndrysho Vizitën</h3><button class="edit-close" id="editClose" type="button">×</button></div>
     <label for="editPatientName">Emër + Mbiemër *</label><input id="editPatientName" type="text" autocomplete="off">
-    <label for="editCardNumber">Nr. kartelës</label><input id="editCardNumber" type="text" autocomplete="off" readonly value="">
+    <label for="editCardNumber">Nr. kartelës</label><input id="editCardNumber" type="text" autocomplete="off">
     <label for="editVisitType">Lloji i vizitës *</label>
     <select id="editVisitType"><option value="Vizitë">Vizitë</option><option value="Rikontroll">Rikontroll</option></select>
     <div class="edit-payment" id="editPaymentBox"><label>Pagesa</label><label><input type="radio" name="editPayment" value="Me pagesë"> Me pagesë</label><label><input type="radio" name="editPayment" value="Pa pagesë"> Pa pagesë</label></div>
@@ -1628,7 +1605,7 @@ const SUPABASE_URL =
     "https://ubpteaqdkxcriqyaxrux.supabase.co";
 
 const SUPABASE_KEY =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVicHRlYXFka3hjcmlxeWF4cnV4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwODEyMDEsImV4cCI6MjEwNTY1NzIwMX0.B0YToc4g-8e4K2sG0D1m58LWhuqbtr6dZLW3AOFKawg";
+    "sb_publishable_dirq3uo9Qy1ez37JkEnciA_sSmYleDZ";
 
 
 const db =
@@ -1637,7 +1614,7 @@ const db =
         SUPABASE_KEY
     );
 
-console.log("Group Vila Maria: Supabase client u inicializua");
+console.log("AMBULATORI GVM: Supabase client u inicializua");
 
 
 /* =========================================================
@@ -1749,8 +1726,6 @@ const paymentBox = document.getElementById("paymentBox");
 const appointmentTime = document.getElementById("appointmentTime");
 const patientSuggestions = document.getElementById("patientSuggestions");
 let patientSearchTimer = null;
-let selectedPatientId = null;
-let selectedPatientName = "";
 
 /* =========================================================
    ORARI SIPAS PËRDORUESIT
@@ -1837,15 +1812,14 @@ function showPatientSuggestions(items){
     items.forEach(function(patient){
         const row = document.createElement("div");
         row.className = "patient-suggestion";
-        row.innerHTML = '<span class="patient-suggestion-name"></span>';
+        row.innerHTML = '<span class="patient-suggestion-name"></span><span class="patient-suggestion-card"></span>';
         row.querySelector(".patient-suggestion-name").textContent = patient.full_name || "";
+        row.querySelector(".patient-suggestion-card").textContent =
+            patient.card_number ? "Kartela: " + patient.card_number : "";
         row.addEventListener("mousedown", function(event){
             event.preventDefault();
             patientName.value = patient.full_name || "";
-            cardNumber.value = "";
-            cardNumber.dataset.selectedCard = "";
-            selectedPatientId = patient.id || null;
-            selectedPatientName = patient.full_name || "";
+            cardNumber.value = patient.card_number || "";
             hidePatientSuggestions();
         });
         patientSuggestions.appendChild(row);
@@ -1854,7 +1828,7 @@ function showPatientSuggestions(items){
 }
 
 async function searchRegisteredPatients(){
-    const query = String(patientName && patientName.value || "").trim();
+    const query = patientName.value.trim();
     if(query.length < 2){
         hidePatientSuggestions();
         return;
@@ -1863,37 +1837,26 @@ async function searchRegisteredPatients(){
     console.log("Kërko pacient:", query);
 
     try{
-        /*
-          Supabase publishable key (sb_publishable_...) duhet të dërgohet
-          në header-in apikey. Mos e dërgo si Bearer/JWT.
-          URLSearchParams kodon saktë hapësirat dhe karakteret e kërkimit.
-        */
-        const filter = "full_name.ilike.*" + query.replace(/[,*()]/g, " ").trim() + "*";
-        const params = new URLSearchParams();
-        params.set("select", "id,full_name,card_number");
-        params.set("or", "(" + filter + ",card_number.ilike.*" + query.replace(/[,*()]/g, " ").trim() + "*)");
-        params.set("order", "full_name.asc");
-        params.set("limit", "10");
+        const encoded = encodeURIComponent(query);
+        const url = SUPABASE_URL +
+            "/rest/v1/patient_cards?select=id,full_name,card_number" +
+            "&or=(full_name.ilike.*" + encoded + "*,card_number.ilike.*" + encoded + "*)" +
+            "&order=full_name.asc&limit=10";
 
-        const url = SUPABASE_URL + "/rest/v1/patient_cards_active?" + params.toString();
         const response = await fetch(url, {
             method: "GET",
             headers: {
                 "apikey": SUPABASE_KEY,
-                "Authorization": "Bearer " + SUPABASE_KEY,
-                "Accept": "application/json"
+                "Authorization": "Bearer " + SUPABASE_KEY
             }
         });
 
-        const responseText = await response.text();
-        let data = [];
-        try{ data = responseText ? JSON.parse(responseText) : []; }
-        catch(parseError){ data = { message: responseText || "Përgjigje e pavlefshme nga Supabase" }; }
-
+        const data = await response.json();
         if(!response.ok){
-            console.error("PATIENT SEARCH ERROR — HTTP " + response.status + ":", data);
+            console.error("PATIENT SEARCH ERROR:", data);
+            showPatientSuggestions([]);
             if(patientSuggestions){
-                patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit të pacientëve (HTTP ' + response.status + '). Kontrollo API key dhe aksesin e Supabase.</div>';
+                patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit të pacientëve.</div>';
                 patientSuggestions.style.display = "block";
             }
             return;
@@ -1908,21 +1871,9 @@ async function searchRegisteredPatients(){
         }
     }
 }
-if(cardNumber){
-    cardNumber.addEventListener("input", function(){
-        if(cardNumber.value.trim() !== "" && cardNumber.value.trim() !== (document.getElementById("cardNumber").dataset.selectedCard || "")){
-            selectedPatientId = null;
-            selectedPatientName = "";
-        }
-    });
-}
 
 if(patientName){
     patientName.addEventListener("input", function(){
-        if(patientName.value.trim() !== selectedPatientName){
-            selectedPatientId = null;
-            selectedPatientName = "";
-        }
         clearTimeout(patientSearchTimer);
         patientSearchTimer = setTimeout(searchRegisteredPatients, 300);
     });
@@ -2136,29 +2087,6 @@ function showMessage(
 
 
 /* =========================================================
-   PACIENTI: KERKO VETEM NE CSV - KUR NUK GJENDET, VAZHDO PA KARTELË
-========================================================= */
-async function findCsvPatient(name){
-    name = String(name || "").trim();
-    if(!name) return null;
-    if(selectedPatientId && name.toLocaleLowerCase("sq") === String(selectedPatientName||"").trim().toLocaleLowerCase("sq")){
-        const selected = await db.from("patient_cards_active")
-            .select("id,full_name,card_number").eq("id",selectedPatientId).limit(1);
-        if(selected.error) throw selected.error;
-        if(selected.data && selected.data[0]) return selected.data[0];
-    }
-    // Përputhje e plotë, jo kërkim i pjesshëm me limit 1000.
-    const exact = await db.from("patient_cards_active")
-        .select("id,full_name,card_number")
-        .ilike("full_name", name)
-        .limit(2);
-    if(exact.error) throw exact.error;
-    if(exact.data && exact.data.length > 1)
-        throw new Error("Ka më shumë se një pacient me këtë emër në CSV. Zgjidhe nga sugjerimet.");
-    return exact.data && exact.data[0] ? exact.data[0] : null;
-}
-
-/* =========================================================
    RUAJ VIZITEN
 ========================================================= */
 
@@ -2320,26 +2248,6 @@ async function saveVisit(){
     );
 
 
-    /* Kërko në CSV vetëm për të lexuar numrin ekzistues; mungesa nuk pengon vizitën. */
-    let patient = null;
-    try{
-        patient = await findCsvPatient(name);
-    }catch(err){
-        console.error("CSV LOOKUP ERROR:",err);
-        showMessage("Nuk u kontrollua lista CSV: "+(err.message||err),"error");
-        saveButton.disabled=false;
-        saveButton.textContent="Ruaj Vizitën";
-        return;
-    }
-    cardNumber.value = "";
-    if(patient){
-        selectedPatientId = patient.id;
-        selectedPatientName = patient.full_name || name;
-    }else{
-        selectedPatientId = null;
-        selectedPatientName = "";
-    }
-
     /* INSERT SUPABASE */
 
     let result;
@@ -2351,10 +2259,7 @@ async function saveVisit(){
                 appointment_date: date,
                 appointment_time: time,
                 patient_name: name,
-                // Numri i kartelës ruhet vetëm në regjistrin Pacientët, jo te vizita.
-                // ID-ja CSV mbahet për të hapur kartelën elektronike e saktë.
-                card_number: null,
-                patient_card_id: patient ? String(patient.id) : null,
+                card_number: card || null,
                 visit_type: type,
                 payment_status: payment,
                 status: "scheduled"
@@ -2415,9 +2320,6 @@ async function saveVisit(){
 
     cardNumber.value =
         "";
-    cardNumber.dataset.selectedCard = "";
-    selectedPatientId = null;
-    selectedPatientName = "";
 
     appointmentTime.value =
         "";
@@ -2642,7 +2544,7 @@ async function loadVisits(){
         await db
             .from("appointments")
             .select(
-                "id, appointment_date, appointment_time, patient_name, card_number, patient_card_id, visit_type, payment_status, status"
+                "id, appointment_date, appointment_time, patient_name, card_number, visit_type, payment_status, status"
             )
             .eq(
                 "appointment_date",
@@ -2679,7 +2581,7 @@ async function loadVisits(){
 
     const surgeryResult = await db
         .from("surgical_interventions")
-        .select("id,surgery_date,patient_name,intervention_type,start_time,end_time,price_all,biopsy_price_all,status")
+        .select("id,surgery_date,patient_name,intervention_type,start_time,end_time,price_all,status")
         .eq("surgery_date", date)
         .order("start_time", {ascending:true});
 
@@ -2862,23 +2764,9 @@ async function loadVisits(){
         card.className =
             "visit-line";
 
-        // Shfaq numrin ekzistues nga CSV në agjendë, pa e ruajtur te vizita.
-        // Fusha card_number e appointments mbetet bosh; numri lexohet vetëm nga patient_cards_active.
-        card.innerHTML = "<strong>Nr. Kartelës:</strong> " +
-            (visit.card_number ? escapePatientHtml(String(visit.card_number)) : "—");
-        if(!visit.card_number && visit.patient_name){
-            (async function(){
-                try{
-                    const csvPatient = await findCsvPatient(visit.patient_name);
-                    if(csvPatient && csvPatient.card_number){
-                        card.innerHTML = "<strong>Nr. Kartelës:</strong> " +
-                            escapePatientHtml(String(csvPatient.card_number));
-                    }
-                }catch(error){
-                    console.warn("Nuk u lexua numri i kartelës për agjendën:", error);
-                }
-            })();
-        }
+        card.innerHTML =
+            "<strong>Nr. Kartelës:</strong> " +
+            (visit.card_number || "—");
 
         const statusLine =
             document.createElement("div");
@@ -3009,41 +2897,6 @@ async function loadVisits(){
             openDeleteConfirm(visit.id);
         });
 
-        const recordButton = document.createElement("button");
-        recordButton.type = "button";
-        recordButton.className = "visit-status-button";
-        recordButton.textContent = visit.visit_type === "Rikontroll" ? "▣ Hap kartelën elektronike" : "✎ Hap formularin elektronik";
-        recordButton.style.fontWeight = "800";
-        recordButton.addEventListener("click", async function(event){
-            event.preventDefault();
-            event.stopPropagation();
-            recordButton.disabled = true;
-            try{
-                const patient = await findCsvPatient(visit.patient_name || "");
-                const params = new URLSearchParams();
-                if(patient){
-                    params.set("patientId",String(patient.id));
-                    if(patient.card_number) params.set("card",String(patient.card_number));
-                }else{
-                    // Emri i lirë nuk krijon pacient/kartelë. Hap faqen e kartelave me kërkimin gati.
-                    params.set("patientName",String(visit.patient_name||""));
-                }
-                if(visit.visit_type === "Rikontroll"){
-                    params.set("recheck","1");
-                    params.set("date",String(visit.appointment_date||date).slice(0,10));
-                    params.set("appointmentId",String(visit.id));
-                }else{
-                    params.set("newVisit","1");
-                    params.set("date",String(visit.appointment_date||date).slice(0,10));
-                }
-                window.location.href = "patient-documents.html?"+params.toString();
-            }catch(error){
-                showMessage("Nuk u hap hapësira elektronike: "+(error.message||error),"error");
-                recordButton.disabled = false;
-            }
-        });
-
-        controls.appendChild(recordButton);
         controls.appendChild(arrived);
         controls.appendChild(finished);
         controls.appendChild(cancelled);
@@ -3096,8 +2949,7 @@ async function loadVisits(){
           '<div class="surgery-meta"><strong>NDËRHYRJA:</strong> '+escapeSurgeryHtml(surgery.intervention_type).toLocaleUpperCase("sq-AL")+'</div>'+
           '<div class="surgery-meta"><strong>ORARI:</strong> '+start+' – '+end+'</div>'+
           '<div class="surgery-meta"><strong>KOHËZGJATJA:</strong> '+formatSurgeryDuration(start,end)+'</div>'+
-          '<div class="surgery-price">ÇMIMI I NDËRHYRJES: '+Number(surgery.price_all||0).toLocaleString("sq-AL")+' ALL</div>'+
-          (String(surgery.intervention_type||"").includes("Biopsi: Po")?'<div class="surgery-price">ÇMIMI I BIOPSISË: '+Number(surgery.biopsy_price_all||0).toLocaleString("sq-AL")+' ALL</div>':'')+
+          '<div class="surgery-price">ÇMIMI: '+Number(surgery.price_all||0).toLocaleString("sq-AL")+' ALL</div>'+
           '<div class="surgery-controls">'+
           '<button type="button" class="surgery-start'+(surgeryStatus==="started"?' selected':'')+'" aria-pressed="'+(surgeryStatus==="started"?'true':'false')+'">'+(surgeryStatus==="started"?'✓ NË ZHVILLIM':'Nis ndërhyrjen')+'</button>'+
           '<button type="button" class="surgery-finish'+(surgeryStatus==="finished"?' selected':'')+'" aria-pressed="'+(surgeryStatus==="finished"?'true':'false')+'">'+(surgeryStatus==="finished"?'✓ E PËRFUNDUAR':'Mbaroi')+'</button>'+
@@ -3178,7 +3030,7 @@ function openEditVisit(visit){
     editingVisitId=visit.id;
     fillEditTimes();
     document.getElementById("editPatientName").value=visit.patient_name || "";
-    document.getElementById("editCardNumber").value="";
+    document.getElementById("editCardNumber").value=visit.card_number || "";
     document.getElementById("editVisitType").value=visit.visit_type || "Vizitë";
     document.getElementById("editAppointmentTime").value=visit.appointment_time ? String(visit.appointment_time).substring(0,5) : "";
     document.querySelectorAll('input[name="editPayment"]').forEach(r=>r.checked=(r.value===visit.payment_status));
@@ -3194,7 +3046,7 @@ function closeEditVisit(){
 async function saveEditedVisit(){
     if(!editingVisitId) return;
     const name=document.getElementById("editPatientName").value.trim();
-    const card="";
+    const card=document.getElementById("editCardNumber").value.trim();
     const type=document.getElementById("editVisitType").value;
     const time=document.getElementById("editAppointmentTime").value;
     const selected=document.querySelector('input[name="editPayment"]:checked');
@@ -3224,14 +3076,7 @@ async function saveEditedVisit(){
         return;
     }
 
-    let matchedPatient=null;
-    try{matchedPatient=await findCsvPatient(name);}catch(err){showMessage("Gabim gjatë kontrollit të CSV: "+err.message,"error");return;}
-    const result=await db.from("appointments").update({
-        patient_name:name,
-        card_number:null,
-        patient_card_id:matchedPatient ? String(matchedPatient.id) : null,
-        visit_type:type,appointment_time:time,payment_status:payment
-    }).eq("id",editingVisitId);
+    const result=await db.from("appointments").update({patient_name:name,card_number:card||null,visit_type:type,appointment_time:time,payment_status:payment}).eq("id",editingVisitId);
     if(result.error){showMessage("Gabim gjatë ndryshimit: "+result.error.message,"error");return;}
     closeEditVisit();
     playGvmSound("edit");
@@ -3612,13 +3457,6 @@ const surgerySide = document.getElementById("surgerySide");
 const surgeryStart = document.getElementById("surgeryStart");
 const surgeryEnd = document.getElementById("surgeryEnd");
 const surgeryPrice = document.getElementById("surgeryPrice");
-const surgeryLesionZoneWrap=document.getElementById("surgeryLesionZoneWrap");
-const surgeryLesionZone=document.getElementById("surgeryLesionZone");
-const surgeryLesionZoneOtherWrap=document.getElementById("surgeryLesionZoneOtherWrap");
-const surgeryLesionZoneOther=document.getElementById("surgeryLesionZoneOther");
-const surgeryBiopsy = document.getElementById("surgeryBiopsy");
-const surgeryBiopsyPrice = document.getElementById("surgeryBiopsyPrice");
-const surgeryBiopsyPriceWrap = document.getElementById("surgeryBiopsyPriceWrap");
 const surgeryDuration = document.getElementById("surgeryDuration");
 const saveSurgeryButton = document.getElementById("saveSurgeryButton");
 const surgeryCardTitle = document.querySelector("#surgeryCard .card-title");
@@ -3669,11 +3507,7 @@ const surgeryProcedureOptions={
  "Osteosintezë":["Osteosintezë me pllakë dhe vida","Osteosintezë me vida","Gozhdë intramedulare","Osteosintezë me tela Kirschner (K-wire)","Osteosintezë me cerklazh","Fiksator i jashtëm","Osteosintezë e frakturës së qafës së femurit","Osteosintezë e frakturës së kyçit të këmbës","Osteosintezë e frakturës së radiusit / ulna","Tjetër – specifiko"],
  "Heqje materiali osteosinteze":["Heqje pllake dhe vidash","Heqje vidash","Heqje gozhde intramedulare","Heqje telash Kirschner","Heqje cerklazhi","Heqje fiksatori të jashtëm","Heqje e pjesshme e materialit","Tjetër – specifiko"],
  "Ndërhyrje në dorë":["Sindroma e tunelit karpal","Sindroma e kanalit Guyon","Gishti në këmbëz (trigger finger)","Sëmundja Dupuytren","Ganglion / kist sinovial","Riparim tendini fleksor","Riparim tendini ekstensor","Riparim nervi periferik","Frakturë e gishtave – osteosintezë","Frakturë metakarpale – osteosintezë","Artroplastikë e gishtit","Tjetër – specifiko"],
- "Ndërhyrje në këmbë":["Hallux valgus (korrigjim bunioni)","Hallux rigidus","Gisht çekan / gisht kthetra","Neuroma Morton","Fashit plantar","Riparim tendini i Akilit","Riparim tendinash të tjera","Frakturë e metatarsaleve – osteosintezë","Frakturë e kyçit të këmbës – osteosintezë","Artrodezë e këmbës / kyçit","Heqje ganglioni / kisti","Tjetër – specifiko"],
- "Ndërhyrje në shpatull":["Artroskopi e shpatullës","Riparim i manshetës rotatore (Rotator Cuff)","Rupturë e tendinit supraspinatus – riparim","Rupturë e tendinit infraspinatus – riparim","Rupturë e tendinit subscapularis – riparim","Rupturë masive e manshetës rotatore – riparim","Tenodezë e tendinit të bicepsit","Tenotomi e tendinit të bicepsit","Riparim i labrumit (Bankart)","Stabilizim i shpatullës (Bankart)","Riparim SLAP","Dekompresion subakromial","Akromioplastikë","Heqje e kalcifikimeve të shpatullës","Artroplastikë / protezë totale e shpatullës","Protezë reverse e shpatullës","Tjetër – specifiko"],
- "Ruptura të tendinave":["Rupturë e tendinit të Akilit – riparim","Rupturë e tendinit patelar – riparim","Rupturë e tendinit të kuadricepsit – riparim","Rupturë e tendinit distal të bicepsit – riparim","Rupturë e tendinit proksimal të bicepsit – trajtim","Rupturë e manshetës rotatore – riparim","Rupturë e tendinit supraspinatus – riparim","Rupturë e tendinit infraspinatus – riparim","Rupturë e tendinit subscapularis – riparim","Rupturë e tendinave fleksore të dorës – riparim","Rupturë e tendinave ekstensore të dorës – riparim","Rupturë e tendinave të tjera – riparim","Tjetër – specifiko"],
- "Lezione":["Lezion kockor","Lezion i indeve të buta","Lezion kërcor","Lezion cistik","Lezion litik","Lezion sklerotik","Lezion i dyshimtë në imazheri","Lezion tjetër – specifiko"],
- "Tumore":["Tumor kockor beninj","Tumor kockor malinj / i dyshimtë","Tumor i indeve të buta","Tumor periartikular","Tumor i lëkurës / nënlëkurës","Masë tumorale e papërcaktuar","Tumor tjetër – specifiko"]
+ "Ndërhyrje në këmbë":["Hallux valgus (korrigjim bunioni)","Hallux rigidus","Gisht çekan / gisht kthetra","Neuroma Morton","Fashit plantar","Riparim tendini i Akilit","Riparim tendinash të tjera","Frakturë e metatarsaleve – osteosintezë","Frakturë e kyçit të këmbës – osteosintezë","Artrodezë e këmbës / kyçit","Heqje ganglioni / kisti","Tjetër – specifiko"]
 };
 function updateSurgerySpecificFields(detailValue){
     const type=surgeryType.value;
@@ -3682,10 +3516,6 @@ function updateSurgerySpecificFields(detailValue){
     opts.forEach(function(label){const o=document.createElement('option');o.value=label;o.textContent=label;surgeryDetail.appendChild(o);});
     surgeryDetailWrap.style.display=opts.length?'block':'none';
     surgerySideWrap.style.display=type?'block':'none';
-    const isLesion=type==='Lezione';
-    if(surgeryLesionZoneWrap) surgeryLesionZoneWrap.style.display=isLesion?'block':'none';
-    if(!isLesion){if(surgeryLesionZone) surgeryLesionZone.value='';if(surgeryLesionZoneOther) surgeryLesionZoneOther.value='';}
-    if(surgeryLesionZoneOtherWrap) surgeryLesionZoneOtherWrap.style.display=(isLesion && surgeryLesionZone && surgeryLesionZone.value==='Rajon tjetër')?'block':'none';
     surgeryOtherWrap.style.display=(type==='Tjetër'||detailValue==='Tjetër – specifiko')?'block':'none';
     if(detailValue && opts.includes(detailValue)) surgeryDetail.value=detailValue;
     else if(detailValue && !opts.includes(detailValue) && type==='Tjetër') surgeryOtherType.value=detailValue;
@@ -3707,25 +3537,12 @@ surgeryDetail.addEventListener('change',function(){
     if(this.value!=='Tjetër – specifiko') surgeryOtherType.value='';
     updateMeniscusField();
 });
-if(surgeryLesionZone) surgeryLesionZone.addEventListener('change',function(){
-    if(surgeryLesionZoneOtherWrap) surgeryLesionZoneOtherWrap.style.display=this.value==='Rajon tjetër'?'block':'none';
-    if(this.value!=='Rajon tjetër' && surgeryLesionZoneOther) surgeryLesionZoneOther.value='';
-});
-function updateBiopsyFields(){
-    const hasBiopsy=surgeryBiopsy && surgeryBiopsy.value==="Po";
-    if(surgeryBiopsyPriceWrap) surgeryBiopsyPriceWrap.style.display=hasBiopsy?"block":"none";
-    if(!hasBiopsy && surgeryBiopsyPrice) surgeryBiopsyPrice.value="";
-}
-if(surgeryBiopsy) surgeryBiopsy.addEventListener("change",updateBiopsyFields);
 function resetSurgeryForm(){
     editingSurgeryId=null;
     surgeryDate.value=formatDateDisplay(selectedDate);
     surgeryPatientName.value="";
     surgeryType.value="";
     surgeryOtherType.value="";
-    if(surgeryLesionZone) surgeryLesionZone.value="";
-    if(surgeryLesionZoneOther) surgeryLesionZoneOther.value="";
-    if(surgeryLesionZoneOtherWrap) surgeryLesionZoneOtherWrap.style.display="none";
     surgeryDetail.value="";
     surgeryMeniscus.value="";
     surgeryMeniscusWrap.style.display="none";
@@ -3734,9 +3551,6 @@ function resetSurgeryForm(){
     surgeryStart.value="";
     surgeryEnd.value="";
     surgeryPrice.value="";
-    if(surgeryBiopsy) surgeryBiopsy.value="Jo";
-    if(surgeryBiopsyPrice) surgeryBiopsyPrice.value="";
-    updateBiopsyFields();
     updateSurgeryDuration();
     saveSurgeryButton.textContent="＋ Ruaj Ndërhyrjen";
     if(surgeryCardTitle) surgeryCardTitle.innerHTML=defaultSurgeryCardTitle;
@@ -3776,20 +3590,11 @@ async function saveSurgery(){
     const customDetail=surgeryOtherType.value.trim();
     const side=surgerySide.value;
     const meniscus=surgeryMeniscus.value;
-    let detail=(selectedType==='Tjetër'||selectedDetail==='Tjetër – specifiko')?customDetail:selectedDetail;
-    const lesionZone=surgeryLesionZone?surgeryLesionZone.value:"";
-    const lesionZoneOther=surgeryLesionZoneOther?surgeryLesionZoneOther.value.trim():"";
-    if(selectedType==='Lezione'){
-        if(!lesionZone){showSurgeryMessage("Zgjidhni zonën anatomike të lezionit.",false);surgeryLesionZone.focus();return;}
-        if(lesionZone==='Rajon tjetër'&&!lesionZoneOther){showSurgeryMessage("Specifikoni zonën anatomike të lezionit.",false);surgeryLesionZoneOther.focus();return;}
-        detail += " [Zona: "+(lesionZone==='Rajon tjetër'?lesionZoneOther:lesionZone)+"]";
-    }
+    const detail=(selectedType==='Tjetër'||selectedDetail==='Tjetër – specifiko')?customDetail:selectedDetail;
     const needsMeniscus=detail.includes("Rekonstruksion i ligamentit") || detail.includes("Rekonstruksion i ligamenteve");
     const type=[selectedType,detail,side,needsMeniscus?meniscus:""].filter(Boolean).join(' | ');
     const start=surgeryStart.value,end=surgeryEnd.value;
     const price=Number(surgeryPrice.value);
-    const hasBiopsy=surgeryBiopsy && surgeryBiopsy.value==="Po";
-    const biopsyPrice=hasBiopsy?Number(surgeryBiopsyPrice.value):0;
     if(!name){showSurgeryMessage("Vendosni emrin dhe mbiemrin e pacientit.",false);surgeryPatientName.focus();return;}
     if(!selectedType){showSurgeryMessage("Zgjidhni llojin e ndërhyrjes.",false);return;}
     if(selectedType!=='Tjetër' && !selectedDetail){showSurgeryMessage("Zgjidhni procedurën specifike.",false);surgeryDetail.focus();return;}
@@ -3797,8 +3602,7 @@ async function saveSurgery(){
     if(!side){showSurgeryMessage("Zgjidhni anën e ndërhyrjes.",false);surgerySide.focus();return;}
     if(needsMeniscus && !meniscus){showSurgeryMessage("Zgjidhni nëse ndërhyrja kryhet me suturim apo pa suturim menisku.",false);surgeryMeniscus.focus();return;}
     if(!start||!end||minutesOf(end)<=minutesOf(start)){showSurgeryMessage("Ora e përfundimit duhet të jetë pas orës së fillimit.",false);return;}
-    if(!surgeryPrice.value.trim()||!Number.isFinite(price)||price<0){showSurgeryMessage("Vendosni çmimin e ndërhyrjes në ALL.",false);surgeryPrice.focus();return;}
-    if(hasBiopsy && (!surgeryBiopsyPrice.value.trim()||!Number.isFinite(biopsyPrice)||biopsyPrice<0)){showSurgeryMessage("Vendosni çmimin e biopsisë në ALL.",false);surgeryBiopsyPrice.focus();return;}
+    if(!surgeryPrice.value.trim()||!Number.isFinite(price)||price<0){showSurgeryMessage("Vendosni çmimin në ALL.",false);surgeryPrice.focus();return;}
     const date=parseDisplayDate(surgeryDate.value);
     if(!date){showSurgeryMessage("Vendosni datën në formatin DD/MM/YYYY, p.sh. 18/11/2026.",false);surgeryDate.focus();return;}
     saveSurgeryButton.disabled=true;saveSurgeryButton.textContent="Po ruhet...";
@@ -3806,8 +3610,7 @@ async function saveSurgery(){
         const check=await checkSurgeryConflicts(date,start,end,editingSurgeryId);
         if(check.error) throw check.error;
         if(check.conflict){showSurgeryMessage(check.conflict,false);return;}
-        const savedType=type+(hasBiopsy?" | Biopsi: Po":" | Biopsi: Jo");
-        const payload={surgery_date:date,patient_name:name,intervention_type:savedType,start_time:start,end_time:end,price_all:price,biopsy_price_all:biopsyPrice};
+        const payload={surgery_date:date,patient_name:name,intervention_type:type,start_time:start,end_time:end,price_all:price};
         let result;
         if(editingSurgeryId){
             result=await db.from("surgical_interventions").update(payload).eq("id",editingSurgeryId);
@@ -3847,10 +3650,7 @@ function editSurgery(row){
     }else surgeryDate.value="";
     const parts=String(row.intervention_type||"").split(" | ");
     const base=parts[0]||"";
-    let detail=parts.length>=3?parts[1]:"";
-    const zoneMatch=detail.match(/ \[Zona: (.+)\]$/);
-    const savedLesionZone=zoneMatch?zoneMatch[1]:"";
-    if(zoneMatch) detail=detail.slice(0,zoneMatch.index);
+    const detail=parts.length>=3?parts[1]:"";
     const side=parts.length>=3?parts[2]:"";
     const meniscus=parts.length>=4?parts[3]:"";
     if(known.includes(base)){
@@ -3866,22 +3666,12 @@ function editSurgery(row){
         surgeryOtherType.value=parts.length>=3?detail:(row.intervention_type||"");
         surgeryOtherWrap.style.display="block";
     }
-    if(base==='Lezione' && savedLesionZone && surgeryLesionZone){
-        const knownZone=Array.from(surgeryLesionZone.options).some(o=>o.value===savedLesionZone);
-        surgeryLesionZone.value=knownZone?savedLesionZone:"Rajon tjetër";
-        if(!knownZone && surgeryLesionZoneOther) surgeryLesionZoneOther.value=savedLesionZone;
-        if(surgeryLesionZoneOtherWrap) surgeryLesionZoneOtherWrap.style.display=knownZone?"none":"block";
-    }
     surgerySide.value=side || "";
     surgeryMeniscus.value=meniscus || "";
     updateMeniscusField();
     surgeryStart.value=String(row.start_time||"").slice(0,5);
     surgeryEnd.value=String(row.end_time||"").slice(0,5);
     surgeryPrice.value=row.price_all??"";
-    const hasBiopsy=String(row.intervention_type||"").includes("Biopsi: Po");
-    if(surgeryBiopsy) surgeryBiopsy.value=hasBiopsy?"Po":"Jo";
-    if(surgeryBiopsyPrice) surgeryBiopsyPrice.value=row.biopsy_price_all??"";
-    updateBiopsyFields();
     updateSurgeryDuration();
     saveSurgeryButton.textContent="Ruaj Ndryshimet e Ndërhyrjes";
     if(surgeryCardTitle) surgeryCardTitle.textContent="✎ NDRYSHO NDËRHYRJEN KIRURGJIKALE";
@@ -3929,7 +3719,7 @@ async function checkAuth(){
     applyAddVisitAccess();
 
     console.log(
-        "Group Vila Maria: përdoruesi është i loguar",
+        "AMBULATORI GVM: përdoruesi është i loguar",
         currentUserEmail,
         getUserTimeRange()
     );
@@ -3984,10 +3774,9 @@ async function loadPatientsList(){
 
     try{
         let query = db
-          .from("patient_cards_active")
+          .from("patient_cards")
           .select("id,full_name,card_number", {count:"exact"})
           .order("full_name", {ascending:true})
-          .order("id", {ascending:true})
           .range(from,to);
 
         if(q){
