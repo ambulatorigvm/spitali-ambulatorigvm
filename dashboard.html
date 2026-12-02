@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -1751,6 +1752,7 @@ const patientSuggestions = document.getElementById("patientSuggestions");
 let patientSearchTimer = null;
 let selectedPatientId = null;
 let selectedPatientName = "";
+let selectedPatientSource = "";
 
 /* =========================================================
    ORARI SIPAS PËRDORUESIT
@@ -1848,6 +1850,8 @@ function showPatientSuggestions(items){
             cardNumber.dataset.selectedCard = patient.card_number || "";
             selectedPatientId = patient.id || null;
             selectedPatientName = patient.full_name || "";
+            selectedPatientSource = patient._source || "active";
+            cardNumber.dataset.selectedCard = patient.card_number || "";
             hidePatientSuggestions();
         });
         patientSuggestions.appendChild(row);
@@ -1862,39 +1866,37 @@ async function searchRegisteredPatients(){
         return;
     }
 
-    console.log("Kërko pacient:", query);
-
     try{
-        const encoded = encodeURIComponent(query);
-        const url = SUPABASE_URL +
-            "/rest/v1/patient_cards_active?select=id,full_name,card_number" +
-            "&or=(full_name.ilike.*" + encoded + "*,card_number.ilike.*" + encoded + "*)" +
-            "&order=full_name.asc&limit=10";
-
-        const response = await fetch(url, {
-            method: "GET",
-            headers: {
-                "apikey": SUPABASE_KEY,
-                "Authorization": "Bearer " + SUPABASE_KEY
-            }
+        // Lista aktive ruan pacientët e importuar; tabela kryesore përfshin
+        // edhe pacientët e regjistruar rishtazi nga formulari i agjendës.
+        const safe = query.replace(/[(),]/g," ").trim();
+        const [activeResult, mainResult] = await Promise.all([
+            db.from("patient_cards_active")
+              .select("id,full_name,card_number")
+              .or("full_name.ilike.*" + safe + "*,card_number.ilike.*" + safe + "*")
+              .order("full_name",{ascending:true}).limit(10),
+            db.from("patient_cards")
+              .select("id,full_name,card_number")
+              .or("full_name.ilike.*" + safe + "*,card_number.ilike.*" + safe + "*")
+              .order("full_name",{ascending:true}).limit(10)
+        ]);
+        if(activeResult.error) throw activeResult.error;
+        if(mainResult.error) throw mainResult.error;
+        const merged=[];
+        const seen=new Set();
+        (activeResult.data||[]).forEach(p=>{
+            const key=String(p.card_number||("active:"+p.id)).toLowerCase();
+            if(!seen.has(key)){seen.add(key);merged.push({...p,_source:"active"});}
         });
-
-        const data = await response.json();
-        if(!response.ok){
-            console.error("PATIENT SEARCH ERROR:", data);
-            showPatientSuggestions([]);
-            if(patientSuggestions){
-                patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit të pacientëve.</div>';
-                patientSuggestions.style.display = "block";
-            }
-            return;
-        }
-
-        showPatientSuggestions(Array.isArray(data) ? data : []);
+        (mainResult.data||[]).forEach(p=>{
+            const key=String(p.card_number||("main:"+p.id)).toLowerCase();
+            if(!seen.has(key)){seen.add(key);merged.push({...p,_source:"main"});}
+        });
+        showPatientSuggestions(merged.slice(0,12));
     }catch(error){
-        console.error("PATIENT SEARCH FETCH ERROR:", error);
+        console.error("PATIENT SEARCH ERROR:",error);
         if(patientSuggestions){
-            patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë lidhjes me pacientët.</div>';
+            patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit: ' + String(error.message||error) + '</div>';
             patientSuggestions.style.display = "block";
         }
     }
@@ -1905,6 +1907,7 @@ if(cardNumber){
         if(cardNumber.value.trim() !== "" && cardNumber.value.trim() !== (document.getElementById("cardNumber").dataset.selectedCard || "")){
             selectedPatientId = null;
             selectedPatientName = "";
+            selectedPatientSource = "";
         }
     });
 }
@@ -1914,6 +1917,7 @@ if(patientName){
         if(patientName.value.trim() !== selectedPatientName){
             selectedPatientId = null;
             selectedPatientName = "";
+            selectedPatientSource = "";
         }
         clearTimeout(patientSearchTimer);
         patientSearchTimer = setTimeout(searchRegisteredPatients, 300);
@@ -2132,33 +2136,64 @@ function showMessage(
 ========================================================= */
 async function resolveOrCreatePatient(name, card, ignoreCurrentSelection){
     if(!String(name||"").trim()) throw new Error("Shkruaj emrin dhe mbiemrin e pacientit.");
-    name = String(name).trim();
-    card = String(card||"").trim();
-    // Lista aktive është CSV-ja e re. ID-të marrin prefiks që të mos ngatërrohen
-    // me ID-të historike të tabelës patient_cards.
-    if(!ignoreCurrentSelection && selectedPatientId && name === selectedPatientName){
-        const selected = await db.from("patient_cards_import_december")
-            .select("id,full_name,card_number").eq("id",selectedPatientId).limit(1);
-        if(selected.error) throw selected.error;
-        if(selected.data && selected.data[0]) return {...selected.data[0], id:"csv:"+selected.data[0].id};
+    name=String(name).trim();
+    card=String(card||"").trim();
+
+    // Ruaj lidhjen e pacientit të zgjedhur nga sugjerimet.
+    if(!ignoreCurrentSelection && selectedPatientId && name===selectedPatientName){
+        const imported=await db.from("patient_cards_import_december")
+            .select("id,full_name,card_number").eq("id",selectedPatientId)
+            .eq("full_name",name).limit(1);
+        if(imported.error) throw imported.error;
+        if(imported.data && imported.data[0]) return {...imported.data[0],id:"csv:"+imported.data[0].id};
+
+        const mainSelected=await db.from("patient_cards")
+            .select("id,full_name,card_number").eq("id",selectedPatientId)
+            .eq("full_name",name).limit(1);
+        if(mainSelected.error) throw mainSelected.error;
+        if(mainSelected.data && mainSelected.data[0]) return mainSelected.data[0];
     }
+
     if(card){
-        const byCard = await db.from("patient_cards_import_december")
+        const importedByCard=await db.from("patient_cards_import_december")
             .select("id,full_name,card_number").eq("card_number",card).limit(2);
-        if(byCard.error) throw byCard.error;
-        if(byCard.data && byCard.data.length > 1)
-            throw new Error("Ky numër kartele është i përsëritur në listën e re. Zgjidh pacientin e saktë nga sugjerimet me emër.");
-        if(byCard.data && byCard.data[0]) return {...byCard.data[0], id:"csv:"+byCard.data[0].id};
+        if(importedByCard.error) throw importedByCard.error;
+        if(importedByCard.data && importedByCard.data.length>1)
+            throw new Error("Ky numër kartele është i përsëritur në listën e importuar. Zgjidh pacientin e saktë nga sugjerimet.");
+        if(importedByCard.data && importedByCard.data[0]) return {...importedByCard.data[0],id:"csv:"+importedByCard.data[0].id};
+
+        const mainByCard=await db.from("patient_cards")
+            .select("id,full_name,card_number").eq("card_number",card).limit(2);
+        if(mainByCard.error) throw mainByCard.error;
+        if(mainByCard.data && mainByCard.data.length>1)
+            throw new Error("Ky numër kartele është i përsëritur në regjistrin kryesor. Zgjidh pacientin nga sugjerimet.");
+        if(mainByCard.data && mainByCard.data[0]) return mainByCard.data[0];
     }
+
     if(ignoreCurrentSelection)
-        throw new Error("Vizita e vjetër nuk u lidh automatikisht: numri i kartelës nuk u gjet në listën e re. Historiku u la i paprekur.");
-    const byName = await db.from("patient_cards_import_december")
+        throw new Error("Vizita e vjetër nuk u lidh automatikisht: pacienti nuk u gjet. Historiku u la i paprekur.");
+
+    const importedByName=await db.from("patient_cards_import_december")
         .select("id,full_name,card_number").eq("full_name",name).limit(2);
-    if(byName.error) throw byName.error;
-    if(byName.data && byName.data.length === 1) return {...byName.data[0], id:"csv:"+byName.data[0].id};
-    if(byName.data && byName.data.length > 1)
-        throw new Error("Ka disa pacientë me këtë emër. Zgjidh pacientin e saktë nga lista e sugjerimeve.");
-    throw new Error("Pacienti nuk gjendet në listën e re të kartelave. Nuk u krijua kartelë e re automatike.");
+    if(importedByName.error) throw importedByName.error;
+    if(importedByName.data && importedByName.data.length>1)
+        throw new Error("Ka disa pacientë me këtë emër në listën e importuar. Zgjidh pacientin e saktë nga sugjerimet.");
+    if(importedByName.data && importedByName.data[0]) return {...importedByName.data[0],id:"csv:"+importedByName.data[0].id};
+
+    const mainByName=await db.from("patient_cards")
+        .select("id,full_name,card_number").ilike("full_name",name).limit(2);
+    if(mainByName.error) throw mainByName.error;
+    if(mainByName.data && mainByName.data.length>1)
+        throw new Error("Ka disa pacientë me këtë emër në regjistrin kryesor. Zgjidh pacientin e saktë nga sugjerimet.");
+    if(mainByName.data && mainByName.data[0]) return mainByName.data[0];
+
+    // Pacienti nuk ekziston: regjistroje në mënyrë atomike në tabelën kryesore.
+    const created=await db.rpc("gvm_register_patient",{p_full_name:name});
+    if(created.error) throw created.error;
+    const patient=Array.isArray(created.data)?created.data[0]:created.data;
+    if(!patient || !patient.id || !patient.card_number)
+        throw new Error("Regjistrimi nuk ktheu ID dhe numër kartele. Kontrollo funksionin gvm_register_patient në Supabase.");
+    return patient;
 }
 
 /* =========================================================
@@ -2339,6 +2374,7 @@ async function saveVisit(){
     cardNumber.value = patient.card_number || "";
     selectedPatientId = patient.id;
     selectedPatientName = patient.full_name || name;
+    selectedPatientSource = String(patient.id).startsWith("csv:") ? "active" : "main";
 
     /* INSERT SUPABASE */
 
@@ -2416,6 +2452,7 @@ async function saveVisit(){
     cardNumber.dataset.selectedCard = "";
     selectedPatientId = null;
     selectedPatientName = "";
+    selectedPatientSource = "";
 
     appointmentTime.value =
         "";
@@ -2448,9 +2485,10 @@ async function saveVisit(){
         "Ruaj Vizitën";
 
 
-    /* RINGARKO LISTEN */
+    /* RINGARKO AGJENDEN DHE LISTEN E PACIENTEVE */
 
     await loadVisits();
+    await loadPatientsList();
 
 }
 
