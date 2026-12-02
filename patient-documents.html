@@ -18,12 +18,12 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 10%,rgba
 .card{background:linear-gradient(180deg,rgba(13,33,49,.96),rgba(9,27,41,.96));border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 45px rgba(0,0,0,.22);overflow:hidden;margin-bottom:18px}.card-head{padding:20px 22px;border-bottom:1px solid var(--line)}.card-head h2{margin:0;font-size:19px}.card-head p{margin:7px 0 0;color:var(--muted);font-size:13px}.card-body{padding:22px}
 .search-row{display:flex;gap:12px;align-items:center}.search{flex:1;min-width:0;background:#081a29;border:1px solid var(--line);color:#fff;border-radius:12px;padding:14px 15px;font-size:15px;outline:none}.search:focus{border-color:rgba(24,185,210,.65)}
 .results{display:grid;gap:8px;margin-top:12px}.patient-option{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:#0a1d2b;color:var(--text);text-align:left;cursor:pointer;width:100%;height:auto;box-shadow:none}.patient-option:hover{border-color:rgba(24,185,210,.55);background:#102b3e}.patient-option small{display:block;color:var(--muted);margin-top:4px}.patient-option .choose{color:var(--cyan);font-weight:800;white-space:nowrap}
-.selected-patient{display:none;align-items:center;justify-content:space-between;gap:15px;padding:16px;border:1px solid rgba(24,185,210,.26);border-radius:13px;background:rgba(24,139,209,.10)}.selected-patient.show{display:flex}.patient-name{font-size:18px;font-weight:850}.patient-meta{color:var(--muted);font-size:13px;margin-top:5px}.change-patient{width:auto;height:auto;padding:9px 12px;border:1px solid var(--line);background:rgba(255,255,255,.05);box-shadow:none;color:#d7edf5}
-.upload-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.field label{display:block;font-size:13px;font-weight:750;color:#b7d0dd;margin-bottom:7px}.field input,.field select{width:100%;background:#081a29;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}.primary{width:auto;height:auto;padding:13px 18px;background:linear-gradient(135deg,#1599cf,#0b6faf);border:1px solid rgba(120,220,240,.20);border-radius:10px;color:#fff;font-weight:850;cursor:pointer;box-shadow:0 8px 20px rgba(7,111,175,.22)}.primary:disabled{opacity:.45;cursor:not-allowed}.note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:10px}
-.docs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.docs-head h2{margin:0;font-size:19px}.doc-list{display:grid;gap:10px}.doc{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(6,22,34,.55)}.doc-icon{width:42px;height:42px;border-radius:10px;background:rgba(24,185,210,.12);display:grid;place-items:center;font-size:21px;color:#79e1ef;flex-shrink:0}.doc-info{min-width:0;flex:1}.doc-title{font-weight:800;overflow-wrap:anywhere}.doc-meta{color:var(--muted);font-size:12px;margin-top:5px}.doc-actions{display:flex;gap:8px;align-items:center}.doc-actions a,.doc-actions button{width:auto;height:auto;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#d8edf5;text-decoration:none;font-size:12px;font-weight:800;box-shadow:none;cursor:pointer}.doc-actions .delete{color:#ff9ca4;border-color:rgba(225,95,105,.25)}
+.selected-patient{display:none;align-items:center;justify-content:space-between;gap:15px;padding:16px;border:1px solid rgba(24,185,210,.26);border-radius:13px;background:rgba(24,139,209,.10)}.selected-patient.show{display:flex}.patient-name{font-size:18px;font-weight:850}.patient-meta{color:var(--muted);font-size:13px;margin-top:5px}.selected-patient .patient-meta{display:inline-flex;align-items:center;margin-top:8px;padding:7px 11px;border:1px solid rgba(24,185,210,.35);border-radius:8px;background:rgba(24,185,210,.10);color:var(--text);font-size:14px;font-weight:800;letter-spacing:.2px}.change-patient{width:auto;height:auto;padding:9px 12px;border:1px solid var(--line);background:rgba(255,255,255,.05);box-shadow:none;color:#d7edf5}
+.field label{display:block;font-size:13px;font-weight:750;color:#b7d0dd;margin-bottom:7px}.field input,.field select{width:100%;background:#081a29;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}.primary{width:auto;height:auto;padding:13px 18px;background:linear-gradient(135deg,#1599cf,#0b6faf);border:1px solid rgba(120,220,240,.20);border-radius:10px;color:#fff;font-weight:850;cursor:pointer;box-shadow:0 8px 20px rgba(7,111,175,.22)}.primary:disabled{opacity:.45;cursor:not-allowed}.note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:10px}
+.docs-head h2{margin:0;font-size:19px}.doc-actions a,.doc-actions button{width:auto;height:auto;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#d8edf5;text-decoration:none;font-size:12px;font-weight:800;box-shadow:none;cursor:pointer}.doc-actions .delete{color:#ff9ca4;border-color:rgba(225,95,105,.25)}
 .empty,.loading{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.message{display:none;padding:13px 15px;border-radius:10px;margin-bottom:15px;font-size:13px;font-weight:700}.message.show{display:block}.message.ok{background:rgba(45,181,111,.13);color:#80e2ad;border:1px solid rgba(90,218,145,.28)}.message.err{background:rgba(225,70,83,.13);color:#ff9ca4;border:1px solid rgba(225,70,83,.28)}
 button{font-family:inherit}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:10px;display:grid;grid-template-columns:repeat(3,1fr)}.brand,.side-foot{display:none}.nav{justify-content:center;padding:10px 6px;font-size:12px;gap:5px}.topbar{padding:14px 15px}.content{padding:18px 12px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:25px}.back{width:100%;text-align:center}.card-body{padding:15px}.upload-grid{grid-template-columns:1fr}.primary{width:100%}.doc{align-items:flex-start;flex-wrap:wrap}.doc-actions{width:100%;justify-content:flex-end}.selected-patient{align-items:flex-start;flex-direction:column}.change-patient{width:100%}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:10px;display:grid;grid-template-columns:repeat(3,1fr)}.brand,.side-foot{display:none}.nav{justify-content:center;padding:10px 6px;font-size:12px;gap:5px}.topbar{padding:14px 15px}.content{padding:18px 12px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:25px}.back{width:100%;text-align:center}.card-body{padding:15px}.primary{width:100%}.selected-patient{align-items:flex-start;flex-direction:column}.change-patient{width:100%}}
 
 .visit-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .visit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -37,7 +37,7 @@ button{font-family:inherit}
 .visit-record{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(6,22,34,.55);margin-bottom:10px}
 .visit-record h3{margin:0 0 7px;font-size:15px}
 .visit-record .visit-preview{color:var(--muted);font-size:13px;white-space:pre-wrap;line-height:1.5}
-.visit-record .doc-actions{margin-top:12px}
+.visit-record 
 .price-row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:end}
 .price-row .currency{background:#081a29;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-weight:800;text-align:center}
 @media(max-width:800px){.visit-grid{grid-template-columns:1fr}.price-row{grid-template-columns:1fr 90px}}
@@ -46,8 +46,24 @@ button{font-family:inherit}
 .recheck-date{max-width:260px;background:#081a29;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px inherit}
 .recheck-record{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(6,22,34,.55);margin-bottom:10px}
 .recheck-record h3{margin:0 0 8px;font-size:15px}.recheck-record p{white-space:pre-wrap;color:var(--muted);line-height:1.6;margin:0}
-@media print{body{background:white!important;color:#111!important}.sidebar,.topbar,.heading,.card:not(#visitFormCard),#visitHistoryCard,.visit-actions,.message{display:none!important}.layout{display:block}.content{padding:0;max-width:none}.card{background:white!important;border:0!important;box-shadow:none!important}.card-head,.card-body{padding:8px 0!important;border:0!important}.visit-field label{color:#111!important}.visit-field input,.visit-field textarea{background:white!important;color:#111!important;border:1px solid #777!important}.visit-field textarea{min-height:70px}.visit-field.full{break-inside:avoid}}
-
+@media print{
+ body{background:#fff!important;color:#111!important}
+ .sidebar,.topbar,.heading,.back,#searchArea,#changePatient,.visitFormCard,.visit-actions,.message{display:none!important}
+ .layout{display:block}.content{padding:0;max-width:none}
+ .card{display:none!important;background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important}
+ #patientSearchCard{display:block!important}
+ #patientSearchCard .card-head{display:none!important}
+ #patientSearchCard .card-body{padding:0!important}
+ .selected-patient{display:flex!important;background:#fff!important;border:0!important;padding:0 0 16px!important}
+ .selected-patient .patient-name{color:#111!important;font-size:20px}
+ .selected-patient .patient-meta{color:#111!important;background:#fff!important;border:0!important;padding:0!important}
+ #recheckNotesCard{display:block!important;background:#fff!important}
+ #recheckNotesCard .card-head,#recheckNotesCard .card-body{padding:8px 0!important;border:0!important}
+ #recheckNotesCard h2,#recheckNotesCard p,#recheckNotesCard label{color:#111!important}
+ #recheckNotesForm{display:none!important}
+ .recheck-record{background:#fff!important;border:1px solid #aaa!important;break-inside:avoid}
+ .recheck-record h3,.recheck-record p{color:#111!important}
+}
 </style>
 </head>
 <body>
@@ -56,7 +72,7 @@ button{font-family:inherit}
   <div class="brand"><strong>Spitali GVM</strong><span>Group Vila Maria</span></div>
   <a class="nav" href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
   <a class="nav" href="patients.html"><span class="nav-icon">♙</span>Pacientët</a>
-  <a class="nav active" href="patient-documents.html"><span class="nav-icon">▤</span>Kartelat &amp; Dokumente</a>
+  <a class="nav active" href="patient-documents.html"><span class="nav-icon">▤</span>Kartela &amp; Shënime</a>
   <a class="nav" href="reports.html"><span class="nav-icon">▥</span>Raporte</a>
   <button class="nav" id="logoutButton" type="button"><span class="nav-icon">↪</span>Dil</button>
   <div class="side-foot">Spitali GVM<br>Group Vila Maria<br>Dokumentacioni mjekësor</div>
@@ -64,9 +80,9 @@ button{font-family:inherit}
 <main class="main">
 <header class="topbar"><div class="logo"><div class="logo-mark">✚</div><div><div class="hospital">Spitali GVM</div><div class="ambulatory">Group Vila Maria</div></div></div><div id="today"></div></header>
 <div class="content">
-  <div class="heading"><div><h1>Kartela elektronike e pacientit</h1><p>Kërko pacientin dhe hap ose ngarko dokumentet e skanuara nga mjeku.</p></div><a class="back" href="dashboard.html">← Kthehu te Dashboard</a></div>
+  <div class="heading"><div><h1>Kartela elektronike e pacientit</h1><p>Kërko pacientin, ruaj shënimet sipas datës dhe printo kartelën.</p></div><a class="back" href="dashboard.html">← Kthehu te Dashboard</a></div>
   <div id="message" class="message"></div>
-  <section class="card">
+  <section class="card" id="patientSearchCard">
     <div class="card-head"><h2>① Gjej pacientin</h2><p>Kërko me emër, mbiemër ose numër kartele.</p></div>
     <div class="card-body">
       <div id="searchArea">
@@ -79,27 +95,17 @@ button{font-family:inherit}
       </div>
     </div>
   </section>
-  <section class="card" id="uploadCard" hidden>
-    <div class="card-head"><h2>② Shto material të skanuar</h2><p>Ngarko dokumente PDF ose imazhe të skanuara (JPG, PNG, WEBP).</p></div>
-    <div class="card-body">
-      <div class="upload-grid">
-        <div class="field"><label for="scanFile">Zgjidh dokumentin</label><input id="scanFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"></div>
-        <button id="uploadButton" class="primary" type="button" disabled>＋ Ngarko dokumentin</button>
-      </div>
-      <div class="note">Maksimumi 20 MB për dokument. Dokumentet ruhen në arkiv privat dhe hapen vetëm pas hyrjes në sistem.</div>
-    </div>
-  </section>
 
   <section class="card" id="recheckNotesCard" hidden>
-    <div class="card-head"><h2>③ Rikontrolli — Shënimet e mjekut</h2><p>Vetëm data e rikontrollit dhe hapësirë për shënimet e mjekut. Formulari klinik nuk hapet.</p></div>
+    <div class="card-head"><h2>② Shënimet e pacientit</h2><p>Shënimet ruhen veçmas me datën përkatëse dhe mund të konsultohen në çdo kohë.</p></div>
     <div class="card-body">
       <form id="recheckNotesForm">
-        <div class="visit-field" style="margin-bottom:14px"><label for="recheckDate">Data e rikontrollit</label><input class="recheck-date" id="recheckDate" type="date" required></div>
-        <div class="visit-field"><label for="recheckDoctorNotes">Shënimet e mjekut</label><textarea class="recheck-note-area" id="recheckDoctorNotes" placeholder="Shkruani shënimet e mjekut për rikontrollin..."></textarea></div>
-        <div class="visit-actions"><button class="primary" id="saveRecheckNotes" type="submit">💾 Ruaj shënimet</button><button class="secondary" id="printRecheckNotes" type="button">⎙ Printo</button></div>
+        <div class="visit-field" style="margin-bottom:14px"><label for="recheckDate">Data e shënimit</label><input class="recheck-date" id="recheckDate" type="date" required></div>
+        <div class="visit-field"><label for="recheckDoctorNotes">Shënimet e mjekut</label><textarea class="recheck-note-area" id="recheckDoctorNotes" placeholder="Shkruani shënimet për pacientin..."></textarea></div>
+        <div class="visit-actions"><button class="primary" id="saveRecheckNotes" type="submit">💾 Ruaj shënimet</button><button class="secondary" id="printRecheckNotes" type="button">⎙ Printo faqen</button></div>
       </form>
-      <div class="docs-head" style="margin-top:24px"><h2>Historiku i rikontrolleve</h2><span id="recheckNotesCount" class="patient-meta"></span></div>
-      <div id="recheckNotesList" class="doc-list"><div class="loading">Shënimet e rikontrollit do të shfaqen këtu.</div></div>
+      <div class="docs-head" style="margin-top:24px"><h2>Historiku i shënimeve</h2><span id="recheckNotesCount" class="patient-meta"></span></div>
+      <div id="recheckNotesList" class="doc-list"><div class="loading">Shënimet e ruajtura do të shfaqen këtu.</div></div>
     </div>
   </section>
 
@@ -143,12 +149,7 @@ button{font-family:inherit}
     </div>
   </section>
 
-  <section class="card" id="documentsCard" hidden>
-    <div class="card-body">
-      <div class="docs-head"><h2>③ Dokumentet e pacientit</h2><span id="docCount" class="patient-meta"></span></div>
-      <div id="documentList" class="doc-list"><div class="loading">Zgjidh një pacient për të parë dokumentet.</div></div>
-    </div>
-  </section>
+
 </div>
 </main>
 </div>
@@ -156,8 +157,6 @@ button{font-family:inherit}
 "use strict";
 const SUPABASE_URL="https://ubpteaqdkxcriqyaxrux.supabase.co";
 const SUPABASE_KEY="sb_publishable_dirq3uo9Qy1ez37JkEnciA_sSmYleDZ";
-const BUCKET="patient-scans";
-const MAX_FILE_SIZE=20*1024*1024;
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let currentPatient=null, searchTimer=null;
@@ -169,7 +168,6 @@ const patientStorageId=()=>{if(!currentPatient)return "";const id=String(current
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function showMessage(text,type="ok"){const m=$("message");m.textContent=text;m.className="message show "+(type==="err"?"err":"ok");}
 function clearMessage(){$("message").className="message";}
-function safeFileName(name){return String(name||"scan").normalize("NFKD").replace(/[^\w.\-]+/g,"_").replace(/^_+|_+$/g,"").slice(-120)||"scan";}
 function dateLabel(value){try{return new Intl.DateTimeFormat("sq-AL",{day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(value));}catch{return value||"";}}
 $("today").textContent=new Intl.DateTimeFormat("sq-AL",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
 function setPatient(p){
@@ -177,21 +175,17 @@ function setPatient(p){
  $("searchArea").style.display="none";
  $("selectedPatient").classList.add("show");
  $("selectedName").textContent=p.full_name||"Pacient";
- $("selectedMeta").textContent="Nr. i kartelës: "+(p.card_number||"—");
- // Rikontrolli hap hapësirën e kartelës dhe materialet e skanuara.
- // Vizita hap formularin elektronik.
- $("uploadCard").hidden=false;
- $("documentsCard").hidden=false;
+ $("selectedMeta").textContent=p.card_number ? "Nr. i kartelës: "+p.card_number : "";
+ $("recheckNotesCard").hidden=false;
+ $("recheckDate").value=recheckRequestedDate;
  $("visitFormCard").hidden=recheckMode;
  $("visitHistoryCard").hidden=recheckMode;
- $("recheckNotesCard").hidden=true;
- $("uploadButton").disabled=!$("scanFile").files.length;
- loadDocuments();
+ loadRecheckNotes();
  if(!recheckMode){loadVisits();resetVisitForm();}
 }
 function resetPatient(){
  currentPatient=null;$("searchArea").style.display="block";$("selectedPatient").classList.remove("show");
- $("uploadCard").hidden=true;$("documentsCard").hidden=true;$("visitFormCard").hidden=true;$("visitHistoryCard").hidden=true;$("recheckNotesCard").hidden=true;$("patientSearch").value="";$("patientResults").innerHTML="";$("scanFile").value="";clearMessage();
+ $("visitFormCard").hidden=true;$("visitHistoryCard").hidden=true;$("recheckNotesCard").hidden=true;$("patientSearch").value="";$("patientResults").innerHTML="";clearMessage();
 }
 function renderPatients(list){
  const box=$("patientResults");
@@ -208,52 +202,6 @@ async function searchPatients(){
 }
 $("patientSearch").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(searchPatients,250);});
 $("changePatient").addEventListener("click",resetPatient);
-$("scanFile").addEventListener("change",()=>{$("uploadButton").disabled=!currentPatient||!$("scanFile").files.length;});
-$("uploadButton").addEventListener("click",async()=>{
- clearMessage();const file=$("scanFile").files[0];if(!currentPatient||!file)return;
- if(file.size>MAX_FILE_SIZE){showMessage("Dokumenti është mbi 20 MB. Zgjidh një skedar më të vogël.","err");return;}
- const allowed=["application/pdf","image/jpeg","image/png","image/webp"];
- if(!allowed.includes(file.type)){showMessage("Lejohen vetëm PDF, JPG, PNG ose WEBP.","err");return;}
- const button=$("uploadButton");button.disabled=true;button.textContent="Po ngarkohet...";
- const folder=patientStorageId().replace(/[^a-zA-Z0-9_-]/g,"_");
- const path=folder+"/"+crypto.randomUUID()+"_"+safeFileName(file.name);
- try{
-  const upload=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
-  if(upload.error)throw upload.error;
-  const inserted=await db.from("patient_documents").insert({
-   patient_card_id:patientStorageId(),patient_name:currentPatient.full_name,
-   card_number:currentPatient.card_number||null,file_name:file.name,storage_path:path,
-   mime_type:file.type,file_size:file.size
-  });
-  if(inserted.error){await db.storage.from(BUCKET).remove([path]);throw inserted.error;}
-  $("scanFile").value="";showMessage("Dokumenti u ruajt me sukses te kartela e pacientit.");await loadDocuments();
- }catch(error){showMessage("Ngarkimi dështoi: "+(error.message||String(error)),"err");}
- finally{button.disabled=!$("scanFile").files.length;button.textContent="＋ Ngarko dokumentin";}
-});
-async function loadDocuments(){
- if(!currentPatient)return;
- const box=$("documentList");box.innerHTML='<div class="loading">Po ngarkohen dokumentet...</div>';
- const result=await db.from("patient_documents").select("id,file_name,storage_path,mime_type,file_size,created_at").eq("patient_card_id",patientStorageId()).order("created_at",{ascending:false});
- if(result.error){box.innerHTML='<div class="empty">Nuk u mundën të ngarkohen dokumentet.</div>';showMessage("Kontrollo konfigurimin e tabelës patient_documents dhe politikat RLS.","err");return;}
- const docs=result.data||[];$("docCount").textContent=docs.length+" dokument(e)";
- if(!docs.length){box.innerHTML='<div class="empty">Nuk ka ende dokumente të skanuara për këtë pacient. Mund të ngarkosh dokumentin e parë më sipër.</div>';return;}
- box.innerHTML=docs.map(d=>`<article class="doc" data-doc="${esc(d.id)}"><div class="doc-icon">${d.mime_type==="application/pdf"?"▤":"▧"}</div><div class="doc-info"><div class="doc-title">${esc(d.file_name)}</div><div class="doc-meta">${esc(dateLabel(d.created_at))} · ${esc(formatSize(d.file_size))}</div></div><div class="doc-actions"><button type="button" class="open-doc">Hap / Shiko</button><button type="button" class="delete">Fshi</button></div></article>`).join("");
- box.querySelectorAll(".doc").forEach((el,i)=>{
-  const d=docs[i];
-  el.querySelector(".open-doc").addEventListener("click",async()=>{
-   const signed=await db.storage.from(BUCKET).createSignedUrl(d.storage_path,300);
-   if(signed.error){showMessage("Nuk u hap dokumenti: "+signed.error.message,"err");return;}
-   window.open(signed.data.signedUrl,"_blank","noopener");
-  });
-  el.querySelector(".delete").addEventListener("click",async()=>{
-   if(!confirm("Të fshihet ky dokument nga kartela e pacientit?"))return;
-   const removed=await db.storage.from(BUCKET).remove([d.storage_path]);if(removed.error){showMessage("Dokumenti nuk u fshi nga arkivi: "+removed.error.message,"err");return;}
-   const deleted=await db.from("patient_documents").delete().eq("id",d.id);if(deleted.error){showMessage("Skedari u hoq, por metadata nuk u fshi: "+deleted.error.message,"err");return;}
-   showMessage("Dokumenti u fshi.");loadDocuments();
-  });
- });
-}
-function formatSize(bytes){const n=Number(bytes||0);if(n<1024)return n+" B";if(n<1024*1024)return (n/1024).toFixed(1)+" KB";return (n/1024/1024).toFixed(1)+" MB";}
 
 const visitFields=["visitDate","visitDoctor","visitComplaints","visitHistory","visitExamination","visitBP","visitPulse","visitTemp","visitSpo2","visitWeight","visitHeight","visitDiagnosis","visitPlan","visitPrice","visitFollowup"];
 function resetVisitForm(){
@@ -332,28 +280,24 @@ async function loadRecheckNotes(){
  const result=await db.from("patient_recheck_notes").select("id,visit_date,doctor_notes,created_at").eq("patient_card_id",patientStorageId()).order("visit_date",{ascending:false}).order("created_at",{ascending:false});
  if(result.error){box.innerHTML='<div class="empty">Nuk u ngarkuan shënimet. Ekzekuto SQL-në patient-recheck-notes-setup.sql në Supabase.</div>';return;}
  const rows=result.data||[];$("recheckNotesCount").textContent=rows.length+" shënim(e)";
- if(!rows.length){box.innerHTML='<div class="empty">Nuk ka ende shënime për rikontroll.</div>';return;}
+ if(!rows.length){box.innerHTML='<div class="empty">Nuk ka ende shënime të ruajtura për këtë pacient.</div>';return;}
  box.innerHTML=rows.map(n=>`<article class="recheck-record"><h3>${esc(n.visit_date||"—")}</h3><p>${esc(n.doctor_notes||"—")}</p></article>`).join("");
 }
 $("recheckNotesForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentPatient)return;clearMessage();
  const date=$("recheckDate").value,notes=$("recheckDoctorNotes").value.trim();
- if(!date){showMessage("Vendos datën e rikontrollit.","err");return;}
+ if(!date){showMessage("Vendos datën e shënimit.","err");return;}
  if(!notes){showMessage("Shkruaj shënimet e mjekut para ruajtjes.","err");return;}
  const button=$("saveRecheckNotes");button.disabled=true;button.textContent="Po ruhet...";
  try{
   const payload={patient_card_id:patientStorageId(),patient_name:currentPatient.full_name,card_number:currentPatient.card_number||null,visit_date:date,doctor_notes:notes,appointment_id:recheckAppointmentId};
   const result=await db.from("patient_recheck_notes").insert(payload);
   if(result.error)throw result.error;
-  showMessage("Shënimet e rikontrollit u ruajtën.");$("recheckDoctorNotes").value="";await loadRecheckNotes();
+  showMessage("Shënimet u ruajtën me sukses.");$("recheckDoctorNotes").value="";await loadRecheckNotes();
  }catch(error){showMessage("Ruajtja dështoi: "+(error.message||String(error)),"err");}
  finally{button.disabled=false;button.textContent="💾 Ruaj shënimet";}
 });
-$("printRecheckNotes").addEventListener("click",()=>{
- const date=$("recheckDate").value||"—",notes=$("recheckDoctorNotes").value.trim();
- const w=window.open("","_blank");if(!w){showMessage("Lejo hapjen e dritares për printim.","err");return;}
- w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Rikontroll</title><style>body{font:15px Arial;padding:28px;color:#111}h1{font-size:21px}h2{font-size:17px}pre{white-space:pre-wrap;font:15px Arial;line-height:1.6;border:1px solid #aaa;padding:15px;min-height:250px}</style></head><body><h1>Spitali GVM</h1><div>Group Vila Maria</div><h2>Rikontroll — Shënimet e mjekut</h2><p><b>Pacienti:</b> "+esc(currentPatient.full_name)+" &nbsp; <b>Nr. kartele:</b> "+esc(currentPatient.card_number||"—")+"</p><p><b>Data:</b> "+esc(date)+"</p><pre>"+esc(notes)+"</pre><script>window.onload=()=>window.print()<\/script></body></html>");w.document.close();
-});
+$("printRecheckNotes").addEventListener("click",()=>window.print());
 
 $("logoutButton").addEventListener("click",async()=>{const r=await db.auth.signOut();if(r.error){showMessage("Dalja dështoi: "+r.error.message,"err");return;}location.href="index.html";});
 async function init(){
@@ -392,7 +336,7 @@ async function init(){
     searchPatients();
    }else searchPatients();
   }else if(patientName){
-   // Hap hapësirë të veçantë pa numër kartele për emrin e lirë të agjendës.
+   // Hap kartelën e pacientit pa numër kartele për emrin e lirë të agjendës.
    const manualId="manual:"+encodeURIComponent(patientName.trim().toLocaleLowerCase("sq"));
    setPatient({id:manualId,full_name:patientName.trim(),card_number:""});
    if(params.get("newVisit")==="1"){
