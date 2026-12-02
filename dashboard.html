@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -2998,35 +2999,29 @@ async function loadVisits(){
         recordButton.className = "visit-status-button";
         recordButton.textContent = visit.visit_type === "Rikontroll" ? "▣ Hap kartelën elektronike" : "✎ Hap formularin elektronik";
         recordButton.style.fontWeight = "800";
-        recordButton.addEventListener("click", async function(event){
+        recordButton.addEventListener("click", function(event){
             event.preventDefault();
             event.stopPropagation();
-            recordButton.disabled = true;
-            try{
-                const patient = await resolveOrCreatePatient(visit.patient_name || "", visit.card_number || "", true);
-                const cardValue = patient.card_number || visit.card_number || "";
-                if(!cardValue) throw new Error("Numri i kartelës nuk u krijua.");
-                // Për takimet e vjetra, ruajmë numrin e kartelës dhe ID-në e pacientit.
-                if(!visit.patient_card_id || visit.patient_card_id !== String(patient.id) || visit.card_number !== cardValue){
-                    const linked = await db.from("appointments").update({patient_card_id:String(patient.id),card_number:cardValue}).eq("id",visit.id);
-                    if(linked.error) throw linked.error;
-                }
-                const params = new URLSearchParams();
-                params.set("card",cardValue);
-                params.set("patientId",String(patient.id).replace(/^csv:/,""));
-                if(visit.visit_type === "Rikontroll"){
-                    params.set("recheck","1");
-                    params.set("date",String(visit.appointment_date||date).slice(0,10));
-                    params.set("appointmentId",String(visit.id));
-                }else{
-                    params.set("newVisit","1");
-                    params.set("date",String(visit.appointment_date||date).slice(0,10));
-                }
-                window.location.href = "patient-documents.html?"+params.toString();
-            }catch(error){
-                showMessage("Nuk u hap kartela: "+(error.message||error),"error");
-                recordButton.disabled = false;
+            // Hap formularin pa bërë më parë UPDATE në appointments.
+            // Kështu një problem me RLS ose me lidhjen e vjetër të kartelës
+            // nuk e bllokon navigimin dhe nuk ndryshon të dhënat ekzistuese.
+            const params = new URLSearchParams();
+            const cardValue = String(visit.card_number || "").trim();
+            const patientNameValue = String(visit.patient_name || "").trim();
+            if(cardValue) params.set("card", cardValue);
+            if(patientNameValue) params.set("patientName", patientNameValue);
+            params.set("date", String(visit.appointment_date || date).slice(0,10));
+            if(visit.visit_type === "Rikontroll"){
+                params.set("recheck", "1");
+                params.set("appointmentId", String(visit.id));
+            }else{
+                params.set("newVisit", "1");
             }
+            if(!cardValue && !patientNameValue){
+                showMessage("Vizita nuk ka emër ose numër kartele për të hapur formularin.", "error");
+                return;
+            }
+            window.location.href = "patient-documents.html?" + params.toString();
         });
 
         controls.appendChild(recordButton);
