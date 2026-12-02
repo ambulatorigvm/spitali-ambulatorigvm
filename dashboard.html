@@ -1815,11 +1815,11 @@ function showPatientSuggestions(items){
         row.innerHTML = '<span class="patient-suggestion-name"></span><span class="patient-suggestion-card"></span>';
         row.querySelector(".patient-suggestion-name").textContent = patient.full_name || "";
         row.querySelector(".patient-suggestion-card").textContent =
-            patient.card_number ? "Kartela: " + patient.card_number : "";
+            patient.card_number !== null && patient.card_number !== undefined && patient.card_number !== "" ? "Kartela: " + String(patient.card_number) : "";
         row.addEventListener("mousedown", function(event){
             event.preventDefault();
             patientName.value = patient.full_name || "";
-            cardNumber.value = patient.card_number || "";
+            cardNumber.value = (patient.card_number === null || patient.card_number === undefined) ? "" : String(patient.card_number);
             hidePatientSuggestions();
         });
         patientSuggestions.appendChild(row);
@@ -2255,7 +2255,7 @@ async function saveVisit(){
                 appointment_date: date,
                 appointment_time: time,
                 patient_name: name,
-                card_number: card || null,
+                card_number: (card === null || card === undefined || String(card).trim() === "") ? null : String(card),
                 visit_type: type,
                 payment_status: payment,
                 status: "scheduled"
