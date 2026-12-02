@@ -1403,7 +1403,7 @@ tr.status-cancelled .appointment-time {
           </div>
 
           <label for="cardNumber">Nr. kartelës <span style="font-weight:500;color:#8aa0aa">(opsionale)</span></label>
-          <input type="text" id="cardNumber" placeholder="Shkruani nr. e kartelës" autocomplete="off">
+          <input type="text" id="cardNumber" placeholder="Plotësohet vetëm nëse pacienti gjendet në CSV" autocomplete="off" readonly>
 
           <label for="appointmentTime">Orari *</label>
           <select id="appointmentTime"><option value="">Zgjidh orën</option></select>
@@ -2129,53 +2129,26 @@ function showMessage(
 
 
 /* =========================================================
-   PACIENTI: GJEJ OSE REGJISTRO AUTOMATIKISHT
+   PACIENTI: KERKO VETEM NE CSV - KUR NUK GJENDET, VAZHDO PA KARTELË
 ========================================================= */
-async function resolveOrCreatePatient(name, card, ignoreCurrentSelection){
-    if(!String(name||"").trim()) throw new Error("Shkruaj emrin dhe mbiemrin e pacientit.");
-    name = String(name).trim();
-    card = String(card||"").trim();
-
-    // Përdor të njëjtën listë aktive CSV që përdor edhe formulari elektronik.
-    const normalizeName = value => String(value||"")
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .toLocaleLowerCase("sq")
-        .replace(/[^\p{L}\p{N}]+/gu, " ")
-        .trim().replace(/\s+/g, " ");
-
-    if(!ignoreCurrentSelection && selectedPatientId && name === selectedPatientName){
+async function findCsvPatient(name){
+    name = String(name || "").trim();
+    if(!name) return null;
+    if(selectedPatientId && name.toLocaleLowerCase("sq") === String(selectedPatientName||"").trim().toLocaleLowerCase("sq")){
         const selected = await db.from("patient_cards_active")
             .select("id,full_name,card_number").eq("id",selectedPatientId).limit(1);
         if(selected.error) throw selected.error;
         if(selected.data && selected.data[0]) return selected.data[0];
     }
-
-    if(card){
-        const byCard = await db.from("patient_cards_active")
-            .select("id,full_name,card_number").eq("card_number",card).limit(2);
-        if(byCard.error) throw byCard.error;
-        if(byCard.data && byCard.data.length > 1)
-            throw new Error("Ky numër kartele është i përsëritur në listën CSV. Zgjidh pacientin e saktë.");
-        if(byCard.data && byCard.data[0]) return byCard.data[0];
-    }
-
-    // Kërko fillimisht sipas emrit të parë, pastaj verifiko emrin e plotë.
-    // Kjo toleron ndryshime në hapësira, germa të mëdha/vogla dhe thekse.
-    const firstToken = name.split(/\s+/)[0];
-    const candidates = await db.from("patient_cards_active")
+    // Përputhje e plotë, jo kërkim i pjesshëm me limit 1000.
+    const exact = await db.from("patient_cards_active")
         .select("id,full_name,card_number")
-        .ilike("full_name", "%" + firstToken + "%")
-        .limit(1000);
-    if(candidates.error) throw candidates.error;
-    const wanted = normalizeName(name);
-    const matches = (candidates.data||[]).filter(row => normalizeName(row.full_name) === wanted);
-    if(matches.length === 1) return matches[0];
-    if(matches.length > 1)
-        throw new Error("Ka disa pacientë me këtë emër në CSV. Duhet të zgjedhim pacientin e saktë.");
-
-    if(ignoreCurrentSelection)
-        throw new Error("Pacienti nuk u gjet në listën aktive CSV. Kontrollo që emri në vizitë të përputhet me emrin në CSV. Vizita nuk u ndryshua dhe nuk u krijua numër kartele.");
-    throw new Error("Pacienti nuk gjendet në listën aktive CSV. Nuk u krijua kartelë e re automatike.");
+        .ilike("full_name", name)
+        .limit(2);
+    if(exact.error) throw exact.error;
+    if(exact.data && exact.data.length > 1)
+        throw new Error("Ka më shumë se një pacient me këtë emër në CSV. Zgjidhe nga sugjerimet.");
+    return exact.data && exact.data[0] ? exact.data[0] : null;
 }
 
 /* =========================================================
@@ -2340,22 +2313,25 @@ async function saveVisit(){
     );
 
 
-    /* GJEJ / REGJISTRO PACIENTIN DHE MERR NUMRIN AUTOMATIK TË KARTELËS */
-    let patient;
+    /* Kërko në CSV vetëm për të lexuar numrin ekzistues; mungesa nuk pengon vizitën. */
+    let patient = null;
     try{
-        patient = await resolveOrCreatePatient(name, card);
+        patient = await findCsvPatient(name);
     }catch(err){
-        console.error("PATIENT REGISTER ERROR:",err);
-        showMessage("Nuk u regjistrua pacienti: "+(err.message||err),"error");
+        console.error("CSV LOOKUP ERROR:",err);
+        showMessage("Nuk u kontrollua lista CSV: "+(err.message||err),"error");
         saveButton.disabled=false;
         saveButton.textContent="Ruaj Vizitën";
         return;
     }
-
-    // Trego numrin e gjeneruar dhe lidhe agjendën me kartelën.
-    cardNumber.value = patient.card_number || "";
-    selectedPatientId = patient.id;
-    selectedPatientName = patient.full_name || name;
+    cardNumber.value = patient && patient.card_number ? patient.card_number : "";
+    if(patient){
+        selectedPatientId = patient.id;
+        selectedPatientName = patient.full_name || name;
+    }else{
+        selectedPatientId = null;
+        selectedPatientName = "";
+    }
 
     /* INSERT SUPABASE */
 
@@ -2367,10 +2343,10 @@ async function saveVisit(){
             .insert({
                 appointment_date: date,
                 appointment_time: time,
-                patient_name: patient.full_name || name,
-                // Vizitat nuk mbajnë numër kartele; numri lexohet vetëm nga CSV.
-                card_number: null,
-                patient_card_id: String(patient.id),
+                patient_name: name,
+                // Emri ruhet vetëm te takimi në agjendë; nuk krijohet pacient i ri.
+                card_number: patient && patient.card_number ? patient.card_number : null,
+                patient_card_id: patient ? String(patient.id) : null,
                 visit_type: type,
                 payment_status: payment,
                 status: "scheduled"
@@ -2419,7 +2395,7 @@ async function saveVisit(){
     playGvmSound("save");
 
     showMessage(
-        "Vizita u ruajt me sukses. Numri i kartelës së pacientit: " + (patient.card_number || "—"),
+        "Vizita u ruajt me sukses." + (patient && patient.card_number ? " Nr. kartelës nga CSV: " + patient.card_number : " Nuk ka numër kartele në CSV; fusha mbetet bosh."),
         "success"
     );
 
@@ -3021,12 +2997,15 @@ async function loadVisits(){
             event.stopPropagation();
             recordButton.disabled = true;
             try{
-                // Gjej pacientin nga emri edhe kur vizita nuk ka numër kartele.
-                // Mos përditëso appointments dhe mos shkruaj numra kartele automatikisht.
-                const patient = await resolveOrCreatePatient(visit.patient_name || "", "", true);
+                const patient = await findCsvPatient(visit.patient_name || "");
                 const params = new URLSearchParams();
-                params.set("patientId",String(patient.id).replace(/^csv:/,""));
-                if(patient.card_number) params.set("card",String(patient.card_number));
+                if(patient){
+                    params.set("patientId",String(patient.id));
+                    if(patient.card_number) params.set("card",String(patient.card_number));
+                }else{
+                    // Emri i lirë nuk krijon pacient/kartelë. Hap faqen e kartelave me kërkimin gati.
+                    params.set("patientName",String(visit.patient_name||""));
+                }
                 if(visit.visit_type === "Rikontroll"){
                     params.set("recheck","1");
                     params.set("date",String(visit.appointment_date||date).slice(0,10));
@@ -3037,7 +3016,7 @@ async function loadVisits(){
                 }
                 window.location.href = "patient-documents.html?"+params.toString();
             }catch(error){
-                showMessage("Nuk u hap kartela: "+(error.message||error),"error");
+                showMessage("Nuk u hap hapësira elektronike: "+(error.message||error),"error");
                 recordButton.disabled = false;
             }
         });
@@ -3223,7 +3202,14 @@ async function saveEditedVisit(){
         return;
     }
 
-    const result=await db.from("appointments").update({patient_name:name,card_number:card||null,visit_type:type,appointment_time:time,payment_status:payment}).eq("id",editingVisitId);
+    let matchedPatient=null;
+    try{matchedPatient=await findCsvPatient(name);}catch(err){showMessage("Gabim gjatë kontrollit të CSV: "+err.message,"error");return;}
+    const result=await db.from("appointments").update({
+        patient_name:name,
+        card_number:matchedPatient && matchedPatient.card_number ? matchedPatient.card_number : null,
+        patient_card_id:matchedPatient ? String(matchedPatient.id) : null,
+        visit_type:type,appointment_time:time,payment_status:payment
+    }).eq("id",editingVisitId);
     if(result.error){showMessage("Gabim gjatë ndryshimit: "+result.error.message,"error");return;}
     closeEditVisit();
     playGvmSound("edit");
