@@ -1840,7 +1840,7 @@ async function searchRegisteredPatients(){
         const safe = query.replace(/[%,_()]/g, " ").trim();
 
         const { data, error } = await db
-            .from("patient_cards")
+            .from("patient_cards_import_december")
             .select("id, full_name, card_number")
             .or(
                 "full_name.ilike.%" + safe + "%,card_number.ilike.%" + safe + "%"
@@ -3770,7 +3770,7 @@ async function loadPatientsList(){
 
     try{
         let query = db
-          .from("patient_cards")
+          .from("patient_cards_import_december")
           .select("id,full_name,card_number", {count:"exact"})
           .order("full_name", {ascending:true})
           .range(from,to);
