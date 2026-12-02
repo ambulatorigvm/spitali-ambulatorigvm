@@ -1628,7 +1628,7 @@ const SUPABASE_URL =
     "https://ubpteaqdkxcriqyaxrux.supabase.co";
 
 const SUPABASE_KEY =
-    "sb_publishable_dirq3uo9Qy1ez37JkEnciA_sSmYleDZ";
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVicHRlYXFka3hjcmlxeWF4cnV4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwODEyMDEsImV4cCI6MjEwNTY1NzIwMX0.B0YToc4g-8e4K2sG0D1m58LWhuqbtr6dZLW3AOFKawg";
 
 
 const db =
@@ -1880,6 +1880,7 @@ async function searchRegisteredPatients(){
             method: "GET",
             headers: {
                 "apikey": SUPABASE_KEY,
+                "Authorization": "Bearer " + SUPABASE_KEY,
                 "Accept": "application/json"
             }
         });
