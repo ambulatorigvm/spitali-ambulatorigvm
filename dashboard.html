@@ -1872,8 +1872,8 @@ async function searchRegisteredPatients(){
         const response = await fetch(url, {
             method: "GET",
             headers: {
-                "apikey": SUPABASE_KEY,
-                "Authorization": "Bearer " + SUPABASE_KEY
+                // Publishable key dërgohet në apikey; nuk është JWT/Bearer token.
+                "apikey": SUPABASE_KEY
             }
         });
 
