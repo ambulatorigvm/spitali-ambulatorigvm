@@ -1374,7 +1374,7 @@ tr.status-cancelled .appointment-time {
 
     <div class="content">
       <div class="page-heading">
-        <h1>Agjenda e Vizitave</h1>
+        <h1>Paneli i Ambulatorit</h1>
         
 
       </div>
@@ -1568,7 +1568,7 @@ tr.status-cancelled .appointment-time {
   <div class="edit-box">
     <div class="edit-head"><h3>✎ Ndrysho Vizitën</h3><button class="edit-close" id="editClose" type="button">×</button></div>
     <label for="editPatientName">Emër + Mbiemër *</label><input id="editPatientName" type="text" autocomplete="off">
-    <label for="editCardNumber">Nr. kartelës</label><input id="editCardNumber" type="text" autocomplete="off">
+    <label for="editCardNumber">Nr. kartelës</label><input id="editCardNumber" type="text" autocomplete="off" readonly value="">
     <label for="editVisitType">Lloji i vizitës *</label>
     <select id="editVisitType"><option value="Vizitë">Vizitë</option><option value="Rikontroll">Rikontroll</option></select>
     <div class="edit-payment" id="editPaymentBox"><label>Pagesa</label><label><input type="radio" name="editPayment" value="Me pagesë"> Me pagesë</label><label><input type="radio" name="editPayment" value="Pa pagesë"> Pa pagesë</label></div>
@@ -1838,15 +1838,13 @@ function showPatientSuggestions(items){
     items.forEach(function(patient){
         const row = document.createElement("div");
         row.className = "patient-suggestion";
-        row.innerHTML = '<span class="patient-suggestion-name"></span><span class="patient-suggestion-card"></span>';
+        row.innerHTML = '<span class="patient-suggestion-name"></span>';
         row.querySelector(".patient-suggestion-name").textContent = patient.full_name || "";
-        row.querySelector(".patient-suggestion-card").textContent =
-            patient.card_number ? "Kartela: " + patient.card_number : "";
         row.addEventListener("mousedown", function(event){
             event.preventDefault();
             patientName.value = patient.full_name || "";
-            cardNumber.value = patient.card_number || "";
-            cardNumber.dataset.selectedCard = patient.card_number || "";
+            cardNumber.value = "";
+            cardNumber.dataset.selectedCard = "";
             selectedPatientId = patient.id || null;
             selectedPatientName = patient.full_name || "";
             hidePatientSuggestions();
@@ -2324,7 +2322,7 @@ async function saveVisit(){
         saveButton.textContent="Ruaj Vizitën";
         return;
     }
-    cardNumber.value = patient && patient.card_number ? patient.card_number : "";
+    cardNumber.value = "";
     if(patient){
         selectedPatientId = patient.id;
         selectedPatientName = patient.full_name || name;
@@ -2344,8 +2342,9 @@ async function saveVisit(){
                 appointment_date: date,
                 appointment_time: time,
                 patient_name: name,
-                // Emri ruhet vetëm te takimi në agjendë; nuk krijohet pacient i ri.
-                card_number: patient && patient.card_number ? patient.card_number : null,
+                // Numri i kartelës ruhet vetëm në regjistrin Pacientët, jo te vizita.
+                // ID-ja CSV mbahet për të hapur kartelën elektronike e saktë.
+                card_number: null,
                 patient_card_id: patient ? String(patient.id) : null,
                 visit_type: type,
                 payment_status: payment,
@@ -2395,7 +2394,7 @@ async function saveVisit(){
     playGvmSound("save");
 
     showMessage(
-        "Vizita u ruajt me sukses." + (patient && patient.card_number ? " Nr. kartelës nga CSV: " + patient.card_number : " Nuk ka numër kartele në CSV; fusha mbetet bosh."),
+        "Vizita u ruajt me sukses.",
         "success"
     );
 
@@ -2854,9 +2853,8 @@ async function loadVisits(){
         card.className =
             "visit-line";
 
-        card.innerHTML =
-            "<strong>Nr. Kartelës:</strong> " +
-            (visit.card_number || "—");
+        // Numri i kartelës nuk shfaqet te vizitat; ai qëndron te menuja Pacientët.
+        card.innerHTML = "<strong>Nr. Kartelës:</strong> —";
 
         const statusLine =
             document.createElement("div");
@@ -3156,7 +3154,7 @@ function openEditVisit(visit){
     editingVisitId=visit.id;
     fillEditTimes();
     document.getElementById("editPatientName").value=visit.patient_name || "";
-    document.getElementById("editCardNumber").value=visit.card_number || "";
+    document.getElementById("editCardNumber").value="";
     document.getElementById("editVisitType").value=visit.visit_type || "Vizitë";
     document.getElementById("editAppointmentTime").value=visit.appointment_time ? String(visit.appointment_time).substring(0,5) : "";
     document.querySelectorAll('input[name="editPayment"]').forEach(r=>r.checked=(r.value===visit.payment_status));
@@ -3172,7 +3170,7 @@ function closeEditVisit(){
 async function saveEditedVisit(){
     if(!editingVisitId) return;
     const name=document.getElementById("editPatientName").value.trim();
-    const card=document.getElementById("editCardNumber").value.trim();
+    const card="";
     const type=document.getElementById("editVisitType").value;
     const time=document.getElementById("editAppointmentTime").value;
     const selected=document.querySelector('input[name="editPayment"]:checked');
@@ -3206,7 +3204,7 @@ async function saveEditedVisit(){
     try{matchedPatient=await findCsvPatient(name);}catch(err){showMessage("Gabim gjatë kontrollit të CSV: "+err.message,"error");return;}
     const result=await db.from("appointments").update({
         patient_name:name,
-        card_number:matchedPatient && matchedPatient.card_number ? matchedPatient.card_number : null,
+        card_number:null,
         patient_card_id:matchedPatient ? String(matchedPatient.id) : null,
         visit_type:type,appointment_time:time,payment_status:payment
     }).eq("id",editingVisitId);
@@ -3965,6 +3963,7 @@ async function loadPatientsList(){
           .from("patient_cards_active")
           .select("id,full_name,card_number", {count:"exact"})
           .order("full_name", {ascending:true})
+          .order("id", {ascending:true})
           .range(from,to);
 
         if(q){
