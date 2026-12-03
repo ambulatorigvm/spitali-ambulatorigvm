@@ -1840,7 +1840,7 @@ async function searchRegisteredPatients(){
         const safe = query.replace(/[%,_()]/g, " ").trim();
 
         const { data, error } = await db
-            .from("patient_cards_import_december")
+            .from("patient_cards_import_old")
             .select("id, full_name, card_number")
             .or(
                 "full_name.ilike.%" + safe + "%,card_number.ilike.%" + safe + "%"
@@ -1852,13 +1852,36 @@ async function searchRegisteredPatients(){
             console.error("PATIENT SEARCH ERROR:", error);
             if(patientSuggestions){
                 patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit: ' +
-                    (error.message || "Nuk mund të kërkohen pacientët.") + '</div>';
+                    (currentError.message || "Nuk mund të kërkohen pacientët.") + '</div>';
                 patientSuggestions.style.display = "block";
             }
             return;
         }
 
-        showPatientSuggestions(Array.isArray(data) ? data : []);
+        const { data: oldData, error: oldError } = await db
+            .from("patient_cards_import_old")
+            .select("id, full_name, card_number")
+            .or(
+                "full_name.ilike.%" + safe + "%,card_number.ilike.%" + safe + "%"
+            )
+            .order("full_name", { ascending: true })
+            .limit(10);
+
+        if(oldError){
+            console.error("PATIENT SEARCH OLD LIST ERROR:", oldError);
+            if(patientSuggestions){
+                patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit në listën shtesë: ' +
+                    (oldError.message || "Nuk mund të kërkohen pacientët.") + '</div>';
+                patientSuggestions.style.display = "block";
+            }
+            return;
+        }
+
+        const data = [...(currentData || []), ...(oldData || [])]
+            .sort((a,b)=>String(a.full_name||"").localeCompare(String(b.full_name||"")))
+            .slice(0,10);
+
+        showPatientSuggestions(data);
     }catch(error){
         console.error("PATIENT SEARCH FETCH ERROR:", error);
         if(patientSuggestions){
@@ -3770,7 +3793,7 @@ async function loadPatientsList(){
 
     try{
         let query = db
-          .from("patient_cards_import_december")
+          .from("patient_cards_import_old")
           .select("id,full_name,card_number", {count:"exact"})
           .order("full_name", {ascending:true})
           .range(from,to);
@@ -3814,13 +3837,13 @@ async function loadPatientsList(){
         if(patientsPrev) patientsPrev.disabled = patientsPage === 0;
         if(patientsNext) patientsNext.disabled = patientsPage >= totalPages - 1;
 
-        if(!data || !data.length){
+        if(!pageData || !pageData.length){
             patientsTableBody.innerHTML =
               '<tr><td colspan="3" class="patient-empty">Nuk u gjet asnjë pacient.</td></tr>';
             return;
         }
 
-        patientsTableBody.innerHTML = data.map(function(patient){
+        patientsTableBody.innerHTML = pageData.map(function(patient){
             const c1 = patient.card_number
               ? escapePatientHtml(patient.card_number)
               : '<span style="color:#637f8e">—</span>';
