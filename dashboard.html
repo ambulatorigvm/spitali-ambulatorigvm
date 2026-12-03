@@ -1,3 +1,8 @@
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -1824,65 +1829,19 @@ function showPatientSuggestions(items){
 
 async function searchRegisteredPatients(){
     const query = patientName.value.trim();
-    if(query.length < 2){
-        hidePatientSuggestions();
-        return;
-    }
-
+    if(query.length < 2){ hidePatientSuggestions(); return; }
     console.log("Kërko pacient:", query);
-
     try{
         const safe = query.replace(/[%,_()]/g, " ").trim();
-
-        const { data, error } = await db
-            .from("patient_cards_import_old")
-            .select("id, full_name, card_number")
-            .or(
-                "full_name.ilike.%" + safe + "%,card_number.ilike.%" + safe + "%"
-            )
-            .order("full_name", { ascending: true })
-            .limit(10);
-
-        if(error){
-            console.error("PATIENT SEARCH ERROR:", error);
-            if(patientSuggestions){
-                patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit: ' +
-                    (currentError.message || "Nuk mund të kërkohen pacientët.") + '</div>';
-                patientSuggestions.style.display = "block";
-            }
-            return;
-        }
-
-        const { data: oldData, error: oldError } = await db
-            .from("patient_cards_import_old")
-            .select("id, full_name, card_number")
-            .or(
-                "full_name.ilike.%" + safe + "%,card_number.ilike.%" + safe + "%"
-            )
-            .order("full_name", { ascending: true })
-            .limit(10);
-
-        if(oldError){
-            console.error("PATIENT SEARCH OLD LIST ERROR:", oldError);
-            if(patientSuggestions){
-                patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë kërkimit në listën shtesë: ' +
-                    (oldError.message || "Nuk mund të kërkohen pacientët.") + '</div>';
-                patientSuggestions.style.display = "block";
-            }
-            return;
-        }
-
-        const data = [...(currentData || []), ...(oldData || [])]
-            .sort((a,b)=>String(a.full_name||"").localeCompare(String(b.full_name||"")))
-            .slice(0,10);
-
+        const currentResult = await db.from("patient_cards_import_december").select("id, full_name, card_number").or("full_name.ilike.%" + safe + "%,card_number.ilike.%" + safe + "%").order("full_name", { ascending: true }).limit(10);
+        if(currentResult.error) throw currentResult.error;
+        const oldResult = await db.from("patient_cards_import_old").select("id, full_name, card_number").or("full_name.ilike.%" + safe + "%,card_number.ilike.%" + safe + "%").order("full_name", { ascending: true }).limit(10);
+        if(oldResult.error) throw oldResult.error;
+        const data=[...(currentResult.data||[]),...(oldResult.data||[])].sort((a,b)=>String(a.full_name||"").localeCompare(String(b.full_name||""))).slice(0,10);
         showPatientSuggestions(data);
     }catch(error){
-        console.error("PATIENT SEARCH FETCH ERROR:", error);
-        if(patientSuggestions){
-            patientSuggestions.innerHTML = '<div class="patient-suggestion-empty">Gabim gjatë lidhjes me pacientët.</div>';
-            patientSuggestions.style.display = "block";
-        }
+        console.error("PATIENT SEARCH FETCH ERROR:",error);
+        if(patientSuggestions){patientSuggestions.innerHTML='<div class="patient-suggestion-empty">Gabim gjatë kërkimit: '+(error.message||"Nuk mund të kërkohen pacientët.")+'</div>';patientSuggestions.style.display="block";}
     }
 }
 
@@ -3778,84 +3737,29 @@ function escapePatientHtml(value){
 
 async function loadPatientsList(){
     if(!patientsTableBody) return;
-
-    patientsTableBody.innerHTML =
-      '<tr><td colspan="3" class="patient-empty">Po ngarkohen pacientët...</td></tr>';
-
-    const q = patientsSearch ? patientsSearch.value.trim() : "";
-    const from = patientsPage * patientsPageSize;
-    const to = from + patientsPageSize - 1;
-
+    patientsTableBody.innerHTML='<tr><td colspan="3" class="patient-empty">Po ngarkohen pacientët...</td></tr>';
+    const q=patientsSearch?patientsSearch.value.trim():"";
+    const from=patientsPage*patientsPageSize;
+    const to=from+patientsPageSize-1;
     try{
-        let query = db
-          .from("patient_cards_import_old")
-          .select("id,full_name,card_number", {count:"exact"})
-          .order("full_name", {ascending:true})
-          .range(from,to);
-
-        if(q){
-            const safe = q.replace(/[(),]/g," ").trim();
-            query = query.or(
-              "full_name.ilike.*" + safe + "*," +
-              "card_number.ilike.*" + safe + "*"
-            );
-        }
-
-        const {data,error,count} = await query;
-
-        if(error){
-            console.error("PATIENT LIST ERROR:", error);
-            patientsTableBody.innerHTML =
-              '<tr><td colspan="3" class="patient-empty">Gabim gjatë ngarkimit: ' +
-              escapePatientHtml(error.message) + '</td></tr>';
-            if(patientsCount) patientsCount.textContent = "Gabim";
-            return;
-        }
-
-        const total = count || 0;
-        const totalPages = Math.max(1, Math.ceil(total / patientsPageSize));
-
-        if(patientsPage >= totalPages){
-            patientsPage = Math.max(0,totalPages - 1);
-            return loadPatientsList();
-        }
-
-        if(patientsCount){
-            patientsCount.textContent = total.toLocaleString("sq-AL") + " pacientë";
-        }
-
-        if(patientsPageInfo){
-            patientsPageInfo.textContent =
-              "Faqja " + (patientsPage + 1) + " / " + totalPages;
-        }
-
-        if(patientsPrev) patientsPrev.disabled = patientsPage === 0;
-        if(patientsNext) patientsNext.disabled = patientsPage >= totalPages - 1;
-
-        if(!pageData || !pageData.length){
-            patientsTableBody.innerHTML =
-              '<tr><td colspan="3" class="patient-empty">Nuk u gjet asnjë pacient.</td></tr>';
-            return;
-        }
-
-        patientsTableBody.innerHTML = pageData.map(function(patient){
-            const c1 = patient.card_number
-              ? escapePatientHtml(patient.card_number)
-              : '<span style="color:#637f8e">—</span>';
-            return '<tr>' +
-              '<td><span class="patient-card-main">' +
-              escapePatientHtml(patient.full_name || "") +
-              '</span></td>' +
-              '<td>' + c1 + '</td>' +
-              '<td><span style="color:#637f8e">—</span></td>' +
-              '</tr>';
-        }).join("");
-
-    }catch(error){
-        console.error("PATIENT LIST FETCH ERROR:", error);
-        patientsTableBody.innerHTML =
-          '<tr><td colspan="3" class="patient-empty">Gabim gjatë lidhjes me pacientët.</td></tr>';
-    }
+        let currentQuery=db.from("patient_cards_import_december").select("id,full_name,card_number").order("full_name",{ascending:true});
+        let oldQuery=db.from("patient_cards_import_old").select("id,full_name,card_number").order("full_name",{ascending:true});
+        if(q){const safe=q.replace(/[(),]/g," ").trim();const filter="full_name.ilike.*"+safe+"*,card_number.ilike.*"+safe+"*";currentQuery=currentQuery.or(filter);oldQuery=oldQuery.or(filter);}
+        const [currentResult,oldResult]=await Promise.all([currentQuery,oldQuery]);
+        if(currentResult.error) throw currentResult.error;
+        if(oldResult.error) throw oldResult.error;
+        const allPatients=[...(currentResult.data||[]),...(oldResult.data||[])].sort((a,b)=>String(a.full_name||"").localeCompare(String(b.full_name||"")));
+        const total=allPatients.length;
+        const totalPages=Math.max(1,Math.ceil(total/patientsPageSize));
+        if(patientsPage>=totalPages){patientsPage=Math.max(0,totalPages-1);return loadPatientsList();}
+        const data=allPatients.slice(from,to+1);
+        if(patientsCount) patientsCount.textContent=total.toLocaleString("sq-AL")+" pacientë";
+        if(patientsPageInfo) patientsPageInfo.textContent="Faqja "+(patientsPage+1)+" / "+totalPages;
+        if(patientsPrev) patientsPrev.disabled=patientsPage===0;
+        if(patientsNext) patientsNext.disabled=patientsPage>=totalPages-1;
+        if(!data.length){patientsTableBody.innerHTML='<tr><td colspan="3" class="patient-empty">Nuk u gjet asnjë pacient.</td></tr>';return;}
+        patientsTableBody.innerHTML=data.map(function(patient){const c1=patient.card_number?escapePatientHtml(patient.card_number):'<span style="color:#637f8e">—</span>';return '<tr><td><span class="patient-card-main">'+escapePatientHtml(patient.full_name||"")+'</span></td><td>'+c1+'</td><td><span style="color:#637f8e">—</span></td></tr>';}).join("");
+    }catch(error){console.error("PATIENT LIST FETCH ERROR:",error);patientsTableBody.innerHTML='<tr><td colspan="3" class="patient-empty">Gabim gjatë lidhjes me pacientët: '+escapePatientHtml(error.message||"")+'</td></tr>';}
 }
 
 if(patientsSearch){
