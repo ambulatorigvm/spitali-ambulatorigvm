@@ -1777,9 +1777,10 @@ button.secondary,.btn.secondary{
         <span class="date-main" id="selectedDateLabel"></span>
     </div>
     <button type="button" class="today-button" id="todayButton">Sot</button>
-    <div class="date-picker-wrap">
-        <label for="datePicker">Zgjidh datën</label>
-        <input type="date" id="datePicker" aria-label="Zgjidh datën" title="Zgjidh datën">
+    <div class="date-search-wrap">
+        <label for="datePicker">Kërko datë</label>
+        <input type="date" id="datePicker" aria-label="Kërko datë" title="Kërko datë">
+        <button type="button" id="goToDate" aria-label="Shko te data" title="Shko te data">Shko</button>
     </div>
     <button type="button" id="nextDate" aria-label="Dita tjetër" title="Dita tjetër">›</button>
 </div>
@@ -3506,14 +3507,22 @@ const datePicker = document.getElementById("datePicker");
 if(datePicker){
     datePicker.value = formatDateISO(selectedDate);
 
-    datePicker.addEventListener("change", function(){
+    function goToPickedDate(){
         if(!datePicker.value) return;
 
         const parts = datePicker.value.split("-").map(Number);
         selectedDate = new Date(parts[0], parts[1] - 1, parts[2]);
+
         showSelectedDate();
         loadVisits();
-    });
+    }
+
+    datePicker.addEventListener("change", goToPickedDate);
+
+    const goToDateButton = document.getElementById("goToDate");
+    if(goToDateButton){
+        goToDateButton.addEventListener("click", goToPickedDate);
+    }
 }
 
 
@@ -4992,6 +5001,123 @@ button{
   .date-navigation .today-button{
     width:54px!important;
     min-width:54px!important;
+  }
+  .selected-date .date-main{font-size:18px!important}
+}
+</style>
+
+
+<style id="gvm-calendar-clean-final">
+/* ===== KALENDARI: PAMJE E PASTËR ===== */
+.date-navigation{
+  grid-template-columns:54px minmax(220px,1fr) 72px 190px 54px!important;
+}
+
+/* Hiq pikat jashtë kutive të orareve */
+.agenda-slot .slot-time:before,
+.slot-time:before{
+  display:none!important;
+  content:none!important;
+}
+
+/* Ora bëhet vetë një kartë e pastër */
+.agenda-slot .slot-time{
+  position:relative!important;
+  z-index:1!important;
+  min-height:58px!important;
+  padding:0 8px!important;
+  border-radius:12px!important;
+  background:#f4f9fb!important;
+  border:1px solid #c8dce5!important;
+  color:#174c68!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  box-shadow:0 3px 10px rgba(7,47,70,.05)!important;
+}
+
+/* Kërkimi i datës */
+.date-search-wrap{
+  display:grid!important;
+  grid-template-columns:1fr 48px!important;
+  grid-template-rows:auto 38px!important;
+  gap:3px 6px!important;
+  align-items:center!important;
+  width:190px!important;
+  margin-top:10px!important;
+}
+.date-search-wrap label{
+  grid-column:1/-1!important;
+  color:#91cad9!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.8px!important;
+  text-transform:uppercase!important;
+}
+.date-search-wrap input{
+  width:100%!important;
+  min-width:0!important;
+  height:38px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  border-radius:9px!important;
+  border:1px solid rgba(154,220,238,.25)!important;
+  background:#f5fbfd!important;
+  color:#123f59!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  box-sizing:border-box!important;
+}
+.date-search-wrap button{
+  width:48px!important;
+  min-width:48px!important;
+  height:38px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:9px!important;
+  border:0!important;
+  background:#e5f5f9!important;
+  color:#0a4b6a!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  box-shadow:none!important;
+}
+.date-search-wrap button:hover{
+  background:#fff!important;
+  color:#073b58!important;
+  transform:none!important;
+}
+
+/* Mos lejo elementët e kërkimit në mobile */
+@media(max-width:620px){
+  .date-navigation{
+    grid-template-columns:46px minmax(0,1fr) 58px 150px 46px!important;
+    gap:6px!important;
+  }
+  .date-search-wrap{
+    width:150px!important;
+    grid-template-columns:1fr 42px!important;
+  }
+  .date-search-wrap button{
+    width:42px!important;
+    min-width:42px!important;
+  }
+}
+@media(max-width:480px){
+  .date-navigation{
+    grid-template-columns:42px minmax(0,1fr) 54px 130px 42px!important;
+    gap:5px!important;
+  }
+  .date-search-wrap{
+    width:130px!important;
+    grid-template-columns:1fr 38px!important;
+  }
+  .date-search-wrap button{
+    width:38px!important;
+    min-width:38px!important;
+    font-size:10px!important;
+  }
+  .date-search-wrap input{
+    font-size:10px!important;
   }
   .selected-date .date-main{font-size:18px!important}
 }
