@@ -1,3 +1,8 @@
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -1335,6 +1340,131 @@ tr.status-cancelled .appointment-time {
 @media(max-width:650px){.surgery-grid{grid-template-columns:1fr}.surgery-grid .full{grid-column:auto}.surgery-actions{flex-direction:column}}
 </style>
 
+
+<style id="gvm-modern-design">
+:root{
+  --gvm-primary:#123b5d;
+  --gvm-primary-2:#1c5b82;
+  --gvm-accent:#2c8bb8;
+  --gvm-bg:#f4f7fa;
+  --gvm-card:#ffffff;
+  --gvm-text:#193247;
+  --gvm-muted:#718293;
+  --gvm-border:#e3eaf0;
+  --gvm-shadow:0 8px 24px rgba(18,59,93,.08);
+  --gvm-radius:14px;
+}
+body{
+  background:var(--gvm-bg)!important;
+  color:var(--gvm-text);
+}
+.sidebar{
+  background:linear-gradient(180deg,#0f3553 0%,#123f62 55%,#164b70 100%)!important;
+  box-shadow:8px 0 28px rgba(8,35,55,.12);
+}
+.brand-mini{
+  padding:20px 16px!important;
+  border-bottom:1px solid rgba(255,255,255,.12)!important;
+}
+.brand-mini strong{
+  font-size:16px!important;
+  letter-spacing:.1px;
+}
+.brand-mini span{
+  color:rgba(255,255,255,.72)!important;
+  font-size:11px!important;
+}
+.sidebar a,.sidebar button{
+  border-radius:10px!important;
+  margin:3px 10px!important;
+  transition:.2s ease!important;
+}
+.sidebar a:hover,.sidebar button:hover{
+  background:rgba(255,255,255,.10)!important;
+  transform:translateX(2px);
+}
+.sidebar a.active,.sidebar button.active{
+  background:rgba(255,255,255,.16)!important;
+  box-shadow:inset 3px 0 0 #65c4e8;
+}
+.topbar{
+  background:rgba(255,255,255,.94)!important;
+  border-bottom:1px solid var(--gvm-border)!important;
+  box-shadow:0 4px 18px rgba(20,50,70,.05)!important;
+  backdrop-filter:blur(10px);
+}
+.hospital-logo{
+  gap:12px!important;
+}
+.logo-mark{
+  width:38px!important;
+  height:38px!important;
+  border-radius:11px!important;
+  background:linear-gradient(135deg,var(--gvm-primary),var(--gvm-accent))!important;
+  box-shadow:0 6px 15px rgba(44,139,184,.24);
+}
+.hospital-name{
+  color:var(--gvm-primary)!important;
+  font-weight:800!important;
+  letter-spacing:-.2px;
+}
+.page-heading h1{
+  color:var(--gvm-primary)!important;
+  font-weight:800!important;
+  letter-spacing:-.5px;
+}
+.card,.panel,.stat-card,.dashboard-card,.table-container{
+  background:var(--gvm-card)!important;
+  border:1px solid var(--gvm-border)!important;
+  border-radius:var(--gvm-radius)!important;
+  box-shadow:var(--gvm-shadow)!important;
+}
+button,.btn{
+  border-radius:10px!important;
+  font-weight:700!important;
+  transition:.2s ease!important;
+}
+button:hover,.btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 14px rgba(18,59,93,.12);
+}
+input,select,textarea{
+  border:1px solid #d8e2ea!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  transition:.2s ease!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gvm-accent)!important;
+  box-shadow:0 0 0 3px rgba(44,139,184,.12)!important;
+  outline:none!important;
+}
+table{
+  border-radius:12px;
+  overflow:hidden;
+}
+thead th{
+  background:#f2f6f9!important;
+  color:#496174!important;
+  font-weight:800!important;
+  border-bottom:1px solid var(--gvm-border)!important;
+}
+tbody tr{
+  transition:.15s ease;
+}
+tbody tr:hover{
+  background:#f7fafc!important;
+}
+.sidebar-footer{
+  color:rgba(255,255,255,.58)!important;
+  border-top:1px solid rgba(255,255,255,.12)!important;
+}
+@media(max-width:900px){
+  .hospital-name{font-size:16px!important}
+  .page-heading h1{font-size:22px!important}
+}
+</style>
+
 </head>
 <body>
 
@@ -1372,7 +1502,7 @@ tr.status-cancelled .appointment-time {
 
     <div class="content">
       <div class="page-heading">
-        <h1></h1>
+        <h1>Paneli i Spitalit</h1>
         
 
       </div>
