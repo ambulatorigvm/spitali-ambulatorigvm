@@ -2208,19 +2208,11 @@ function isToday(date){
 ========================================================= */
 
 function showSelectedDate(){
-    const formatted = selectedDate.toLocaleDateString(
-        "sq-AL",
-        {
-            weekday:"long",
-            year:"numeric",
-            month:"long",
-            day:"numeric"
-        }
-    );
+    const formatted = formatDateDisplay(selectedDate);
 
     todayDate.textContent = formatted;
     if(typeof surgeryDate !== "undefined" && surgeryDate && !editingSurgeryId){
-        surgeryDate.value = formatDateDisplay(selectedDate);
+        surgeryDate.value = formatted;
     }
 
     const label = document.getElementById("selectedDateLabel");
@@ -2231,7 +2223,7 @@ function showSelectedDate(){
     }
 
     if(iso){
-        iso.textContent = formatDateISO(selectedDate);
+        iso.textContent = "DD / MM / YYYY";
     }
 }
 
@@ -4497,6 +4489,273 @@ button{
   .hospital-name{font-size:17px!important}
   .page-heading{padding:14px!important}
   .page-heading:after{opacity:.5}
+}
+</style>
+
+
+<style id="gvm-blue-or-time-design">
+:root{
+  --gvm-deep:#082f4b;
+  --gvm-navy:#0b3f61;
+  --gvm-blue:#0d5f88;
+  --gvm-cyan:#2589b2;
+  --gvm-ice:#e9f3f7;
+  --gvm-line:#c9dce5;
+  --gvm-text:#18384b;
+}
+
+/* BLU MË TË THELLA */
+html,body{background:#e8f0f4!important;color:var(--gvm-text)!important}
+.sidebar{
+  background:linear-gradient(180deg,#062b45 0%,#073c5e 52%,#082f4b 100%)!important;
+}
+.topbar{
+  background:#fafdff!important;
+  border-color:#c6dbe5!important;
+}
+.hospital-name{color:#073b5b!important}
+.page-heading{
+  background:linear-gradient(135deg,#062c47 0%,#0a4c70 58%,#0d6288 100%)!important;
+}
+.card,.stat,.surgery-card,.agenda-card,.report-card{
+  border-color:#c9dce5!important;
+  box-shadow:0 8px 26px rgba(6,43,69,.09)!important;
+}
+.card:before{
+  background:linear-gradient(180deg,#0b5a82,#2a91b7)!important;
+}
+input,select,textarea{
+  border-color:#bfd5df!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#1477a1!important;
+  box-shadow:0 0 0 3px rgba(20,119,161,.12)!important;
+}
+button{
+  background:linear-gradient(135deg,#073653,#0c668e)!important;
+}
+
+/* DATAT */
+.date-title,.top-date,.selected-date .date-main{
+  font-variant-numeric:tabular-nums;
+}
+
+/* AGJENDA E ORAREVE */
+.date-navigation{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:54px minmax(190px,1fr) 54px!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  gap:10px!important;
+  padding:24px 18px 15px!important;
+  margin:0 0 18px!important;
+  background:linear-gradient(135deg,#082f4b,#0b4d70)!important;
+  border:1px solid rgba(112,193,220,.22)!important;
+  border-radius:18px!important;
+  box-shadow:0 12px 30px rgba(5,42,66,.16)!important;
+}
+.date-navigation:before{
+  content:"KALENDARI I AGJENDËS"!important;
+  position:absolute!important;
+  left:18px!important;
+  top:8px!important;
+  color:#82c3d9!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:2px!important;
+}
+.date-navigation button{
+  width:48px!important;
+  min-width:48px!important;
+  height:48px!important;
+  margin:8px 0 0!important;
+  border-radius:14px!important;
+  border:1px solid rgba(154,220,238,.18)!important;
+  background:rgba(255,255,255,.08)!important;
+  color:#dff7ff!important;
+  box-shadow:none!important;
+}
+.date-navigation button:hover{
+  background:#177ca5!important;
+  border-color:#53b4d2!important;
+  transform:translateY(-2px)!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.16)!important;
+}
+.date-navigation #prevDate:after,
+.date-navigation #nextDate:after{
+  font-size:30px!important;
+  font-weight:300!important;
+}
+.date-navigation .today-button{
+  background:#e5f4f8!important;
+  color:#0a4a69!important;
+  border:0!important;
+  min-width:72px!important;
+  width:auto!important;
+  font-weight:900!important;
+}
+.date-navigation .today-button:hover{
+  background:#fff!important;
+  color:#073b58!important;
+}
+.selected-date{
+  order:0!important;
+  flex:initial!important;
+  text-align:center!important;
+  margin:8px 0 0!important;
+  min-width:0;
+}
+.selected-date .date-main{
+  display:block!important;
+  color:#fff!important;
+  font-size:27px!important;
+  font-weight:900!important;
+  letter-spacing:1px!important;
+  line-height:1.1!important;
+}
+.selected-date .date-iso{
+  display:block!important;
+  color:#8eb9ca!important;
+  font-size:9px!important;
+  margin-top:5px!important;
+  letter-spacing:2px!important;
+}
+.date-picker-wrap{
+  margin:8px 0 0!important;
+}
+.date-picker-wrap input{
+  width:48px!important;
+  height:48px!important;
+  border-radius:14px!important;
+  background:rgba(255,255,255,.08)!important;
+  color:#dff7ff!important;
+  border:1px solid rgba(154,220,238,.18)!important;
+}
+
+/* ORARI: pamje si timeline klinike */
+.agenda-card{
+  overflow:hidden!important;
+}
+.agenda-head{
+  padding-bottom:12px!important;
+  border-bottom:1px solid #d9e7ed!important;
+}
+.agenda-head h2{
+  color:#082f4b!important;
+  font-weight:900!important;
+}
+.agenda-date{
+  background:#e7f3f7!important;
+  color:#0b5b7d!important;
+  border:1px solid #c9e0e8!important;
+  border-radius:999px!important;
+  padding:6px 11px!important;
+  font-weight:900!important;
+}
+.agenda-slot{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:72px minmax(0,1fr)!important;
+  gap:12px!important;
+  margin:0!important;
+  padding:10px 0!important;
+}
+.agenda-slot:before{
+  content:"";
+  position:absolute;
+  left:32px;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:#cfe1e8;
+}
+.slot-time{
+  position:relative!important;
+  z-index:1;
+  min-height:46px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border-radius:13px!important;
+  border:1px solid #bcd4df!important;
+  background:#fff!important;
+  color:#0a4b6b!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  box-shadow:0 4px 12px rgba(10,58,82,.07)!important;
+}
+.slot-time:before{
+  content:"";
+  position:absolute;
+  left:-7px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#2388ae;
+  border:3px solid #e8f2f6;
+}
+.slot-body{
+  min-height:46px!important;
+  border-radius:13px!important;
+  border:1px solid #d1e1e7!important;
+  background:#fbfdfe!important;
+  box-shadow:0 3px 12px rgba(9,55,76,.045)!important;
+}
+.slot-visit{
+  border-left:4px solid #147ca3!important;
+  border-radius:10px!important;
+  padding-left:8px!important;
+}
+.visit-name{
+  color:#0a405e!important;
+  font-size:14px!important;
+  font-weight:900!important;
+}
+.visit-line{color:#6f8793!important}
+.visit-type{
+  background:#dff0f6!important;
+  color:#075b7e!important;
+}
+.payment-paid{
+  background:#fff0cf!important;
+  color:#825300!important;
+}
+.payment-free{
+  background:#dff3e9!important;
+  color:#12623f!important;
+}
+.slot-empty{
+  color:#8aa0ab!important;
+  font-style:italic;
+}
+
+/* filtrat e agjendës */
+.status-filter-btn{
+  background:#eaf3f6!important;
+  color:#315c70!important;
+  border:1px solid #cbdde5!important;
+}
+.status-filter-btn.active{
+  background:#0a4f72!important;
+  color:#fff!important;
+  border-color:#0a4f72!important;
+}
+
+@media(max-width:620px){
+  .date-navigation{
+    grid-template-columns:45px 1fr 45px!important;
+    padding:23px 8px 12px!important;
+    gap:6px!important;
+  }
+  .date-navigation button,.date-picker-wrap input{
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+  }
+  .selected-date .date-main{font-size:21px!important}
+  .agenda-slot{grid-template-columns:58px minmax(0,1fr)!important}
+  .agenda-slot:before{left:25px}
 }
 </style>
 
