@@ -6356,3 +6356,37 @@ body:before{display:none!important;}
   .selected-date .date-main{font-size:22px!important;}
 }
 </style>
+
+<style id="gvm-final-photo-and-clean-background">
+/* Hiq foton e vjeter blurry nga sfondi i gjithe faqes */
+html, body {
+  background-color:#eaf2f7 !important;
+  background-image:none !important;
+  background-attachment:scroll !important;
+}
+body::before { display:none !important; background:none !important; }
+.app-shell, .main, .content, .page-content, .main-content { background:transparent !important; }
+/* Rikthe fotografinë e re dhe të qartë vetëm në panelin Mirë se vini */
+.gvm-welcome {
+  position:relative !important;
+  min-height:210px !important;
+  overflow:hidden !important;
+  border-radius:18px !important;
+  background-color:#073b63 !important;
+  background-image:linear-gradient(90deg,rgba(3,29,55,.90) 0%,rgba(4,48,78,.72) 48%,rgba(5,54,82,.20) 100%),url("gvm_orthopedic_background_new.png") !important;
+  background-position:center,right center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  box-shadow:0 12px 30px rgba(4,35,58,.22) !important;
+  border:1px solid rgba(105,181,211,.42) !important;
+}
+.gvm-welcome:before { background:#42c4e8 !important; }
+.welcome-copy { position:relative !important; z-index:2 !important; padding:36px 48px !important; }
+.welcome-kicker { color:#a9eaff !important; text-shadow:0 1px 4px rgba(0,0,0,.45) !important; }
+.welcome-copy h1, .welcome-copy p { color:#fff !important; text-shadow:0 2px 8px rgba(0,0,0,.55) !important; }
+.welcome-copy h1 strong { color:#fff !important; }
+@media(max-width:760px){
+ .gvm-welcome{min-height:165px!important;background-position:center!important;}
+ .welcome-copy{padding:24px 22px 22px 30px!important;}
+}
+</style>
