@@ -4272,6 +4272,234 @@ if(logoutButton){
 @media(max-width:620px){.entry-panels{display:flex!important;flex-direction:column!important}.entry-panels>#addVisitCard,.entry-panels>#surgeryCard{width:100%!important}.date-navigation{gap:8px!important}.date-picker-wrap{width:100%!important;justify-content:center!important;order:5!important}.date-picker-wrap label{display:inline!important}.date-picker-wrap input{width:170px!important;font-size:14px!important}}
 </style>
 
+
+<style id="gvm-orthopedic-final">
+/* ===== GVM ORTHOPEDIC CLINIC THEME ===== */
+html,body{
+  background:#eef4f7!important;
+  color:#203847!important;
+}
+body:before{display:none!important}
+
+.main{
+  background:
+    radial-gradient(circle at 92% 12%,rgba(91,170,199,.12),transparent 25%),
+    radial-gradient(circle at 7% 88%,rgba(32,105,139,.07),transparent 23%)!important;
+}
+
+.sidebar{
+  background:linear-gradient(180deg,#123b59 0%,#164c6c 52%,#0f3855 100%)!important;
+  border-right:0!important;
+  box-shadow:8px 0 30px rgba(14,55,80,.15)!important;
+  position:relative;
+  overflow:hidden;
+}
+.sidebar:before{
+  content:"ORTHO";
+  position:absolute;
+  right:-24px;
+  bottom:125px;
+  font-size:62px;
+  font-weight:900;
+  letter-spacing:-4px;
+  color:rgba(255,255,255,.035);
+  transform:rotate(-90deg);
+  pointer-events:none;
+}
+.brand-mini{
+  border-bottom:1px solid rgba(255,255,255,.15)!important;
+}
+.brand-mini strong{
+  color:#fff!important;
+  font-size:15px!important;
+  line-height:1.35!important;
+}
+.brand-mini span{color:rgba(255,255,255,.62)!important}
+.nav-item{
+  color:#d7e8f0!important;
+  border-left:3px solid transparent!important;
+  margin:4px 0!important;
+}
+.nav-item:hover{
+  background:rgba(255,255,255,.08)!important;
+  color:#fff!important;
+}
+.nav-item.active{
+  background:rgba(116,198,222,.17)!important;
+  color:#fff!important;
+  border-left-color:#72c9df!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.sidebar-footer{
+  color:rgba(220,238,246,.58)!important;
+  border-top:1px solid rgba(255,255,255,.10);
+}
+
+.topbar{
+  background:rgba(255,255,255,.97)!important;
+  border:1px solid #d6e5eb!important;
+  border-radius:16px!important;
+  box-shadow:0 8px 28px rgba(19,62,86,.08)!important;
+  position:relative;
+  overflow:hidden;
+}
+.topbar:before{
+  content:"";
+  position:absolute;
+  left:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(#1b678a,#70bfd5);
+}
+.logo-mark{
+  background:linear-gradient(145deg,#123b59,#2d86aa)!important;
+  border-radius:12px!important;
+  box-shadow:0 7px 18px rgba(35,116,151,.25)!important;
+  position:relative;
+  font-size:0!important;
+}
+.logo-mark:after{
+  content:"✚";
+  color:white;
+  font-size:20px;
+  font-weight:900;
+}
+.hospital-name{
+  color:#123b59!important;
+  font-size:21px!important;
+  font-weight:850!important;
+}
+.logo-divider{display:none!important}
+.top-date{
+  color:#5d7785!important;
+}
+
+.content{position:relative}
+.page-heading{
+  padding:16px 20px!important;
+  margin:14px 0 16px!important;
+  border-radius:16px!important;
+  background:linear-gradient(135deg,#153f5d,#1e6383)!important;
+  box-shadow:0 10px 28px rgba(19,63,87,.14)!important;
+  overflow:hidden;
+}
+.page-heading:after{
+  content:"✚   ◯   ✚";
+  position:absolute;
+  right:22px;
+  top:7px;
+  font-size:50px;
+  letter-spacing:13px;
+  color:rgba(255,255,255,.055);
+  transform:rotate(-8deg);
+}
+.page-heading:before{
+  content:"ORTHOPEDIC CARE  •  TRAUMA  •  JOINTS  •  SPINE"!important;
+  color:#a9d8e7!important;
+  font-size:8px!important;
+  letter-spacing:2.4px!important;
+  margin-bottom:7px!important;
+}
+.page-heading h1{
+  color:#fff!important;
+  text-shadow:none!important;
+  font-size:25px!important;
+  position:relative;
+  z-index:1;
+}
+.page-heading .date-title{color:#d6edf4!important;text-shadow:none!important}
+
+.card,.stat,.surgery-card,.agenda-card,.report-card{
+  background:rgba(255,255,255,.98)!important;
+  border:1px solid #d8e6ec!important;
+  border-radius:16px!important;
+  box-shadow:0 8px 28px rgba(21,66,89,.075)!important;
+}
+.card{
+  position:relative;
+  overflow:hidden;
+}
+.card:before{
+  content:"";
+  position:absolute;
+  top:0;left:0;bottom:0;width:4px;
+  background:linear-gradient(#2b83a7,#7bc9dc);
+}
+.card-title{
+  color:#153f5d!important;
+}
+.card-title .title-icon{color:#2b83a7!important}
+
+.stats .stat{
+  border-radius:14px!important;
+  background:#fff!important;
+}
+.stat-icon{
+  background:#e8f4f7!important;
+  color:#217b9b!important;
+}
+
+input,select,textarea{
+  background:#fbfdfe!important;
+  color:#203847!important;
+  border:1px solid #cddfe7!important;
+  border-radius:10px!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#4a9fbd!important;
+  box-shadow:0 0 0 3px rgba(74,159,189,.12)!important;
+}
+button{
+  background:linear-gradient(135deg,#16435f,#2c84a7)!important;
+  border-radius:10px!important;
+}
+.payment-option input{accent-color:#2c84a7!important}
+
+.agenda-head h2{color:#153f5d!important}
+.agenda-slot .slot-time{
+  background:#edf5f8!important;
+  border-color:#d6e5eb!important;
+  color:#557381!important;
+}
+.slot-body{
+  background:#fbfdfe!important;
+  border-color:#dbe7ec!important;
+}
+.slot-visit{
+  border-left-color:#2c91b1!important;
+}
+.visit-name{color:#244f66!important}
+.visit-type{background:#e5f4f8!important;color:#176f8e!important}
+.payment-paid{background:#fff2da!important}
+.payment-free{background:#e2f5eb!important}
+
+#message.message-success{
+  background:#e8f7ef!important;
+  color:#17643e!important;
+}
+#message.message-error{
+  background:#fff0f0!important;
+  color:#9b3535!important;
+}
+
+/* Detaj i vogël ortopedik në fund të zonës kryesore */
+.workspace:after{
+  content:"ORTHOPEDICS  |  GVM";
+  display:block;
+  grid-column:1/-1;
+  text-align:right;
+  padding:2px 5px 0;
+  color:#9ab0bb;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+@media(max-width:760px){
+  .hospital-name{font-size:17px!important}
+  .page-heading{padding:14px!important}
+  .page-heading:after{opacity:.5}
+}
+</style>
+
 </body>
 </html>
 <style id="mobile-add-visit-first-fix">
