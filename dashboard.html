@@ -6661,3 +6661,39 @@ body::before { background: none !important; }
   }
 }
 </style>
+
+<style id="gvm-calendar-navy-date-squares">
+/* Kuti datash elegante: e bardhe me kontur navy */
+.gvm-month-grid .gvm-day{
+  width:34px!important;height:34px!important;min-width:34px!important;
+  margin:auto!important;padding:0!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:1.5px solid #123b5a!important;border-radius:9px!important;
+  background:#ffffff!important;color:#123b5a!important;
+  font-size:13px!important;font-weight:800!important;line-height:1!important;
+  box-shadow:0 2px 5px rgba(12,43,67,.07)!important;
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease!important;
+}
+.gvm-month-grid .gvm-day.muted{
+  color:#45647c!important;background:#f8fafc!important;border-color:#9aabba!important;
+  box-shadow:none!important;
+}
+.gvm-month-grid .gvm-day:hover{
+  background:#edf3f8!important;border-color:#092f4d!important;
+  box-shadow:0 3px 8px rgba(12,43,67,.13)!important;transform:translateY(-1px);
+}
+.gvm-month-grid .gvm-day.selected{
+  background:#ffffff!important;color:#123b5a!important;
+  border:2px solid #092f4d!important;border-radius:9px!important;
+  box-shadow:inset 0 0 0 2px #e8eef3,0 3px 8px rgba(12,43,67,.12)!important;
+  font-weight:900!important;
+}
+.gvm-month-grid .gvm-day.today:not(.selected){
+  background:#ffffff!important;color:#123b5a!important;
+  border:2px solid #315d7c!important;box-shadow:0 0 0 3px rgba(49,93,124,.10)!important;
+}
+@media(max-width:760px){
+  .gvm-month-grid .gvm-day{width:29px!important;height:29px!important;min-width:29px!important;border-radius:8px!important;font-size:11px!important}
+  .gvm-month-grid .gvm-day.selected{border-radius:8px!important}
+}
+</style>
