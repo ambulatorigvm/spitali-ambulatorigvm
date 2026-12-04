@@ -6592,3 +6592,42 @@ body::before { background: none !important; }
   .visit-status-controls{grid-template-columns:1fr!important}
 }
 </style>
+
+
+<style id="gvm-mobile-entry-panels-top-fix">
+/* Ne telefon, formulari i vizitave dhe ai i nderhyrjeve qendrojne menjehere pas statistikave, jo ne fund te faqes. */
+@media (max-width: 760px) {
+  .workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .workspace > .entry-panels {
+    order: 1 !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 12px !important;
+    margin: 0 0 12px !important;
+  }
+  .workspace > .entry-panels > #addVisitCard,
+  .workspace > .entry-panels > #surgeryCard {
+    order: initial !important;
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  .workspace > .gvm-calendar-card {
+    order: 2 !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+  }
+}
+</style>
