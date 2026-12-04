@@ -1857,6 +1857,48 @@ body:before{
 }
 </style>
 
+
+<style id="spitali-gvm-doctor-branding">
+.logo-names{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:6px!important;
+}
+.hospital-name{
+  color:#073b5b!important;
+  font-size:23px!important;
+  font-weight:900!important;
+  letter-spacing:.7px!important;
+  line-height:1.1!important;
+}
+.doctor-identity{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  line-height:1.15;
+}
+.doctor-name{
+  color:#24536d;
+  font-size:14px;
+  font-weight:850;
+  letter-spacing:.2px;
+}
+.doctor-specialty{
+  color:#66818f;
+  font-size:12px;
+  font-weight:650;
+}
+.logo-divider,.ambulatory-name{display:none!important}
+@media(max-width:760px){
+  .logo-names{gap:5px!important}
+  .hospital-name{font-size:19px!important}
+  .doctor-name{font-size:12px}
+  .doctor-specialty{font-size:11px}
+}
+</style>
+
 </head>
 <body>
 
@@ -1884,7 +1926,11 @@ body:before{
       <div class="hospital-logo">
         <div class="logo-mark">✚</div>
         <div class="logo-names">
-          <div class="hospital-name">Spitali GVM - Group Vila Maria</div>
+          <div class="hospital-name">SPITALI GVM</div>
+          <div class="doctor-identity">
+            <div class="doctor-name">Prof. Dr. KENAN BAYRAKCI</div>
+            <div class="doctor-specialty">Ortoped-Traumatolog</div>
+          </div>
           <div class="logo-divider"></div>
           <div class="ambulatory-name"></div>
         </div>
