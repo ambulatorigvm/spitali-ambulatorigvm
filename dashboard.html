@@ -5400,3 +5400,85 @@ button{
   }
 }
 </style>
+
+
+<style id="gvm-elegant-background-icons">
+/* ===== GVM — SFOND SPITALOR ORTOPEDIK ===== */
+body{
+  background:
+    linear-gradient(90deg, rgba(238,247,251,.97) 0%, rgba(239,248,252,.93) 42%, rgba(239,248,252,.76) 100%),
+    url("gvm_orthopedic_background.jpg") center right / cover fixed no-repeat!important;
+  background-attachment:fixed!important;
+}
+body:before{
+  content:""!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:-1!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(224,241,248,.22))!important;
+  pointer-events:none!important;
+}
+
+/* Konten si karta mbi sfondin */
+.main-content,
+.content,
+.page-content{
+  background:rgba(246,251,253,.72)!important;
+  backdrop-filter:blur(3px)!important;
+}
+
+/* Sidebar pak më elegant */
+.sidebar{
+  background:linear-gradient(180deg,#062f4d 0%,#073b5c 52%,#052b46 100%)!important;
+  box-shadow:8px 0 28px rgba(4,39,61,.13)!important;
+}
+
+/* Ikona të kalendarit */
+.calendar-title:before{
+  content:"📅"!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:38px!important;
+  height:38px!important;
+  margin-bottom:8px!important;
+  border-radius:11px!important;
+  background:#e7f4f8!important;
+  font-size:20px!important;
+  box-shadow:0 3px 10px rgba(7,75,105,.07)!important;
+}
+.calendar-title{
+  align-items:flex-start!important;
+}
+.calendar-eyebrow{
+  display:none!important;
+}
+
+/* Ikona në kërkimin e datës */
+.date-search-wrap label:before{
+  content:"📅  "!important;
+  font-size:11px!important;
+}
+.date-search-wrap label{
+  display:flex!important;
+  align-items:center!important;
+}
+
+/* Titulli i agjendës */
+.agenda-title:before,
+.schedule-title:before{
+  content:"🕒"!important;
+  margin-right:8px!important;
+  font-size:18px!important;
+}
+
+/* Kartat kryesore me transparencë elegante */
+.card,
+.panel,
+.section,
+.table-wrap{
+  background:rgba(255,255,255,.91)!important;
+  backdrop-filter:blur(7px)!important;
+  box-shadow:0 10px 30px rgba(7,50,72,.08)!important;
+}
+</style>
