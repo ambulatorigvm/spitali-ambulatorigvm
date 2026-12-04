@@ -5389,57 +5389,6 @@ body:before {
 </style>
 
 </body>
-
-<style id="gvm-calendar-sidebar-layout">
-/* Kalendar i vogël në menunë anësore */
-.sidebar .gvm-calendar-card{
-  display:block!important; width:100%!important; max-width:100%!important;
-  min-width:0!important; box-sizing:border-box!important;
-  margin:18px 0 16px!important; padding:12px 10px 11px!important;
-  border:1px solid rgba(255,255,255,.25)!important;
-  border-radius:14px!important;
-  background:linear-gradient(160deg,#ffffff 0%,#f3f8fc 100%)!important;
-  box-shadow:0 8px 20px rgba(0,15,30,.18)!important;
-}
-.sidebar .gvm-calendar-head{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important}
-.sidebar .gvm-calendar-heading{gap:7px!important;align-items:center!important}
-.sidebar .gvm-calendar-icon{width:27px!important;height:27px!important;min-width:27px!important;border-radius:8px!important;font-size:14px!important}
-.sidebar .gvm-calendar-heading h2{font-size:12px!important;line-height:1.2!important;color:#123b5a!important;font-weight:900!important}
-.sidebar .gvm-calendar-tools{display:flex!important;gap:5px!important;width:100%!important;align-items:center!important}
-.sidebar .gvm-search-date{height:28px!important;padding:0 7px!important;font-size:10px!important;white-space:nowrap!important;border-radius:8px!important}
-.sidebar .gvm-date-text{height:28px!important;width:100%!important;min-width:0!important;padding:4px 5px!important;font-size:10px!important;border-radius:7px!important}
-.sidebar .gvm-month-nav{display:grid!important;grid-template-columns:27px 1fr 27px!important;align-items:center!important;gap:4px!important;margin:9px 0 5px!important}
-.sidebar .gvm-month-arrow{width:27px!important;height:27px!important;min-width:27px!important;border-radius:8px!important;font-size:17px!important}
-.sidebar .gvm-month-label{font-size:11px!important;font-weight:900!important;text-align:center!important;color:#123b5a!important}
-.sidebar .gvm-weekdays{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;margin-top:7px!important;font-size:9px!important;text-align:center!important;color:#627b8e!important}
-.sidebar .gvm-month-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;row-gap:3px!important;column-gap:0!important;margin-top:4px!important}
-.sidebar .gvm-day{width:25px!important;height:25px!important;min-width:0!important;border-radius:7px!important;font-size:10px!important;margin:auto!important}
-.sidebar .gvm-today{height:27px!important;margin:8px 0 0!important;padding:0 10px!important;font-size:10px!important;border-radius:8px!important}
-.sidebar #selectedDateDay,.sidebar #selectedDateLabel,.sidebar #todayDate{display:none!important}
-@media(max-width:760px){
-  .sidebar .gvm-calendar-card{width:min(100%,330px)!important;margin:12px auto!important;padding:12px!important}
-  .sidebar .gvm-calendar-head{flex-direction:column!important}
-  .sidebar .gvm-month-grid{row-gap:4px!important}
-  .sidebar .gvm-day{width:29px!important;height:29px!important;font-size:11px!important}
-}
-</style>
-<script id="gvm-move-calendar-to-sidebar">
-(function(){
-  function moveCalendar(){
-    const calendar=document.querySelector('.gvm-calendar-card');
-    const sidebar=document.querySelector('.sidebar');
-    if(!calendar||!sidebar||calendar.parentElement===sidebar)return;
-    const navItems=sidebar.querySelectorAll('.nav-item');
-    const anchor=Array.from(navItems).find(el=>el.textContent.includes('Ndërhyrjet'));
-    if(anchor) sidebar.insertBefore(calendar,anchor);
-    else sidebar.appendChild(calendar);
-    calendar.setAttribute('aria-label','Kalendar i shpejtë');
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',moveCalendar,{once:true});
-  else moveCalendar();
-})();
-</script>
-
 </html>
 <style id="mobile-add-visit-first-fix">
 @media(max-width:760px){
