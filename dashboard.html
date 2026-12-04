@@ -1771,12 +1771,32 @@ button.secondary,.btn.secondary{
 </div>
 
 <div class="date-navigation">
-    <button type="button" id="prevDate" aria-label="Dita e mëparshme" title="Dita e mëparshme">‹</button>
+  <div class="calendar-title">
+    <span class="calendar-eyebrow">AGJENDA</span>
+    <span class="calendar-title-main">Kalendari i vizitave</span>
+  </div>
+
+  <div class="calendar-center">
+    <button type="button" id="prevDate" class="calendar-arrow" aria-label="Dita e mëparshme">‹</button>
     <div class="selected-date">
-        <span class="date-kicker" id="selectedDateDay"></span>
-        <span class="date-main" id="selectedDateLabel"></span>
+      <span class="date-kicker" id="selectedDateDay"></span>
+      <span class="date-main" id="selectedDateLabel"></span>
     </div>
+    <button type="button" id="nextDate" class="calendar-arrow" aria-label="Dita tjetër">›</button>
+  </div>
+
+  <div class="calendar-actions">
     <button type="button" class="today-button" id="todayButton">Sot</button>
+    <div class="date-search-wrap">
+      <label for="datePicker">Kërko datë</label>
+      <div class="date-search-field">
+        <input type="date" id="datePicker" aria-label="Kërko datë">
+        <button type="button" id="goToDate" aria-label="Shko te data">↵</button>
+      </div>
+    </div>
+  </div>
+</div>
+<button type="button" class="today-button" id="todayButton">Sot</button>
     <div class="date-search-wrap">
         <label for="datePicker">Kërko datë</label>
         <input type="date" id="datePicker" aria-label="Kërko datë" title="Kërko datë">
@@ -5124,103 +5144,259 @@ button{
 </style>
 
 
-<style id="gvm-black-text-final">
-/* ===== TEKSTI I EKRANIT: I ZI ===== */
-body,
-.main-content,
-.content,
-.page-content,
-.dashboard,
-.panel,
-.card,
-.section,
-.modal,
-.table-wrap,
-table,
-tbody,
-td,
-th,
-label,
-input,
-select,
-textarea,
-.form-group,
-.field-label,
-.patient-name,
-.patient-info,
-.visit-card,
-.agenda,
-.agenda-slot,
-.slot-content,
-.slot-details,
-.empty-state,
-.search-box,
-.filters,
-.filter-group,
-.dropdown-menu{
-  color:#111827!important;
-}
-
-/* Tekstet kryesore në kartat dhe tabelat */
-h1,h2,h3,h4,h5,h6,
-.page-heading h1,
-.card-title,
-.section-title,
-.patient-name,
-.visit-title,
-.slot-title,
-.table-title{
-  color:#0b1620!important;
-}
-
-/* Inputet dhe dropdown-et */
-input,
-select,
-textarea{
-  color:#111827!important;
+<style id="gvm-calendar-aesthetic-final">
+/* ===== GVM — KALENDËR I RI, I PASTËR DHE ESTETIK ===== */
+.date-navigation{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:220px minmax(300px,1fr) 250px!important;
+  align-items:center!important;
+  gap:24px!important;
+  width:100%!important;
+  min-height:112px!important;
+  margin:0 0 22px!important;
+  padding:22px 24px!important;
   background:#ffffff!important;
+  border:1px solid #d8e3e9!important;
+  border-radius:18px!important;
+  box-shadow:0 8px 28px rgba(12,48,68,.08)!important;
+  overflow:hidden!important;
 }
-
-input::placeholder,
-textarea::placeholder{
-  color:#6b7280!important;
+.date-navigation:after{
+  content:""!important;
+  position:absolute!important;
+  left:0!important;
+  top:0!important;
+  width:5px!important;
+  height:100%!important;
+  background:#0b6287!important;
 }
-
-/* Teksti i tabelave */
-table th,
-table td{
+.calendar-title{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:5px!important;
+  min-width:0!important;
+}
+.calendar-eyebrow{
+  color:#0b6287!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:1.8px!important;
+}
+.calendar-title-main{
+  color:#101820!important;
+  font-size:17px!important;
+  font-weight:850!important;
+  letter-spacing:-.2px!important;
+}
+.calendar-center{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:14px!important;
+  min-width:0!important;
+}
+.calendar-arrow{
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid #d5e2e8!important;
+  border-radius:11px!important;
+  background:#f6fafc!important;
+  color:#155b77!important;
+  font-size:25px!important;
+  font-weight:400!important;
+  line-height:1!important;
+  box-shadow:none!important;
+}
+.calendar-arrow:hover{
+  background:#eaf5f8!important;
+  border-color:#a9cdd9!important;
+  transform:none!important;
+}
+.selected-date{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:180px!important;
+  margin:0!important;
+  text-align:center!important;
+}
+.selected-date .date-kicker{
+  color:#70828d!important;
+  font-size:10px!important;
+  font-weight:750!important;
+  letter-spacing:.7px!important;
+  margin:0 0 5px!important;
+}
+.selected-date .date-main{
   color:#111827!important;
+  font-size:24px!important;
+  font-weight:900!important;
+  letter-spacing:.2px!important;
+  line-height:1.05!important;
+  white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;
 }
-
-/* Ruaj tekstin e bardhë vetëm në elementet e navigimit/header-it të errët */
-.sidebar,
-.sidebar *,
-.topbar,
-.topbar *,
-.hospital-logo,
-.hospital-logo *,
-.date-navigation,
-.date-navigation *,
-.primary-btn,
-.primary-button,
-.btn-primary,
-button.primary,
-.badge-primary{
-  color:inherit;
+.calendar-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:10px!important;
 }
-
-/* Butonat e zakonshëm me tekst të zi */
-button:not(.primary-btn):not(.primary-button):not(.btn-primary){
+.calendar-actions .today-button{
+  width:58px!important;
+  min-width:58px!important;
+  height:40px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid #b9d5df!important;
+  border-radius:10px!important;
+  background:#edf7fa!important;
+  color:#0b5875!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  box-shadow:none!important;
+}
+.calendar-actions .today-button:hover{
+  background:#e1f1f5!important;
+  transform:none!important;
+}
+.date-search-wrap{
+  width:174px!important;
+  margin:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:4px!important;
+}
+.date-search-wrap label{
+  color:#6b7e89!important;
+  font-size:9px!important;
+  line-height:1!important;
+  font-weight:800!important;
+  letter-spacing:.7px!important;
+  text-transform:uppercase!important;
+}
+.date-search-field{
+  display:grid!important;
+  grid-template-columns:1fr 34px!important;
+  height:40px!important;
+  border:1px solid #d4e0e6!important;
+  border-radius:10px!important;
+  background:#f9fbfc!important;
+  overflow:hidden!important;
+}
+.date-search-wrap input{
+  width:100%!important;
+  min-width:0!important;
+  height:38px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
   color:#111827!important;
+  font-size:11px!important;
+  font-weight:750!important;
+  box-shadow:none!important;
+}
+.date-search-field > button{
+  width:34px!important;
+  min-width:34px!important;
+  height:38px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-left:1px solid #d4e0e6!important;
+  border-radius:0!important;
+  background:#edf6f9!important;
+  color:#0b5d7c!important;
+  font-size:16px!important;
+  box-shadow:none!important;
+}
+.date-search-field > button:hover{
+  background:#e1f0f4!important;
+  transform:none!important;
 }
 
-/* Tekstet e butonave me sfond blu të errët */
-button.primary-btn,
-button.primary-button,
-button.btn-primary,
-.primary-btn,
-.primary-button,
-.btn-primary{
-  color:#ffffff!important;
+/* Orari: pa pika jashtë kartës dhe me ritëm më elegant */
+.agenda-slot .slot-time,
+.slot-time{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:54px!important;
+  padding:0 8px!important;
+  border:1px solid #d6e3e8!important;
+  border-radius:12px!important;
+  background:#f8fbfc!important;
+  color:#111827!important;
+  font-size:12px!important;
+  font-weight:900!important;
+  box-shadow:none!important;
+}
+.agenda-slot .slot-time:before,
+.slot-time:before,
+.agenda-slot .slot-time:after,
+.slot-time:after{
+  display:none!important;
+  content:none!important;
+}
+.agenda-slot{
+  border-left:0!important;
+}
+
+/* Nëse ekziston timeline, e bëjmë shumë diskrete */
+.agenda-timeline:before,
+.timeline:before{
+  opacity:.18!important;
+}
+
+/* Responsive */
+@media(max-width:1050px){
+  .date-navigation{
+    grid-template-columns:180px minmax(260px,1fr) 220px!important;
+    gap:14px!important;
+    padding:20px!important;
+  }
+}
+@media(max-width:760px){
+  .date-navigation{
+    grid-template-columns:1fr!important;
+    gap:14px!important;
+    min-height:0!important;
+    padding:18px 16px!important;
+  }
+  .calendar-title{
+    align-items:center!important;
+    text-align:center!important;
+  }
+  .calendar-center{
+    order:2!important;
+  }
+  .calendar-actions{
+    order:3!important;
+    justify-content:center!important;
+  }
+  .selected-date .date-main{
+    font-size:22px!important;
+  }
+}
+@media(max-width:430px){
+  .calendar-actions{
+    flex-wrap:wrap!important;
+  }
+  .date-search-wrap{
+    width:180px!important;
+  }
+  .calendar-arrow{
+    flex-basis:38px!important;
+    width:38px!important;
+    height:38px!important;
+  }
 }
 </style>
