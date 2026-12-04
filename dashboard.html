@@ -19,7 +19,7 @@
 html,body{min-height:100%}
 body{
   margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);
-  background:#dbeaf1 url("gvm_orthopedic_background.jpg") center top/cover fixed no-repeat;
+  background:#dbeaf1;
 }
 body:before{
   content:"";position:fixed;inset:0;z-index:-1;
@@ -360,7 +360,7 @@ button:hover{filter:brightness(.96)}
 html,body{min-height:100%}
 body{
   color:var(--dp-text)!important;
-  background:#06121d url("gvm_orthopedic_background.jpg") center top/cover fixed no-repeat!important;
+  background:#06121d!important;
 }
 body:before{
   background:
@@ -405,7 +405,7 @@ body:before{
   overflow:hidden;
   background:
     linear-gradient(90deg,rgba(6,27,43,.96) 0%,rgba(7,32,49,.80) 48%,rgba(7,32,49,.38) 100%),
-    url("gvm_orthopedic_background.jpg") center 42%/cover no-repeat!important;
+    url("gvm_orthopedic_background_new.png") center 42%/cover no-repeat!important;
   border:1px solid rgba(139,205,229,.20)!important;
   border-radius:16px!important;
   box-shadow:0 14px 36px rgba(0,0,0,.25)!important;
@@ -6450,5 +6450,23 @@ body:before{display:none!important;}
   .calendar-center{order:2!important;}
   .calendar-actions{order:3!important;justify-content:center!important;}
   .selected-date .date-main{font-size:22px!important;}
+}
+</style>
+<style id="gvm-remove-old-blurry-background-final">
+/* Heq fotografinë e vjetër blurry nga sfondi i gjithë faqes. */
+html, body {
+  background-image: none !important;
+  background-color: #071522 !important;
+  background-attachment: scroll !important;
+}
+body::before { background: none !important; }
+/* Fotografia e re shfaqet vetëm në titullin/panelin kryesor. */
+.page-heading {
+  background-image:
+    linear-gradient(90deg, rgba(4,35,55,.92), rgba(4,48,72,.62)),
+    url("gvm_orthopedic_background_new.png") !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
 }
 </style>
