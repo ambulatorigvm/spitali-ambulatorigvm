@@ -1,14 +1,9 @@
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPITALI GVM — Group Vila Maria</title>
+<title>Spitali GVM - Group Vila Maria</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -54,8 +49,8 @@ body:before{
   color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800
 }
 .logo-names{display:flex;align-items:center;gap:20px}
-.hospital-name,.ambulatory-name{font-weight:850;color:var(--navy);letter-spacing:.3px;line-height:1}
-.hospital-name{font-size:24px}.ambulatory-name{font-size:24px}
+.hospital-name{font-weight:850;color:var(--navy);letter-spacing:.3px;line-height:1}
+.hospital-name{font-size:24px}
 .logo-divider{width:1px;height:27px;background:#b8ccd6}
 .top-date{font-size:14px;color:#486979;font-weight:650}
 .content{max-width:1200px;margin:0 auto}
@@ -121,7 +116,7 @@ button:hover{filter:brightness(.96)}
  .app-shell{display:block}.sidebar{width:100%;display:block;padding:10px 12px}.brand-mini{display:none}
  .sidebar-footer{display:none}.nav-item{display:inline-flex;margin:2px;font-size:12px;padding:9px}
  .main{padding:10px 12px 30px}.topbar{padding:12px;display:block}
- .logo-names{gap:8px;flex-wrap:wrap}.hospital-name,.ambulatory-name{font-size:18px}.logo-divider{display:none}
+ .logo-names{gap:8px;flex-wrap:wrap}.hospital-name{font-size:18px}.logo-divider{display:none}
  .top-date{margin-top:8px}.stats{grid-template-columns:1fr 1fr}.visit-item{grid-template-columns:55px 1fr 1fr}
  .visit-line{display:none}.slot-visit{grid-template-columns:1fr auto}.slot-visit .statusLine{grid-column:1}.slot-visit > div:last-child{grid-column:2}.delete-button{grid-column:auto}
 }
@@ -422,7 +417,7 @@ body:before{
   border:1px solid rgba(255,255,255,.20);
   box-shadow:0 8px 22px rgba(13,143,174,.30)
 }
-.hospital-name,.ambulatory-name{color:#fff!important}
+.hospital-name{color:#fff!important}
 .logo-divider{background:rgba(190,225,237,.35)!important}
 .top-date{color:#b6d0de!important;position:relative;z-index:1}
 
@@ -720,7 +715,7 @@ input:focus,select:focus{
 
 <style id="mobile-friendly-gvm">
 /* =========================================================
-   MOBILE FRIENDLY – AMBULATORI GVM
+   MOBILE FRIENDLY – 
 ========================================================= */
 html, body{
   max-width:100%;
@@ -1346,8 +1341,8 @@ tr.status-cancelled .appointment-time {
 <div class="app-shell">
   <aside class="sidebar">
     <div class="brand-mini">
-      <strong>SPITALI GVM</strong>
-      <span>AMBULATORI GVM</span>
+      <strong>Spitali GVM - Group Vila Maria</strong>
+      <span></span>
     </div>
     <button class="nav-item active" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
     <button class="nav-item" type="button" onclick="document.querySelector('.agenda-card').scrollIntoView({behavior:'smooth',block:'start'})"><span class="nav-icon">▣</span><span>Agjenda</span></button>
@@ -1358,7 +1353,7 @@ tr.status-cancelled .appointment-time {
     <button class="nav-item disabled" type="button" title="Modul që do të shtohet më vonë"><span class="nav-icon">⚙</span><span>Cilësimet</span></button>
     <button class="nav-item logout-nav" id="logoutButton" type="button"><span class="nav-icon">↪</span><span>Dil</span></button>
     <div class="sidebar-footer">
-      SPITALI GVM<br>AMBULATORI GVM<br>Sistemi i Menaxhimit të Vizitave
+      SPITALI GVM<br><br>Sistemi i Menaxhimit të Vizitave
     </div>
   </aside>
 
@@ -1367,9 +1362,9 @@ tr.status-cancelled .appointment-time {
       <div class="hospital-logo">
         <div class="logo-mark">✚</div>
         <div class="logo-names">
-          <div class="hospital-name">SPITALI GVM</div>
+          <div class="hospital-name">Spitali GVM - Group Vila Maria</div>
           <div class="logo-divider"></div>
-          <div class="ambulatory-name">AMBULATORI GVM</div>
+          <div class="ambulatory-name"></div>
         </div>
       </div>
       <div class="top-date" id="topDate"></div>
@@ -1377,7 +1372,7 @@ tr.status-cancelled .appointment-time {
 
     <div class="content">
       <div class="page-heading">
-        <h1>Paneli i Ambulatorit</h1>
+        <h1></h1>
         
 
       </div>
@@ -1614,7 +1609,7 @@ const db =
         SUPABASE_KEY
     );
 
-console.log("AMBULATORI GVM: Supabase client u inicializua");
+console.log(": Supabase client u inicializua");
 
 
 /* =========================================================
@@ -1763,7 +1758,7 @@ function applyAddVisitAccess(){
 function getUserTimeRange(){
     const email = currentUserEmail.toLowerCase().trim();
 
-    if(email === "ambulatorigvm@gmail.com") return { start: 14 * 60, end: 17 * 60 };
+    if(email === "gvm@gmail.com") return { start: 14 * 60, end: 17 * 60 };
     if(email === "spitaligvm@gmail.com") return { start: 8 * 60, end: 13 * 60 + 30 };
 
     // Për çdo llogari tjetër, ruajmë orarin e plotë.
@@ -3692,7 +3687,7 @@ async function checkAuth(){
     applyAddVisitAccess();
 
     console.log(
-        "AMBULATORI GVM: përdoruesi është i loguar",
+        ": përdoruesi është i loguar",
         currentUserEmail,
         getUserTimeRange()
     );
