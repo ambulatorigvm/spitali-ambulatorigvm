@@ -1771,17 +1771,17 @@ button.secondary,.btn.secondary{
 </div>
 
 <div class="date-navigation">
-    <button type="button" id="prevDate">← Dita e mëparshme</button>
+    <button type="button" id="prevDate" aria-label="Dita e mëparshme" title="Dita e mëparshme">‹</button>
+    <div class="selected-date">
+        <span class="date-kicker" id="selectedDateDay"></span>
+        <span class="date-main" id="selectedDateLabel"></span>
+    </div>
     <button type="button" class="today-button" id="todayButton">Sot</button>
     <div class="date-picker-wrap">
         <label for="datePicker">Zgjidh datën</label>
-        <input type="date" id="datePicker">
+        <input type="date" id="datePicker" aria-label="Zgjidh datën" title="Zgjidh datën">
     </div>
-    <div class="selected-date">
-        <span class="date-main" id="selectedDateLabel"></span>
-        <span class="date-iso" id="selectedDateIso"></span>
-    </div>
-    <button type="button" id="nextDate">Dita tjetër →</button>
+    <button type="button" id="nextDate" aria-label="Dita tjetër" title="Dita tjetër">›</button>
 </div>
 
     <div id="todayDate" class="date-title"></div>
@@ -2216,14 +2216,19 @@ function showSelectedDate(){
     }
 
     const label = document.getElementById("selectedDateLabel");
-    const iso = document.getElementById("selectedDateIso");
+    const dayLabel = document.getElementById("selectedDateDay");
+
+    const dayNames = [
+        "E diel","E hënë","E martë","E mërkurë",
+        "E enjte","E premte","E shtunë"
+    ];
 
     if(label){
         label.textContent = formatted;
     }
 
-    if(iso){
-        iso.textContent = "DD / MM / YYYY";
+    if(dayLabel){
+        dayLabel.textContent = dayNames[selectedDate.getDay()];
     }
 }
 
@@ -4781,5 +4786,213 @@ button{
   #addVisitCard{
     scroll-margin-top:8px!important;
   }
+}
+</style>
+
+<style id="gvm-calendar-final-fix">
+/* ===== KALENDARI FINAL GVM ===== */
+.date-navigation{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:54px minmax(220px,1fr) 72px 54px 54px!important;
+  grid-template-rows:1fr!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  min-height:96px!important;
+  padding:22px 18px 14px!important;
+  margin:0 0 18px!important;
+  background:linear-gradient(135deg,#062c47 0%,#0a4567 58%,#0b5d83 100%)!important;
+  border:1px solid rgba(121,201,226,.28)!important;
+  border-radius:16px!important;
+  box-shadow:0 12px 30px rgba(5,42,66,.18)!important;
+  overflow:visible!important;
+}
+.date-navigation:before{
+  content:"KALENDARI I AGJENDËS"!important;
+  position:absolute!important;
+  left:18px!important;
+  top:8px!important;
+  color:#86c9dc!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:2px!important;
+  pointer-events:none!important;
+}
+.date-navigation > #prevDate{grid-column:1!important;grid-row:1!important}
+.date-navigation > .selected-date{grid-column:2!important;grid-row:1!important}
+.date-navigation > #todayButton{grid-column:3!important;grid-row:1!important}
+.date-navigation > .date-picker-wrap{grid-column:4!important;grid-row:1!important}
+.date-navigation > #nextDate{grid-column:5!important;grid-row:1!important}
+
+.date-navigation > button{
+  width:54px!important;
+  min-width:54px!important;
+  height:46px!important;
+  margin:10px 0 0!important;
+  padding:0!important;
+  border-radius:12px!important;
+  border:1px solid rgba(154,220,238,.22)!important;
+  background:rgba(255,255,255,.075)!important;
+  color:#e5f8ff!important;
+  box-shadow:none!important;
+  font-size:28px!important;
+  font-weight:400!important;
+  line-height:1!important;
+}
+.date-navigation > button:hover{
+  background:#147da5!important;
+  border-color:#55b9d5!important;
+  transform:translateY(-1px)!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.16)!important;
+}
+.date-navigation .today-button{
+  width:72px!important;
+  min-width:72px!important;
+  height:38px!important;
+  margin-top:10px!important;
+  border-radius:10px!important;
+  background:#e7f5f9!important;
+  color:#0a4665!important;
+  border:0!important;
+  font-size:12px!important;
+  font-weight:900!important;
+  letter-spacing:.2px!important;
+}
+.date-navigation .today-button:hover{
+  background:#fff!important;
+  color:#073b58!important;
+}
+
+.date-navigation .selected-date{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  width:100%!important;
+  margin:10px 0 0!important;
+  text-align:center!important;
+  order:initial!important;
+}
+.selected-date .date-kicker{
+  display:block!important;
+  color:#8fc8d9!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:.8px!important;
+  margin-bottom:4px!important;
+}
+.selected-date .date-main{
+  display:block!important;
+  color:#ffffff!important;
+  font-size:25px!important;
+  font-weight:900!important;
+  letter-spacing:.8px!important;
+  line-height:1.1!important;
+  text-transform:none!important;
+  white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.selected-date .date-iso{display:none!important}
+
+.date-navigation .date-picker-wrap{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:54px!important;
+  height:46px!important;
+  margin:10px 0 0!important;
+}
+.date-navigation .date-picker-wrap label{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
+.date-navigation .date-picker-wrap input{
+  width:54px!important;
+  min-width:54px!important;
+  height:46px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:12px!important;
+  border:1px solid rgba(154,220,238,.22)!important;
+  background:rgba(255,255,255,.075)!important;
+  color:#dff7ff!important;
+  cursor:pointer!important;
+  box-shadow:none!important;
+  font-size:0!important;
+}
+.date-navigation .date-picker-wrap:after{
+  content:"▣"!important;
+  position:absolute!important;
+  color:#dff7ff!important;
+  font-size:20px!important;
+  pointer-events:none!important;
+}
+.date-navigation .date-picker-wrap:hover input{
+  background:#147da5!important;
+  border-color:#55b9d5!important;
+}
+
+@media(min-width:621px){
+  .date-navigation{grid-template-columns:54px minmax(220px,1fr) 72px 54px 54px!important;}
+}
+
+@media(max-width:620px){
+  .date-navigation{
+    grid-template-columns:46px minmax(0,1fr) 58px 46px 46px!important;
+    gap:6px!important;
+    min-height:88px!important;
+    padding:22px 9px 10px!important;
+  }
+  .date-navigation > #prevDate,
+  .date-navigation > #nextDate{
+    width:46px!important;
+    min-width:46px!important;
+    height:42px!important;
+  }
+  .date-navigation .today-button{
+    width:58px!important;
+    min-width:58px!important;
+    height:38px!important;
+    font-size:11px!important;
+  }
+  .date-navigation .date-picker-wrap,
+  .date-navigation .date-picker-wrap input{
+    width:46px!important;
+    min-width:46px!important;
+    height:42px!important;
+  }
+  .selected-date .date-main{font-size:20px!important}
+  .selected-date .date-kicker{font-size:10px!important}
+  .date-navigation:before{left:12px!important}
+}
+
+@media(max-width:430px){
+  .date-navigation{
+    grid-template-columns:42px minmax(0,1fr) 54px 42px 42px!important;
+    gap:5px!important;
+    padding-left:7px!important;
+    padding-right:7px!important;
+  }
+  .date-navigation > #prevDate,
+  .date-navigation > #nextDate,
+  .date-navigation .date-picker-wrap,
+  .date-navigation .date-picker-wrap input{
+    width:42px!important;
+    min-width:42px!important;
+  }
+  .date-navigation .today-button{
+    width:54px!important;
+    min-width:54px!important;
+  }
+  .selected-date .date-main{font-size:18px!important}
 }
 </style>
