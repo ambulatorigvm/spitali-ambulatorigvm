@@ -7054,3 +7054,51 @@ body::before { background: none !important; }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
 </script>
+
+<style id="gvm-mobile-entry-order-absolute-final">
+/* RENDITJA E SAKTE NE TELEFON: formularët në fillim, para kalendarit dhe agjendës.
+   Ky rregull është vendosur i fundit që të mbizotërojë mbi stilet e mëparshme. */
+@media screen and (max-width: 760px) {
+  .workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .workspace > .entry-panels {
+    order: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 4px !important;
+    padding: 0 !important;
+  }
+  .workspace > .entry-panels > #addVisitCard { order: 0 !important; }
+  .workspace > .entry-panels > #surgeryCard { order: 1 !important; }
+  .workspace > .entry-panels > #addVisitCard,
+  .workspace > .entry-panels > #surgeryCard {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 0 12px !important;
+    transform: none !important;
+  }
+  .workspace > .gvm-calendar-card {
+    order: 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 10px !important;
+  }
+  .workspace > .agenda-card {
+    order: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+}
+</style>
