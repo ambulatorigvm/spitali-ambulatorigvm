@@ -2217,6 +2217,11 @@ body:before{
     </div>
   </div>
 
+  <div class="gvm-strip-brand" aria-label="GVM Care and Research">
+    <span class="gvm-strip-mark">✚</span>
+    <span class="gvm-strip-brand-copy"><strong>GVM</strong><small>Care &amp; Research</small></span>
+  </div>
+
   <div class="gvm-month-nav">
     <button type="button" id="prevDate" class="gvm-month-arrow" aria-label="Muaji i mëparshëm">‹</button>
     <div class="gvm-month-label" id="gvmMonthLabel">Dhjetor 2026</div>
@@ -6886,6 +6891,63 @@ body::before { background: none !important; }
  .workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker{width:36px!important;min-width:36px!important;height:40px!important}
 }
 
+
+/* Modeli 5 – Premium navy */
+.workspace > .gvm-calendar-card:not(.calendar-expanded){
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  min-height:76px!important;padding:10px 18px!important;gap:16px!important;
+  background:linear-gradient(105deg,#063766 0%,#0b4b83 55%,#073765 100%)!important;
+  border:1px solid #174f7e!important;border-radius:17px!important;
+  box-shadow:0 7px 20px rgba(5,39,72,.22),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-strip-brand{
+  display:flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important;
+  min-width:175px!important;color:#fff!important;padding-right:16px!important;
+  border-right:2px solid rgba(255,255,255,.78)!important;
+}
+.gvm-strip-mark{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:50%;
+  background:#fff;color:#073b70;font-size:22px;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gvm-strip-brand-copy{display:flex;flex-direction:column;line-height:1.02;color:#fff;white-space:nowrap}
+.gvm-strip-brand-copy strong{font-family:Georgia,serif;font-size:25px;font-weight:700;letter-spacing:.4px;color:#fff}
+.gvm-strip-brand-copy small{font-family:Georgia,serif;font-size:11px;font-weight:600;color:#fff;letter-spacing:.15px}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-nav{
+  display:grid!important;grid-template-columns:42px minmax(0,1fr) 42px!important;
+  align-items:center!important;gap:13px!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;order:0!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-arrow{
+  width:42px!important;height:42px!important;min-width:42px!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;color:#fff!important;font-size:36px!important;font-weight:900!important;
+  line-height:1!important;box-shadow:none!important;text-shadow:0 1px 2px rgba(0,0,0,.18)!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-label{
+  min-height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:5px 12px!important;border:0!important;border-radius:0!important;background:transparent!important;
+  color:#fff!important;text-align:center!important;white-space:nowrap!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+  font-size:19px!important;font-weight:900!important;letter-spacing:.45px!important;text-transform:uppercase!important;
+  line-height:1.15!important;box-shadow:none!important;text-shadow:0 1px 2px rgba(0,0,0,.18)!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-calendar-tools{
+  padding-left:16px!important;border-left:2px solid rgba(255,255,255,.78)!important;flex:0 0 auto!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker{
+  width:48px!important;min-width:48px!important;height:48px!important;border:0!important;border-radius:12px!important;
+  background:transparent!important;color:#fff!important;box-shadow:none!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker:after{content:'▦'!important;font-size:31px!important;font-weight:900!important;color:#fff!important}
+.workspace > .gvm-calendar-card.calendar-expanded .gvm-strip-brand{display:none!important}
+@media(max-width:760px){
+ .workspace > .gvm-calendar-card:not(.calendar-expanded){min-height:60px!important;padding:7px 8px!important;gap:6px!important;border-radius:13px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-strip-brand{min-width:auto!important;gap:5px!important;padding-right:7px!important}
+ .gvm-strip-mark{width:29px;height:29px;flex-basis:29px;font-size:15px}
+ .gvm-strip-brand-copy strong{font-size:17px}
+ .gvm-strip-brand-copy small{font-size:8px}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-nav{grid-template-columns:26px minmax(0,1fr) 26px!important;gap:2px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-arrow{width:26px!important;height:34px!important;min-width:26px!important;font-size:29px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-label{min-height:40px!important;padding:2px!important;font-size:11px!important;letter-spacing:0!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-calendar-tools{padding-left:6px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker{width:32px!important;min-width:32px!important;height:36px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker:after{font-size:23px!important}
+}
 </style>
 <script id="gvm-calendar-horizontal-strip-final-script">
 (function(){
