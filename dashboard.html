@@ -209,6 +209,28 @@ button:hover{filter:brightness(.96)}
 .surgery-item .surgery-controls .surgery-cancel.selected{background:#8c3030!important;color:#fff!important;border-color:#8c3030!important}
 .surgery-item .surgery-controls .surgery-reset-status.selected{background:#603b8b!important;color:#fff!important;border-color:#603b8b!important}
 
+
+/* KALENDARI I KOMPAKTUAR: muaji i plotë hapet vetëm me ikonën */
+.gvm-calendar-card{padding:12px 18px!important}
+.gvm-calendar-card .gvm-calendar-head{align-items:center!important}
+.gvm-calendar-card .gvm-calendar-heading h2{font-size:15px!important}
+.gvm-calendar-card .gvm-calendar-icon{width:32px;height:32px;font-size:17px}
+.gvm-calendar-card .gvm-month-nav{margin-top:7px;grid-template-columns:36px 1fr 36px}
+.gvm-calendar-card .gvm-month-arrow{width:34px!important;height:34px!important;font-size:23px!important}
+.gvm-calendar-card .gvm-month-label{font-size:15px!important}
+.gvm-calendar-card:not(.calendar-expanded) .gvm-weekdays,
+.gvm-calendar-card:not(.calendar-expanded) .gvm-month-grid,
+.gvm-calendar-card:not(.calendar-expanded) .gvm-today{display:none!important}
+.gvm-calendar-card:not(.calendar-expanded) .gvm-date-text{display:none!important}
+.gvm-calendar-card.calendar-expanded .gvm-weekdays,
+.gvm-calendar-card.calendar-expanded .gvm-month-grid,
+.gvm-calendar-card.calendar-expanded .gvm-today{display:grid!important}
+.gvm-calendar-card.calendar-expanded .gvm-today{display:block!important}
+.gvm-calendar-card .gvm-search-date{width:38px!important;height:38px!important;padding:0!important;font-size:0!important;border-radius:11px!important}
+.gvm-calendar-card .gvm-search-date:before{content:'▦';font-size:20px!important}
+.gvm-calendar-card.calendar-expanded .gvm-search-date{background:#e4f4f8!important;color:#0a6f94!important}
+@media(max-width:700px){.gvm-calendar-card .gvm-calendar-head{flex-direction:row!important;align-items:center!important}.gvm-calendar-card .gvm-calendar-tools{width:auto!important}.gvm-calendar-card{padding:10px 12px!important}}
+
 </style>
 
 <style id="step5-date-nav">
@@ -2189,7 +2211,7 @@ body:before{
       <h2>Kalendari i vizitave</h2>
     </div>
     <div class="gvm-calendar-tools">
-      <button type="button" class="gvm-search-date" id="openDatePicker">▣&nbsp; Kërko datë</button>
+      <button type="button" class="gvm-search-date" id="openDatePicker">Hap kalendarin e plotë</button>
       <input id="dateSearchText" class="gvm-date-text" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off" aria-label="Kërko datë">
       <input type="date" id="datePicker" class="native-date-picker" aria-hidden="true" tabindex="-1">
     </div>
@@ -4007,12 +4029,14 @@ if(dateSearchText){
 }
 
 if(openDatePicker && datePicker){
+    openDatePicker.setAttribute("aria-expanded", "false");
+    openDatePicker.setAttribute("title", "Shfaq ose mbyll kalendarin e plotë");
     openDatePicker.addEventListener("click", function(){
-        if(typeof datePicker.showPicker === "function"){
-            datePicker.showPicker();
-        }else{
-            datePicker.click();
-        }
+        const card = document.querySelector(".gvm-calendar-card");
+        if(!card) return;
+        const expanded = card.classList.toggle("calendar-expanded");
+        openDatePicker.setAttribute("aria-expanded", expanded ? "true" : "false");
+        if(expanded && typeof window.gvmRenderMonthCalendar === "function") window.gvmRenderMonthCalendar();
     });
 }
 
@@ -5283,7 +5307,8 @@ button{
     var label=document.getElementById("gvmMonthLabel");
     if(!grid||!label) return;
     var d=parseSelected(), y=d.getFullYear(), m=d.getMonth(), selected=d.getDate();
-    label.textContent=months[m]+" "+y;
+    var card=document.querySelector(".gvm-calendar-card");
+    label.textContent=(card && card.classList.contains("calendar-expanded")) ? months[m]+" "+y : String(selected).padStart(2,"0")+" "+months[m]+" "+y;
     var first=new Date(y,m,1), start=(first.getDay()+6)%7;
     var days=new Date(y,m+1,0).getDate();
     var prevDays=new Date(y,m,0).getDate();
@@ -5308,6 +5333,7 @@ button{
       });
     });
   }
+  window.gvmRenderMonthCalendar=render;
   var target=document.getElementById("selectedDateLabel");
   if(target){
     new MutationObserver(render).observe(target,{childList:true,characterData:true,subtree:true});
