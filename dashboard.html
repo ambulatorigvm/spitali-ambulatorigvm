@@ -5308,7 +5308,8 @@ button{
     if(!grid||!label) return;
     var d=parseSelected(), y=d.getFullYear(), m=d.getMonth(), selected=d.getDate();
     var card=document.querySelector(".gvm-calendar-card");
-    label.textContent=(card && card.classList.contains("calendar-expanded")) ? months[m]+" "+y : String(selected).padStart(2,"0")+" "+months[m]+" "+y;
+    var weekdays=["E DIEL","E HËNË","E MARTË","E MËRKURË","E ENJTE","E PREMTE","E SHTUNË"];
+    label.textContent=(card && card.classList.contains("calendar-expanded")) ? months[m]+" "+y : weekdays[d.getDay()]+" · "+String(selected).padStart(2,"0")+" "+months[m]+" "+y;
     var first=new Date(y,m,1), start=(first.getDay()+6)%7;
     var days=new Date(y,m+1,0).getDate();
     var prevDays=new Date(y,m,0).getDate();
@@ -6842,6 +6843,49 @@ body::before { background: none !important; }
  .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-label{font-size:13px!important}
  .workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker{width:32px!important;min-width:32px!important;height:32px!important}
 }
+
+/* Shiriti estetik: data ne qender, kuadrat i theksuar dhe shigjeta te trasha */
+.workspace > .gvm-calendar-card:not(.calendar-expanded){
+  min-height:68px!important; padding:9px 13px!important; gap:12px!important;
+  border:1.5px solid #b9cadd!important; border-radius:16px!important;
+  background:linear-gradient(180deg,#ffffff 0%,#f4f8fc 100%)!important;
+  box-shadow:0 5px 16px rgba(16,48,78,.12), inset 0 1px 0 #fff!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-nav{
+  display:grid!important; grid-template-columns:42px minmax(0,1fr) 42px!important;
+  gap:12px!important; align-items:center!important; margin:0!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-label{
+  min-height:46px!important; display:flex!important; align-items:center!important; justify-content:center!important;
+  padding:5px 14px!important; border:1.5px solid #9fb6cc!important; border-radius:12px!important;
+  background:#eaf1f8!important; color:#102f4e!important; text-align:center!important;
+  white-space:nowrap!important; font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+  font-size:15px!important; font-weight:900!important; letter-spacing:.75px!important;
+  text-transform:uppercase!important; line-height:1.15!important;
+  box-shadow:inset 0 1px 3px rgba(20,54,84,.08),0 2px 5px rgba(20,54,84,.07)!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-arrow{
+  width:42px!important;height:42px!important;min-width:42px!important;
+  border:1.5px solid #a9bed1!important;border-radius:12px!important;
+  background:#fff!important;color:#102f4e!important;
+  font-family:Arial,sans-serif!important;font-size:25px!important;font-weight:1000!important;
+  line-height:1!important;box-shadow:0 3px 7px rgba(16,48,78,.12)!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker{
+  width:42px!important;min-width:42px!important;height:42px!important;
+  border:1.5px solid #a9bed1!important;border-radius:12px!important;
+  background:#eaf1f8!important;color:#102f4e!important;
+  box-shadow:0 3px 7px rgba(16,48,78,.10)!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker:after{font-size:22px!important;font-weight:900!important}
+@media(max-width:760px){
+ .workspace > .gvm-calendar-card:not(.calendar-expanded){min-height:62px!important;padding:7px 8px!important;gap:7px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-nav{grid-template-columns:36px minmax(0,1fr) 36px!important;gap:6px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-label{min-height:42px!important;padding:4px 5px!important;font-size:12px!important;letter-spacing:.35px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-arrow{width:36px!important;height:40px!important;min-width:36px!important;font-size:23px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker{width:36px!important;min-width:36px!important;height:40px!important}
+}
+
 </style>
 <script id="gvm-calendar-horizontal-strip-final-script">
 (function(){
