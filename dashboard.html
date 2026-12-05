@@ -5423,22 +5423,7 @@ body:before {
   .sidebar .gvm-day{width:29px!important;height:29px!important;font-size:11px!important}
 }
 </style>
-<script id="gvm-move-calendar-to-sidebar">
-(function(){
-  function moveCalendar(){
-    const calendar=document.querySelector('.gvm-calendar-card');
-    const sidebar=document.querySelector('.sidebar');
-    if(!calendar||!sidebar||calendar.parentElement===sidebar)return;
-    const navItems=sidebar.querySelectorAll('.nav-item');
-    const anchor=Array.from(navItems).find(el=>el.textContent.includes('Ndërhyrjet'));
-    if(anchor) sidebar.insertBefore(calendar,anchor);
-    else sidebar.appendChild(calendar);
-    calendar.setAttribute('aria-label','Kalendar i shpejtë');
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',moveCalendar,{once:true});
-  else moveCalendar();
-})();
-</script>
+
 
 </html>
 <style id="mobile-add-visit-first-fix">
@@ -6749,65 +6734,25 @@ body::before { background: none !important; }
 }
 </style>
 
-<style id="gvm-compact-day-calendar-v2">
-/* Kalendari kompakt: data e zgjedhur + shigjeta; muaji hapet vetem si popup */
-.sidebar .gvm-calendar-card{padding:10px!important;margin:12px 0!important;background:#fff!important;border:1px solid #d7e2eb!important;border-radius:12px!important;box-shadow:0 4px 14px rgba(9,40,64,.10)!important}
-.sidebar .gvm-calendar-head{display:none!important}
-.sidebar .gvm-calendar-card .gvm-month-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;margin:0!important}
-.sidebar .gvm-calendar-card .gvm-month-arrow{width:30px!important;height:30px!important;min-width:30px!important;flex:0 0 30px!important;border-radius:8px!important;background:#f5f8fb!important;border:1px solid #173c5c!important;color:#173c5c!important;font-size:21px!important;line-height:1!important}
-.sidebar .gvm-calendar-card .gvm-month-label{display:none!important}
-.sidebar .gvm-calendar-card .gvm-weekdays,.sidebar .gvm-calendar-card .gvm-month-grid{display:none!important}
-.sidebar .gvm-calendar-card .gvm-today{height:30px!important;margin:8px 0 0!important;padding:0 10px!important;background:#eef4f8!important;color:#173c5c!important;border:1px solid #c6d5e1!important;border-radius:8px!important;font-size:11px!important}
-.gvm-compact-date-label{flex:1;min-width:0;text-align:center;color:#173c5c;font-size:13px;font-weight:850;line-height:1.25;white-space:normal}
-.gvm-compact-date-label small{display:block;color:#718596;font-size:10px;font-weight:650;margin-bottom:2px}
-.gvm-open-full-calendar{width:30px!important;height:30px!important;min-width:30px!important;padding:0!important;border-radius:8px!important;background:#173c5c!important;color:#fff!important;border:1px solid #173c5c!important;font-size:15px!important;display:flex!important;align-items:center!important;justify-content:center!important}
-.gvm-calendar-popup{display:none;position:fixed;inset:0;z-index:99999;background:rgba(3,18,31,.58);align-items:center;justify-content:center;padding:16px}
-.gvm-calendar-popup.open{display:flex}
-.gvm-calendar-popup-panel{width:min(390px,100%);background:#fff;border-radius:18px;padding:18px;box-shadow:0 22px 70px rgba(0,0,0,.30);color:#173c5c}
-.gvm-calendar-popup-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.gvm-calendar-popup-title{font-size:17px;font-weight:900;color:#173c5c;flex:1;text-align:center}
-.gvm-calendar-popup-head button{width:34px;height:34px;min-width:34px;border-radius:9px;border:1px solid #d1dde6;background:#f4f7fa;color:#173c5c;font-size:20px;cursor:pointer}
-.gvm-calendar-popup .gvm-weekdays{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;text-align:center;margin:0 0 8px!important;color:#6d8293;font-size:11px;font-weight:800}
-.gvm-calendar-popup .gvm-month-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px 2px!important;margin:0!important}
-.gvm-calendar-popup .gvm-day{width:36px!important;height:36px!important;min-width:0!important;margin:auto!important}
-.gvm-calendar-popup .gvm-day.selected{background:#173c5c!important;color:#fff!important;border-color:#173c5c!important}
-.gvm-calendar-popup .gvm-day.muted{opacity:.45}
-.gvm-calendar-popup-foot{display:flex;justify-content:flex-end;margin-top:14px}
-.gvm-calendar-popup-foot button{padding:9px 15px;border:0;border-radius:9px;background:#173c5c;color:#fff;font-weight:800;cursor:pointer}
-@media(max-width:760px){.gvm-calendar-popup-panel{padding:15px}.gvm-calendar-popup .gvm-day{width:34px!important;height:34px!important}}
+
+
+
+
+<style id="gvm-calendar-above-agenda-final">
+/* Kalendari mujor kompakt, gjithmone para agjendes ditore */
+.workspace>.gvm-calendar-card{display:block!important;grid-column:1 / -1!important;grid-row:auto!important;order:0!important;width:100%!important;max-width:100%!important;margin:0 0 14px!important;padding:13px 16px!important;box-sizing:border-box!important;background:#fff!important;border:1px solid #d8e3ed!important;border-radius:15px!important;box-shadow:0 5px 18px rgba(12,43,68,.07)!important}
+.workspace>.agenda-card{order:1!important;grid-column:1 / -1!important;grid-row:auto!important}
+.workspace>.entry-panels{order:2!important;grid-column:1 / -1!important;grid-row:auto!important}
+.workspace>.gvm-calendar-card .gvm-calendar-head{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+.workspace>.gvm-calendar-card .gvm-month-nav{display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px!important;align-items:center!important;gap:8px!important;margin:10px 0 7px!important}
+.workspace>.gvm-calendar-card .gvm-month-label{display:block!important;text-align:center!important;font-size:14px!important;font-weight:850!important;color:#173c5c!important}
+.workspace>.gvm-calendar-card .gvm-weekdays{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;margin:7px 0 4px!important;text-align:center!important;font-size:10px!important;font-weight:800!important;color:#718397!important}
+.workspace>.gvm-calendar-card .gvm-month-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px 2px!important;margin:0!important}
+.workspace>.gvm-calendar-card .gvm-day{width:32px!important;height:32px!important;min-width:32px!important;margin:auto!important;border-radius:8px!important;font-size:11px!important}
+.workspace>.gvm-calendar-card #selectedDateDay,.workspace>.gvm-calendar-card #selectedDateLabel{display:initial!important}
+.workspace>.gvm-calendar-card .gvm-today{height:30px!important;margin:8px 0 0!important}
+@media(max-width:760px){.workspace>.gvm-calendar-card{padding:11px 10px!important;margin-bottom:10px!important}.workspace>.gvm-calendar-card .gvm-calendar-heading h2{font-size:14px!important}.workspace>.gvm-calendar-card .gvm-day{width:29px!important;height:29px!important;min-width:29px!important;font-size:10px!important}.workspace>.gvm-calendar-card .gvm-weekdays{font-size:9px!important}}
 </style>
-<script id="gvm-compact-day-calendar-v2-script">
-(function(){
- function init(){
-  var card=document.querySelector('.gvm-calendar-card');
-  if(!card||card.dataset.compactReady==='1')return;
-  card.dataset.compactReady='1';
-  var monthNav=card.querySelector('.gvm-month-nav'), prev=card.querySelector('#prevDate'), next=card.querySelector('#nextDate');
-  var monthLabel=card.querySelector('#gvmMonthLabel'), weekdays=card.querySelector('.gvm-weekdays'), grid=card.querySelector('#gvmMonthGrid'), today=card.querySelector('#todayButton');
-  if(!monthNav||!prev||!next||!monthLabel||!weekdays||!grid)return;
-  var dateLine=document.createElement('div');dateLine.className='gvm-compact-date-label';dateLine.innerHTML='<small>DATA E ZGJEDHUR</small><span id="gvmCompactDateText">Sot</span>';
-  var open=document.createElement('button');open.type='button';open.className='gvm-open-full-calendar';open.setAttribute('aria-label','Hap kalendarin e plotë');open.title='Hap kalendarin e plotë';open.innerHTML='▦';
-  monthNav.insertBefore(dateLine,monthLabel);monthNav.insertBefore(open,next);monthLabel.remove();
-  var popup=document.createElement('div');popup.className='gvm-calendar-popup';popup.setAttribute('role','dialog');popup.setAttribute('aria-modal','true');popup.setAttribute('aria-label','Kalendar i plotë');
-  var panel=document.createElement('div');panel.className='gvm-calendar-popup-panel';
-  var head=document.createElement('div');head.className='gvm-calendar-popup-head';
-  var back=document.createElement('button');back.type='button';back.setAttribute('aria-label','Muaji i mëparshëm');back.textContent='‹';
-  var title=document.createElement('div');title.className='gvm-calendar-popup-title';
-  var forward=document.createElement('button');forward.type='button';forward.setAttribute('aria-label','Muaji tjetër');forward.textContent='›';
-  head.append(back,title,forward);panel.append(head,weekdays,grid);
-  var foot=document.createElement('div');foot.className='gvm-calendar-popup-foot';var close=document.createElement('button');close.type='button';close.textContent='Mbyll';foot.append(close);panel.append(foot);popup.append(panel);document.body.append(popup);
-  function getParts(){var t=document.getElementById('selectedDateLabel');var p=(t&&t.textContent.trim()?t.textContent.trim():'').split('/').map(Number);if(p.length!==3||!p[0]){var n=new Date();return [n.getDate(),n.getMonth()+1,n.getFullYear()]}return p;}
-  function update(){var p=getParts(),d=new Date(p[2],p[1]-1,p[0]);var days=['E diel','E hënë','E martë','E mërkurë','E enjte','E premte','E shtunë'];var months=['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];var now=new Date();var same=d.toDateString()===new Date(now.getFullYear(),now.getMonth(),now.getDate()).toDateString();var line=document.getElementById('gvmCompactDateText');if(line)line.textContent=same?'Sot · '+days[d.getDay()]+', '+p[0]+' '+months[p[1]-1]:days[d.getDay()]+', '+p[0]+' '+months[p[1]-1]+' '+p[2];title.textContent=months[d.getMonth()]+' '+d.getFullYear();}
-  function shiftMonth(delta){var p=getParts(),d=new Date(p[2],p[1]-1+delta,1);var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();var day=Math.min(p[0],last);var picker=document.getElementById('datePicker');if(picker){picker.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');picker.dispatchEvent(new Event('change',{bubbles:true}));}update();}
-  function show(){popup.classList.add('open');update();}
-  function hide(){popup.classList.remove('open');}
-  open.addEventListener('click',show);close.addEventListener('click',hide);popup.addEventListener('click',function(e){if(e.target===popup)hide();});back.addEventListener('click',function(){shiftMonth(-1)});forward.addEventListener('click',function(){shiftMonth(1)});
-  grid.addEventListener('click',function(e){if(e.target.closest('.gvm-day'))hide();});
-  if(today){today.textContent='Sot';today.addEventListener('click',function(){hide();update();});}
-  var label=document.getElementById('selectedDateLabel');if(label)new MutationObserver(update).observe(label,{childList:true,characterData:true,subtree:true});
-  prev.setAttribute('aria-label','Dita e mëparshme');next.setAttribute('aria-label','Dita tjetër');prev.title='Dita e mëparshme';next.title='Dita tjetër';
-  update();
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
+<script id="gvm-calendar-above-agenda-script">
+(function(){function placeCalendar(){var card=document.querySelector('.gvm-calendar-card');var workspace=document.querySelector('.workspace');var agenda=workspace&&workspace.querySelector('.agenda-card');if(card&&workspace&&agenda)workspace.insertBefore(card,agenda);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',placeCalendar,{once:true});else placeCalendar();})();
 </script>
