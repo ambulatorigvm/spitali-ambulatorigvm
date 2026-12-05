@@ -6782,3 +6782,88 @@ body::before { background: none !important; }
 <script id="gvm-calendar-above-agenda-script">
 (function(){function placeCalendar(){var card=document.querySelector('.gvm-calendar-card');var workspace=document.querySelector('.workspace');var agenda=workspace&&workspace.querySelector('.agenda-card');if(card&&workspace&&agenda)workspace.insertBefore(card,agenda);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',placeCalendar,{once:true});else placeCalendar();})();
 </script>
+
+<style id="gvm-calendar-horizontal-strip-final">
+/* Pamja fillestare: vetëm një shirit horizontal i datës */
+.workspace > .gvm-calendar-card{
+  display:flex!important; align-items:center!important; justify-content:space-between!important;
+  gap:10px!important; min-height:54px!important; height:auto!important;
+  padding:7px 12px!important; margin:0 0 12px!important; box-sizing:border-box!important;
+  border:1px solid #d8e3ed!important; border-radius:13px!important;
+  background:#fff!important; box-shadow:0 3px 12px rgba(12,43,68,.06)!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-calendar-head{display:contents!important}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-calendar-heading{display:none!important}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-calendar-tools{display:flex!important;align-items:center!important;gap:0!important;order:2!important}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) #dateSearchText{display:none!important}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:36px!important;min-width:36px!important;height:36px!important;padding:0!important;
+  border:1px solid #d5e0eb!important;border-radius:10px!important;background:#f5f8fc!important;
+  color:#173c5c!important;font-size:0!important;box-shadow:none!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker:after{content:'▦';font-size:20px!important;line-height:1}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-nav{
+  display:grid!important;grid-template-columns:36px minmax(0,1fr) 36px!important;
+  align-items:center!important;gap:8px!important;flex:1 1 auto!important;min-width:0!important;
+  margin:0!important;order:1!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-arrow{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;padding:0!important;
+  border:1px solid #d5e0eb!important;border-radius:10px!important;background:#f5f8fc!important;
+  color:#173c5c!important;font-size:25px!important;line-height:1!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-label{
+  display:block!important;text-align:center!important;white-space:nowrap!important;
+  font-size:15px!important;font-weight:850!important;color:#173c5c!important;
+}
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-weekdays,
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-grid,
+.workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-today{display:none!important}
+/* Vetëm pas klikimit të ikonës hapet kalendari mujor */
+.workspace > .gvm-calendar-card.calendar-expanded{
+  display:block!important;padding:13px 16px!important;min-height:0!important;height:auto!important;
+}
+.workspace > .gvm-calendar-card.calendar-expanded .gvm-calendar-head{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-direction:row!important;gap:10px!important}
+.workspace > .gvm-calendar-card.calendar-expanded .gvm-calendar-heading{display:flex!important;align-items:center!important}
+.workspace > .gvm-calendar-card.calendar-expanded .gvm-calendar-tools{display:flex!important;align-items:center!important;gap:6px!important}
+.workspace > .gvm-calendar-card.calendar-expanded #dateSearchText{display:none!important}
+.workspace > .gvm-calendar-card.calendar-expanded #openDatePicker{font-size:0!important;width:34px!important;min-width:34px!important;height:34px!important;padding:0!important}
+.workspace > .gvm-calendar-card.calendar-expanded #openDatePicker:after{content:'×';font-size:24px!important;line-height:1}
+.workspace > .gvm-calendar-card.calendar-expanded .gvm-month-nav{display:grid!important;grid-template-columns:36px minmax(0,1fr) 36px!important;align-items:center!important;gap:8px!important;margin:10px 0 7px!important}
+.workspace > .gvm-calendar-card.calendar-expanded .gvm-weekdays{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.workspace > .gvm-calendar-card.calendar-expanded .gvm-month-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.workspace > .gvm-calendar-card.calendar-expanded .gvm-today{display:block!important}
+@media(max-width:760px){
+ .workspace > .gvm-calendar-card:not(.calendar-expanded){min-height:50px!important;padding:6px 8px!important;gap:6px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-nav{grid-template-columns:32px minmax(0,1fr) 32px!important;gap:5px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-arrow{width:31px!important;height:31px!important;min-width:31px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-label{font-size:13px!important}
+ .workspace > .gvm-calendar-card:not(.calendar-expanded) #openDatePicker{width:32px!important;min-width:32px!important;height:32px!important}
+}
+</style>
+<script id="gvm-calendar-horizontal-strip-final-script">
+(function(){
+  function setup(){
+    var card=document.querySelector('.workspace > .gvm-calendar-card');
+    var toggle=document.getElementById('openDatePicker');
+    var prev=document.getElementById('prevDate');
+    var next=document.getElementById('nextDate');
+    if(!card||!toggle)return;
+    toggle.textContent='▦';
+    toggle.setAttribute('aria-label','Hap kalendarin e plotë');
+    if(prev)prev.setAttribute('aria-label','Dita e mëparshme');
+    if(next)next.setAttribute('aria-label','Dita tjetër');
+    toggle.addEventListener('click',function(){
+      window.setTimeout(function(){
+        var expanded=card.classList.contains('calendar-expanded');
+        toggle.textContent=expanded?'×':'▦';
+        toggle.setAttribute('aria-label',expanded?'Mbyll kalendarin':'Hap kalendarin e plotë');
+        if(expanded&&typeof window.gvmRenderMonthCalendar==='function')window.gvmRenderMonthCalendar();
+      },0);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+})();
+</script>
