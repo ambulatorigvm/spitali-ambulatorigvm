@@ -5461,6 +5461,46 @@ body:before {
 }
 </style>
 
+
+<style id="gvm-mobile-entry-panels-first-fix">
+/* Ne telefon: formularët e vizitës dhe ndërhyrjes shfaqen para kalendarit dhe agjendës. */
+@media (max-width: 760px) {
+  .workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .workspace > .entry-panels {
+    order: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    margin: 0 0 2px !important;
+    gap: 12px !important;
+  }
+  .workspace > .entry-panels > #addVisitCard,
+  .workspace > .entry-panels > #surgeryCard {
+    order: initial !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .workspace > .gvm-calendar-card {
+    order: 1 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .workspace > .agenda-card {
+    order: 2 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+}
+</style>
+
 </body>
 
 <style id="gvm-calendar-sidebar-layout">
