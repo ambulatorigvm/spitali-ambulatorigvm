@@ -4425,8 +4425,10 @@ async function saveSurgery(){
     if(needsMeniscus && !meniscus){showSurgeryMessage("Zgjidhni nëse ndërhyrja kryhet me suturim apo pa suturim menisku.",false);surgeryMeniscus.focus();return;}
     if(!start||!end||minutesOf(end)<=minutesOf(start)){showSurgeryMessage("Ora e përfundimit duhet të jetë pas orës së fillimit.",false);return;}
     if(!surgeryPrice.value.trim()||!Number.isFinite(price)||price<0){showSurgeryMessage("Vendosni çmimin në ALL.",false);surgeryPrice.focus();return;}
-    const date=parseDisplayDate(surgeryDate.value);
-    if(!date){showSurgeryMessage("Vendosni datën në formatin DD/MM/YYYY, p.sh. 18/11/2026.",false);surgeryDate.focus();return;}
+    const parsedSurgeryDate=parseDisplayDate(surgeryDate.value);
+    if(!parsedSurgeryDate){showSurgeryMessage("Vendosni datën në formatin DD/MM/YYYY, p.sh. 18/11/2026.",false);surgeryDate.focus();return;}
+    // Supabase DATE kërkon tekst ISO YYYY-MM-DD, jo objekt Date.
+    const date=parsedSurgeryDate instanceof Date ? formatDateISO(parsedSurgeryDate) : String(parsedSurgeryDate);
     saveSurgeryButton.disabled=true;saveSurgeryButton.textContent="Po ruhet...";
     try{
         const check=await checkSurgeryConflicts(date,start,end,editingSurgeryId);
