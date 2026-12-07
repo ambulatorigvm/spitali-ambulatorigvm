@@ -4010,7 +4010,7 @@ function syncDateSearchField(){
     }
 }
 
-function parseDisplayDate(value){
+function parseCalendarInputDate(value){
     const clean = String(value || "").trim().replace(/[-.\\s]/g, "/");
     const parts = clean.split("/").map(Number);
     if(parts.length !== 3 || parts.some(Number.isNaN)) return null;
@@ -4029,7 +4029,7 @@ function parseDisplayDate(value){
 
 function goToPickedDate(){
     const typed = dateSearchText ? dateSearchText.value : "";
-    const parsed = parseDisplayDate(typed);
+    const parsed = parseCalendarInputDate(typed);
 
     if(!parsed){
         if(dateSearchText){
@@ -4425,10 +4425,8 @@ async function saveSurgery(){
     if(needsMeniscus && !meniscus){showSurgeryMessage("Zgjidhni nëse ndërhyrja kryhet me suturim apo pa suturim menisku.",false);surgeryMeniscus.focus();return;}
     if(!start||!end||minutesOf(end)<=minutesOf(start)){showSurgeryMessage("Ora e përfundimit duhet të jetë pas orës së fillimit.",false);return;}
     if(!surgeryPrice.value.trim()||!Number.isFinite(price)||price<0){showSurgeryMessage("Vendosni çmimin në ALL.",false);surgeryPrice.focus();return;}
-    const parsedSurgeryDate=parseDisplayDate(surgeryDate.value);
-    if(!parsedSurgeryDate){showSurgeryMessage("Vendosni datën në formatin DD/MM/YYYY, p.sh. 18/11/2026.",false);surgeryDate.focus();return;}
-    // Supabase DATE kërkon tekst ISO YYYY-MM-DD, jo objekt Date.
-    const date=parsedSurgeryDate instanceof Date ? formatDateISO(parsedSurgeryDate) : String(parsedSurgeryDate);
+    const date=parseDisplayDate(surgeryDate.value);
+    if(!date){showSurgeryMessage("Vendosni datën në formatin DD/MM/YYYY, p.sh. 18/11/2026.",false);surgeryDate.focus();return;}
     saveSurgeryButton.disabled=true;saveSurgeryButton.textContent="Po ruhet...";
     try{
         const check=await checkSurgeryConflicts(date,start,end,editingSurgeryId);
@@ -5503,6 +5501,221 @@ body:before {
 }
 </style>
 
+<style id="gvm-final-readable-colors-and-mobile-layout">
+/* GVM: kontrast i lartë dhe tekst i lexueshëm */
+:root{
+  --gvm-text:#142b3d;
+  --gvm-muted:#42586a;
+  --gvm-navy:#082f50;
+  --gvm-border:#c5d3df;
+}
+body, .main, .content, .card, .agenda-card, .entry-panels,
+label, p, small, .card-title, .agenda-head h2,
+.gvm-calendar-heading h2, .stat-label, .stat-value,
+.surgery-help, .surgery-duration, .agenda-date,
+.patient-suggestions, .report-stat, .report-stat .label{
+  color:var(--gvm-text)!important;
+}
+label, .card-title, .agenda-head h2, .gvm-month-label,
+.visit-name, .visit-time, .patient-card-main{
+  color:var(--gvm-navy)!important;
+}
+input, select, textarea{
+  color:#142b3d!important;
+  background:#fff!important;
+  border-color:#9aafc1!important;
+}
+input::placeholder, textarea::placeholder{
+  color:#586d7d!important;opacity:1!important;
+}
+button{font-weight:800!important}
+.visit-item.status-scheduled,
+.appointment-row.status-scheduled,
+tr.status-scheduled{
+  color:#102b40!important;
+}
+.visit-item.status-arrived,
+.appointment-row.status-arrived,
+tr.status-arrived{
+  color:#173c25!important;
+}
+.visit-item.status-finished,
+.appointment-row.status-completed,
+tr.status-completed{
+  color:#493900!important;
+}
+.visit-item.status-cancelled,
+.appointment-row.status-cancelled,
+tr.status-cancelled{
+  color:#303d47!important;
+}
+.visit-item.status-arrived *,
+.appointment-row.status-arrived *,
+.visit-item.status-finished *,
+.appointment-row.status-completed *,
+.visit-item.status-cancelled *,
+.appointment-row.status-cancelled *{
+  text-shadow:none!important;
+}
+
+/* Rregullim i plotë për ekranet e telefonit: pa mbivendosje teksti/kartash */
+@media screen and (max-width:760px){
+  *, *::before, *::after{box-sizing:border-box!important}
+  html, body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+  .app-shell{display:block!important;width:100%!important;min-width:0!important}
+  .sidebar{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    padding:8px!important;overflow:visible!important;
+  }
+  .sidebar nav, .sidebar .nav-menu, .sidebar .nav-items{
+    display:flex!important;flex-wrap:wrap!important;gap:5px!important;
+    width:100%!important;min-width:0!important;
+  }
+  .nav-item{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:1 1 auto!important;width:auto!important;min-width:0!important;
+    max-width:100%!important;margin:0!important;padding:9px 10px!important;
+    white-space:normal!important;text-align:center!important;line-height:1.25!important;
+    font-size:12px!important;
+  }
+  .main{width:100%!important;max-width:100%!important;min-width:0!important;padding:9px!important}
+  .content{width:100%!important;max-width:100%!important;min-width:0!important}
+  .topbar{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+    gap:10px!important;padding:11px!important;overflow:visible!important;
+  }
+  .hospital-logo,.logo-names{
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+    min-width:0!important;max-width:100%!important;gap:8px!important;
+  }
+  .hospital-name{font-size:clamp(16px,4.5vw,20px)!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+  .top-date{font-size:12px!important;line-height:1.35!important;white-space:normal!important}
+  .page-heading{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:flex-start!important}
+  .page-heading h1{font-size:21px!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .stat{min-width:0!important;padding:10px!important;gap:8px!important}
+  .stat-label,.stat-value{overflow-wrap:anywhere!important}
+  .workspace{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;gap:10px!important;
+  }
+  .workspace > *, .entry-panels, .entry-panels > *,
+  .card, .agenda-card, .surgery-card, .gvm-calendar-card{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin-left:0!important;margin-right:0!important;
+  }
+  .entry-panels{display:flex!important;flex-direction:column!important;gap:10px!important}
+  .entry-panels > #addVisitCard, .entry-panels > #surgeryCard{
+    display:block!important;position:relative!important;inset:auto!important;
+    float:none!important;transform:none!important;min-width:0!important;
+    width:100%!important;margin:0 0 10px!important;
+  }
+  .card{padding:14px!important;overflow:visible!important}
+  .card-title{
+    display:flex!important;align-items:flex-start!important;gap:8px!important;
+    font-size:16px!important;line-height:1.3!important;white-space:normal!important;
+    overflow-wrap:anywhere!important;margin-bottom:13px!important;
+  }
+  label{font-size:13px!important;line-height:1.35!important;white-space:normal!important}
+  input, select, textarea{
+    display:block!important;width:100%!important;max-width:100%!important;
+    min-width:0!important;height:44px!important;font-size:16px!important;
+    margin-bottom:12px!important;
+  }
+  .surgery-grid{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:8px!important;width:100%!important;min-width:0!important;
+  }
+  .surgery-grid > div, .surgery-grid .full{grid-column:1!important;min-width:0!important;width:100%!important}
+  .surgery-actions{display:flex!important;flex-direction:column!important;gap:8px!important}
+  .surgery-actions button{width:100%!important;max-width:100%!important;min-width:0!important}
+  .agenda-head{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:flex-start!important}
+  .agenda-head h2{font-size:17px!important;line-height:1.3!important;white-space:normal!important}
+  .agenda-date{font-size:12px!important;white-space:normal!important}
+  .agenda-search{width:100%!important;min-width:0!important;gap:5px!important}
+  .agenda-search input{min-width:0!important;width:100%!important;font-size:15px!important}
+  .status-filters{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:6px!important;width:100%!important;
+  }
+  .status-filters button, .status-filter-btn{
+    width:100%!important;min-width:0!important;height:auto!important;
+    min-height:38px!important;padding:8px 6px!important;font-size:12px!important;
+    line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  }
+  #visits{width:100%!important;min-width:0!important}
+  .agenda-slot{
+    display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;
+    gap:6px!important;width:100%!important;min-width:0!important;
+  }
+  .slot-time{width:100%!important;min-width:0!important;font-size:11px!important}
+  .slot-body{display:block!important;width:100%!important;min-width:0!important;padding:7px!important}
+  .slot-visit, .visit-item, .appointment-row, .visit-row{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+    padding:9px!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  }
+  .slot-visit > *, .visit-item > *, .appointment-row > *, .visit-row > *{
+    min-width:0!important;max-width:100%!important;width:100%!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;
+  }
+  .visit-name,.visit-time,.visit-line,.visit-type,.payment-paid,.payment-free{
+    white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important;
+  }
+  .visit-line{display:block!important;font-size:12px!important}
+  .statusLine, .visit-status-controls, .status-controls{
+    display:flex!important;flex-wrap:wrap!important;gap:6px!important;
+    width:100%!important;min-width:0!important;
+  }
+  .statusLine button, .visit-status-controls button, .status-controls button,
+  .delete-button{
+    flex:1 1 calc(50% - 6px)!important;width:auto!important;min-width:0!important;
+    height:auto!important;min-height:36px!important;padding:8px 6px!important;
+    white-space:normal!important;line-height:1.2!important;font-size:11px!important;
+  }
+  .gvm-calendar-card{overflow:hidden!important}
+  .gvm-strip-brand{min-width:0!important}
+  .gvm-strip-brand-copy strong{font-size:15px!important}
+  .gvm-strip-brand-copy small{font-size:8px!important}
+  .gvm-calendar-card.calendar-expanded .gvm-month-grid{
+    grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important;
+  }
+  .gvm-calendar-card.calendar-expanded .gvm-day{
+    width:100%!important;min-width:0!important;height:34px!important;
+    font-size:11px!important;
+  }
+  .report-filters{grid-template-columns:minmax(0,1fr)!important}
+  .report-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .report-card, .report-table-wrap, .table-wrap{max-width:100%!important;min-width:0!important;overflow-x:auto!important}
+  table{max-width:100%!important}
+  th,td{overflow-wrap:anywhere!important;word-break:normal!important}
+  .edit-modal{padding:10px!important}
+  .edit-box{width:100%!important;max-width:100%!important;min-width:0!important;padding:14px!important}
+  .edit-actions{display:flex!important;flex-direction:column!important;gap:8px!important}
+  .edit-actions button{width:100%!important}
+}
+@media screen and (max-width:420px){
+  .main{padding:7px!important}
+  .card{padding:11px!important}
+  .stats{gap:6px!important}
+  .stat{padding:8px!important}
+  .gvm-strip-brand{display:none!important}
+  .workspace > .gvm-calendar-card:not(.calendar-expanded){
+    display:flex!important;gap:5px!important;padding:6px!important;
+  }
+  .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-nav{
+    grid-template-columns:30px minmax(0,1fr) 30px!important;gap:3px!important;
+  }
+  .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-arrow{
+    width:30px!important;min-width:30px!important;height:34px!important;
+  }
+  .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-month-label{
+    font-size:11px!important;white-space:normal!important;
+  }
+  .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-calendar-tools{padding-left:3px!important}
+}
+</style>
 </body>
 
 <style id="gvm-calendar-sidebar-layout">
