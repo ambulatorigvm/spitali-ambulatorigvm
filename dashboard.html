@@ -2092,11 +2092,8 @@ body:before{
 
   <main class="main">
     <header class="topbar">
-      <div class="hospital-logo">
-        <div class="logo-mark">✚</div>
-        <div class="logo-names">
-          <div class="hospital-name">SPITALI GVM</div>
-        </div>
+      <div class="hospital-logo gvm-logo-with-image">
+        <img class="gvm-hospital-logo-image" src="gvm.webp" alt="SPITALI GVM – GVM" />
       </div>
       <div class="doctor-profile-panel doctor-profile-header">
         <div class="doctor-avatar" aria-hidden="true">●</div>
@@ -5716,6 +5713,23 @@ tr.status-cancelled{
   .workspace > .gvm-calendar-card:not(.calendar-expanded) .gvm-calendar-tools{padding-left:3px!important}
 }
 </style>
+
+<style id="gvm-hospital-logo-image-style">
+/* Logo zyrtar i Spitalit GVM */
+.topbar .hospital-logo.gvm-logo-with-image{
+  display:flex!important;align-items:center!important;flex:0 1 auto!important;
+  min-width:0!important;gap:0!important;padding:0!important;background:transparent!important;
+}
+.gvm-hospital-logo-image{
+  display:block;width:142px;height:auto;max-height:84px;object-fit:contain;flex:0 0 auto;
+}
+@media(max-width:760px){
+  .topbar .hospital-logo.gvm-logo-with-image{width:auto!important;max-width:100%!important;justify-content:flex-start!important;}
+  .gvm-hospital-logo-image{width:118px;max-height:70px;}
+  .topbar{gap:10px!important;}
+}
+</style>
+
 </body>
 
 <style id="gvm-calendar-sidebar-layout">
