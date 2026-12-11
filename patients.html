@@ -60,9 +60,12 @@ body.sheet-page{background:linear-gradient(180deg,#eef7fc 0,#f8fbfd 38%,#f5f8fb 
 .sheet-toolbar{margin:20px 28px 14px;background:rgba(255,255,255,.94);border:1px solid #d9e7ef;border-radius:16px;padding:14px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 28px rgba(25,70,100,.08);position:sticky;top:76px;z-index:19}
 .search-wrap{position:relative;flex:1;min-width:280px}.search-icon{position:absolute;left:13px;top:8px;font-size:20px;color:#7b94a3;z-index:1}.sheet-search{width:100%;border:1px solid #d3e1e9;background:#f9fcfe;border-radius:11px;padding:11px 14px 11px 38px;font-size:14px;outline:none;color:#183244}.sheet-search:focus{border-color:#45a5d4;box-shadow:0 0 0 3px rgba(69,165,212,.12);background:#fff}
 .sheet-actions{display:flex;align-items:center;gap:12px}.sheet-count{font-size:13px;font-weight:700;color:#5d7787;white-space:nowrap}.sheet-add{background:linear-gradient(135deg,#1489c8,#0e6fae);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer;box-shadow:0 5px 14px rgba(14,111,174,.18);transition:.15s}.sheet-add:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(14,111,174,.25)}
-.sheet-wrap{padding:0 28px 32px}.sheet-grid{background:#fff;border:1px solid #d7e5ed;border-radius:15px;overflow:hidden;max-height:calc(100vh - 185px);box-shadow:0 10px 32px rgba(25,70,100,.09)}
-.sheet-table{width:100%;table-layout:fixed;border-spacing:0}.sheet-table th{position:sticky;top:0;background:#f3f8fb;border-right:1px solid #dce8ef;border-bottom:1px solid #cfdfe8;height:42px;padding:0 10px;text-align:left;font-size:11px;font-weight:800;color:#547082;z-index:5;text-transform:uppercase;letter-spacing:.04em}.sheet-table th.row-head{width:4%;text-align:center}.sheet-table th:nth-child(2){width:12%}.sheet-table th:nth-child(3){width:11%}.sheet-table th:nth-child(4){width:13%}.sheet-table th:nth-child(5){width:12%}.sheet-table th:nth-child(6){width:14%}.sheet-table th:nth-child(7){width:22%}.sheet-table th:nth-child(8){width:12%}
+.sheet-wrap{padding:0 28px 32px}.sheet-grid{background:#fff;border:1px solid #d7e5ed;border-radius:15px;overflow-y:auto;overflow-x:hidden;max-height:calc(100vh - 185px);box-shadow:0 10px 32px rgba(25,70,100,.09)}
+.sheet-table{width:100%;table-layout:fixed;border-spacing:0;min-width:0}.sheet-table th{position:sticky;top:0;background:#f3f8fb;border-right:1px solid #dce8ef;border-bottom:1px solid #cfdfe8;height:42px;padding:0 10px;text-align:left;font-size:11px;font-weight:800;color:#547082;z-index:5;text-transform:uppercase;letter-spacing:.04em}.sheet-table th.row-head{width:6%;text-align:center}.sheet-table th:nth-child(2){width:11%}.sheet-table th:nth-child(3){width:10%}.sheet-table th:nth-child(4){width:12%}.sheet-table th:nth-child(5){width:12%}.sheet-table th:nth-child(6){width:14%}.sheet-table th:nth-child(7){width:23%}.sheet-table th:nth-child(8){width:12%}
 .sheet-table td{border-right:1px solid #e3ebf0;border-bottom:1px solid #e3ebf0;height:37px;padding:0;background:#fff}.sheet-table td.row-number{background:#f8fbfd;color:#8aa0ad;text-align:center;font-size:11px;font-weight:700;user-select:none}.sheet-table td input{width:100%;height:37px;border:0;border-radius:0;padding:7px 8px;font:12.5px Inter,Segoe UI,Arial,sans-serif;color:#213d4d;background:transparent;outline:none;min-width:0}.sheet-table th,.sheet-table td{overflow:hidden}.sheet-table th{white-space:nowrap}.sheet-table td input{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sheet-table td input:focus{box-shadow:inset 0 0 0 2px #39a0d0;background:#fbfeff;position:relative;z-index:2}.sheet-table td input.locked{background:#f3f7f9!important;color:#355365!important;font-weight:700;cursor:not-allowed!important}.sheet-table tr:hover td{background:#f8fcfe}.sheet-table tr:hover td input{background:#f8fcfe}.sheet-table tr:hover td input.locked{background:#f0f5f7!important}
+
+.sheet-export{background:#fff;color:#2d617d;border:1px solid #cfe0ea;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}.sheet-export:hover{background:#f2f8fb;border-color:#9fc6dc}.delete-btn{border:0;background:transparent;color:#b42318;font-size:16px;cursor:pointer;width:100%;height:37px;border-radius:6px}.delete-btn:hover{background:#fff1f0}.sheet-table th.row-head{white-space:nowrap}
+@media print{body.sheet-page{background:#fff!important}.sheet-top,.sheet-toolbar{display:none!important}.sheet-wrap{padding:0!important}.sheet-grid{max-height:none!important;overflow:visible!important;border:0!important;box-shadow:none!important}.sheet-table{width:100%!important;table-layout:auto!important;font-size:9px!important}.sheet-table th,.sheet-table td{overflow:visible!important}.sheet-table td input{border:0!important;padding:3px!important;font-size:9px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}.delete-btn{display:none!important}}
 @media(max-width:900px){.sheet-toolbar{margin:12px}.sheet-wrap{padding:0 12px 24px}.sheet-actions{width:100%;justify-content:space-between}.sheet-toolbar{flex-wrap:wrap}.search-wrap{width:100%;flex-basis:100%}.sheet-save{display:none}.sheet-top{padding:0 14px}.sheet-name{font-size:15px}}
 </style></head>
 <body class="sheet-page">
@@ -79,6 +82,8 @@ body.sheet-page{background:linear-gradient(180deg,#eef7fc 0,#f8fbfd 38%,#f5f8fb 
   <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" class="sheet-search" placeholder="Kërko sipas emrit, mbiemrit, kartelës, telefonit..." autocomplete="off"></div>
   <div class="sheet-actions">
     <div class="sheet-count" id="count">9,811 pacientë</div>
+    <button class="sheet-export" id="excelBtn">⬇ Excel</button>
+    <button class="sheet-export" id="pdfBtn">⬇ PDF</button>
     <button class="sheet-add" id="addBtn">＋ Shto pacient</button>
   </div>
 </div>
@@ -88,7 +93,7 @@ body.sheet-page{background:linear-gradient(180deg,#eef7fc 0,#f8fbfd 38%,#f5f8fb 
     <table class="sheet-table">
       <thead>
         <tr>
-          <th class="row-head">#</th>
+          <th class="row-head"># / Fshi</th>
           <th>Emër</th>
           <th>Atësi</th>
           <th>Mbiemër</th>
@@ -181,7 +186,14 @@ function render(){
     if(q && !visible.includes(q)) return;
     shown++;
     const tr=document.createElement("tr");
-    const num=document.createElement("td"); num.className="row-number"; num.textContent=String(i+1); tr.appendChild(num);
+    const num=document.createElement("td"); num.className="row-number";
+    num.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;gap:2px"><span>${i+1}</span><button class="delete-btn" type="button" title="Fshi pacientin" aria-label="Fshi pacientin">🗑</button></div>`;
+    num.querySelector("button").addEventListener("click",()=>{
+      const name=[rows[i][0],rows[i][2]].filter(Boolean).join(" ");
+      if(!confirm(`A je e sigurt që dëshiron të fshish ${name ? name : "këtë pacient"}?`)) return;
+      rows.splice(i,1); save(); render();
+    });
+    tr.appendChild(num);
     for(let j=0;j<7;j++){
       const td=document.createElement("td");
       const input=document.createElement("input");
@@ -198,6 +210,18 @@ function render(){
   });
   document.getElementById("count").textContent=q ? `${shown.toLocaleString("sq-AL")} rezultate nga ${rows.length.toLocaleString("sq-AL")} pacientë` : `${rows.length.toLocaleString("sq-AL")} pacientë`;
 }
+
+function exportExcel(){
+  const headers=["Emër","Atësi","Mbiemër","Nr. i kartelës","Nr. telefoni","Adresa","Nr. ID"];
+  const esc=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const rowsHtml=rows.map(r=>`<tr>${r.slice(0,7).map(v=>`<td>${String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</td>`).join("")}</tr>`).join("");
+  const html=`<html><head><meta charset="UTF-8"></head><body><table><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr>${rowsHtml}</table></body></html>`;
+  const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`GVM_Regjistri_Pacienteve_${new Date().toISOString().slice(0,10)}.xls`; a.click(); URL.revokeObjectURL(a.href);
+}
+function exportPDF(){ window.print(); }
+document.getElementById("excelBtn").addEventListener("click",exportExcel);
+document.getElementById("pdfBtn").addEventListener("click",exportPDF);
 
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("addBtn").addEventListener("click",()=>{
