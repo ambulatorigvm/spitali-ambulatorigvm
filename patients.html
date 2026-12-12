@@ -15,6 +15,7 @@
 .panel{background:rgba(255,255,255,.96);border:1px solid rgba(207,225,233,.98);border-radius:14px;box-shadow:0 7px 20px rgba(7,63,99,.075);overflow:hidden}.toolbar{padding:16px;display:flex;gap:11px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e5eef2}.search{flex:1;min-width:260px;height:44px;padding:0 14px;border:1px solid #c9dbe4;border-radius:9px;font-size:14px;background:#fff;color:var(--ink);outline:none}.search:focus,.login input:focus,td input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(19,166,199,.12)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border:1px solid #cbdde5;border-radius:9px;background:#fff;cursor:pointer;font-weight:750;font-size:13px;color:#24566f;text-decoration:none;white-space:nowrap}.btn:hover{background:#f2f8fa}.primary{background:linear-gradient(135deg,#0b8aaa,#08738f);color:#fff;border-color:#087c9c;box-shadow:0 3px 9px rgba(8,115,143,.18)}.primary:hover{filter:brightness(.97);background:linear-gradient(135deg,#0b8aaa,#08738f)}.status{color:var(--muted);font-size:12px;font-weight:650}.count{margin-left:auto;padding:8px 11px;background:#eaf6fa;color:#08769a;border:1px solid #d1eaf2;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap}
 .tablebox{overflow:auto;max-height:calc(100vh - 290px);min-height:300px}table{border-collapse:separate;border-spacing:0;width:100%;min-width:1080px}th{position:sticky;top:0;z-index:2;text-align:left;padding:13px 11px;background:#eaf4f8;color:#28566d;border-bottom:1px solid #d5e4eb;font-size:11px;text-transform:uppercase;letter-spacing:.45px;white-space:nowrap}td{border-bottom:1px solid #edf2f5;padding:0;background:#fff}tbody tr:hover td{background:#f8fcfd}td input{width:100%;min-width:110px;height:42px;border:1px solid transparent;border-radius:5px;padding:9px 10px;background:transparent;font:inherit;font-size:13px;color:var(--ink);outline:none}td input:focus{background:#f2faff;box-shadow:inset 0 0 0 1px #8bc5e8}.num{font-weight:800;color:#245a75;white-space:nowrap;padding:10px;font-size:12px}.del{border:0;background:transparent;cursor:pointer;padding:7px;border-radius:7px}.del:hover{background:#fff0f0}.pager{display:flex;align-items:center;justify-content:center;gap:12px;padding:13px;background:#fbfdfe;border-top:1px solid #e5eef2}.pager button{min-height:36px}.pager button:disabled{opacity:.4;cursor:not-allowed}.foot{padding:11px 16px;color:#78909e;font-size:11px;background:#fbfdfe;border-top:1px solid #edf2f5}
 .loginwrap{min-height:calc(100vh - 130px);display:grid;place-items:center;padding:20px}.login{background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:17px;padding:30px;width:min(430px,100%);box-shadow:0 14px 38px rgba(7,63,99,.12)}.login h2{margin:0 0 8px;color:var(--navy);font-size:22px}.login p{color:var(--muted);line-height:1.55;font-size:13px;margin:0 0 18px}.login input{display:block;width:100%;height:45px;padding:0 13px;margin:10px 0;border:1px solid #c9dbe4;border-radius:9px;font-size:14px;outline:none}.login .btn{width:100%;margin-top:8px}.hidden{display:none!important}
+tr.draft-row td{background:#f2faff}tr.draft-row td:first-child{min-width:150px}
 @media(max-width:1050px){.sidebar{width:195px;flex-basis:195px}.main{padding:16px}.tablebox{max-height:calc(100vh - 275px)}}
 @media(max-width:760px){.app-shell{display:block}.sidebar{width:100%;display:flex;flex-direction:row;flex-wrap:wrap;gap:3px;padding:9px 10px;border-right:0;border-bottom:1px solid #cddfe7}.brand-mini,.sidebar-footer{display:none}.nav-item{flex:1 1 auto;justify-content:center;gap:6px;margin:1px;padding:9px 7px;font-size:11px}.nav-icon{width:auto;font-size:15px}.main{padding:10px 11px 26px}.topbar{padding:12px;align-items:flex-start}.logo-names{gap:8px;flex-wrap:wrap}.hospital-name,.ambulatory-name{font-size:16px}.logo-divider{display:none}.top-actions{gap:6px}.user-label{max-width:120px;overflow-wrap:anywhere}.page-heading{align-items:flex-start;flex-direction:column}.page-heading h1{font-size:24px}.back{width:100%}.toolbar{padding:12px}.search{min-width:100%;width:100%}.toolbar .btn{flex:1}.count{margin-left:0;width:100%;text-align:center}.tablebox{max-height:calc(100vh - 340px);min-height:250px}.loginwrap{min-height:65vh}}
 @media(max-width:430px){.topbar{display:block}.top-actions{justify-content:flex-start;margin-top:10px}.nav-item{font-size:10px;padding:8px 4px}.nav-icon{display:none}.login{padding:23px}}
@@ -41,7 +42,7 @@
       <div class="page-heading"><div><h1>Regjistri i pacientëve</h1><p>Menaxhimi i kartelave dhe të dhënave të pacientëve të Ambulatorit GVM.</p></div></div>
       <section class="panel">
         <div class="toolbar"><input id="search" class="search" placeholder="⌕  Kërko emër, mbiemër, kartelë, telefon, adresë ose ID..."><button id="excelBtn" class="btn" type="button">⇩ Eksporto CSV</button><button id="addBtn" class="btn primary" type="button">＋ Shto pacient</button><span id="count" class="count">Duke ngarkuar...</span></div>
-        <div class="tablebox"><table><thead><tr><th># / Fshi</th><th>Emër</th><th>Atësi</th><th>Mbiemër</th><th>Nr. i kartelës</th><th>Nr. telefoni</th><th>Adresa</th><th>Nr. ID</th></tr></thead><tbody id="body"><tr><td colspan="8" class="status" style="padding:24px;text-align:center">Po ngarkohet regjistri...</td></tr></tbody></table></div>
+        <div class="tablebox"><table><thead><tr><th># / Veprim</th><th>Emër</th><th>Atësi</th><th>Mbiemër</th><th>Nr. i kartelës</th><th>Nr. telefoni</th><th>Adresa</th><th>Nr. ID</th></tr></thead><tbody id="body"><tr><td colspan="8" class="status" style="padding:24px;text-align:center">Po ngarkohet regjistri...</td></tr></tbody></table></div>
         <div class="pager"><button id="prevPage" class="btn" type="button">← Më parë</button><span id="pageInfo" class="status">Faqja 1</span><button id="nextPage" class="btn" type="button">Më tej →</button></div>
         <div id="status" class="foot">Regjistër i përbashkët — ndryshimet ruhen në server.</div>
       </section>
@@ -52,42 +53,253 @@
 const SUPABASE_URL='https://ubpteaqdkxcriqyaxrux.supabase.co';
 const SUPABASE_KEY='sb_publishable_dirq3uo9Qy1ez37JkEnciA_sSmYleDZ';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id);let rows=[];let channel=null;let refreshPending=false;let currentPage=0;const PAGE_SIZE=100;const timers=new Map();
+const $=id=>document.getElementById(id);
+let rows=[];let channel=null;let refreshPending=false;let currentPage=0;const PAGE_SIZE=100;const timers=new Map();
+
 function status(t){$('status').textContent=t}
-function isEditingRegistry(){const active=document.activeElement;return !!(active && $('body').contains(active));}
-function refreshAfterEdit(){if(!refreshPending||isEditingRegistry())return;refreshPending=false;fetchAll().catch(e=>status('Gabim gjatë rifreskimit: '+e.message));}
-document.addEventListener('focusout',e=>{if(e.target && $('body').contains(e.target)){setTimeout(refreshAfterEdit,0);}});
-function sortRows(){rows.sort((a,b)=>{const na=parseInt(a.card_number,10)||0,nb=parseInt(b.card_number,10)||0;return nb-na})}
+function isEditingRegistry(){
+  const active=document.activeElement;
+  return !!(active && $('body').contains(active));
+}
+function refreshAfterEdit(){
+  if(!refreshPending||isEditingRegistry())return;
+  refreshPending=false;
+  fetchAll().catch(e=>status('Gabim gjatë rifreskimit: '+e.message));
+}
+document.addEventListener('focusout',e=>{
+  if(e.target && $('body').contains(e.target))setTimeout(refreshAfterEdit,0);
+});
+
+function sortRows(){
+  rows.sort((a,b)=>{
+    if(a._isDraft && !b._isDraft)return -1;
+    if(!a._isDraft && b._isDraft)return 1;
+    const na=parseInt(a.card_number,10)||0;
+    const nb=parseInt(b.card_number,10)||0;
+    return nb-na;
+  });
+}
+
 async function fetchAll(){
-  // Ngarko blloqet paralelisht: shmang 10 kerkesa te njepasnjeshme.
   const select='id,first_name,father_name,last_name,card_number,phone,address,national_id,source';
   let all=[];let from=0;let keepGoing=true;
   while(keepGoing){
     const ranges=Array.from({length:10},(_,i)=>from+i*1000);
-    const results=await Promise.all(ranges.map(start=>db.from('gvm_patient_registry').select(select).order('created_at',{ascending:false}).range(start,start+999)));
-    for(let i=0;i<results.length;i++){const {data,error}=results[i];if(error)throw error;all=all.concat(data||[]);if(!data||data.length<1000){keepGoing=false;break;}}
+    const results=await Promise.all(ranges.map(start=>
+      db.from('gvm_patient_registry').select(select)
+        .order('created_at',{ascending:false}).range(start,start+999)
+    ));
+    for(let i=0;i<results.length;i++){
+      const {data,error}=results[i];
+      if(error)throw error;
+      all=all.concat(data||[]);
+      if(!data||data.length<1000){keepGoing=false;break;}
+    }
     from+=10000;
   }
-  rows=all;sortRows();currentPage=0;render();
+  const drafts=rows.filter(r=>r._isDraft);
+  rows=all.concat(drafts);
+  sortRows();currentPage=0;render();
 }
-function getFilteredRows(){const q=$('search').value.trim().toLocaleLowerCase();if(!q)return rows;return rows.filter(r=>[r.first_name,r.father_name,r.last_name,r.card_number,r.phone,r.address,r.national_id].join(' ').toLocaleLowerCase().includes(q));}
+
+function getFilteredRows(){
+  const q=$('search').value.trim().toLocaleLowerCase();
+  if(!q)return rows;
+  return rows.filter(r=>
+    [r.first_name,r.father_name,r.last_name,r.card_number,r.phone,r.address,r.national_id]
+      .join(' ').toLocaleLowerCase().includes(q)
+  );
+}
+
 function render(){
-  const filtered=getFilteredRows();const body=$('body');body.innerHTML='';
-  const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));currentPage=Math.min(currentPage,pages-1);
-  const start=currentPage*PAGE_SIZE;const visible=filtered.slice(start,start+PAGE_SIZE);
-  visible.forEach((r,index)=>{const tr=document.createElement('tr');const action=document.createElement('td');action.innerHTML=`<div style="display:flex;align-items:center;gap:3px"><span class="num">${start+index+1}</span><button class="del" title="Fshi pacientin">🗑</button></div>`;action.querySelector('button').onclick=()=>deleteRow(r);tr.appendChild(action);const keys=['first_name','father_name','last_name','card_number','phone','address','national_id'];keys.forEach(k=>{const td=document.createElement('td'),inp=document.createElement('input');inp.value=r[k]??'';inp.spellcheck=false;if(k==='card_number'){inp.readOnly=true;inp.title='Numri i kartelës caktohet automatikisht';}else{inp.addEventListener('input',()=>{r[k]=inp.value;scheduleSave(r)});}td.appendChild(inp);tr.appendChild(td)});body.appendChild(tr)});
+  const filtered=getFilteredRows();
+  const body=$('body');body.innerHTML='';
+  const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
+  currentPage=Math.min(currentPage,pages-1);
+  const start=currentPage*PAGE_SIZE;
+  const visible=filtered.slice(start,start+PAGE_SIZE);
+
+  visible.forEach((r,index)=>{
+    const tr=document.createElement('tr');
+    if(r._isDraft)tr.classList.add('draft-row');
+    tr.dataset.rowId=String(r.id);
+
+    const action=document.createElement('td');
+    if(r._isDraft){
+      action.innerHTML='<div style="display:flex;align-items:center;gap:5px;padding:5px"><button class="btn primary save-draft" type="button">Ruaj</button><button class="btn cancel-draft" type="button">Anulo</button></div>';
+      action.querySelector('.save-draft').onclick=()=>saveDraftPatient(r);
+      action.querySelector('.cancel-draft').onclick=()=>{
+        rows=rows.filter(x=>x.id!==r.id);render();
+        status('Regjistrimi i përkohshëm u anulua. Nuk u ruajt në server.');
+      };
+    }else{
+      action.innerHTML=`<div style="display:flex;align-items:center;gap:3px"><span class="num">${start+index+1}</span><button class="del" title="Fshi pacientin">🗑</button></div>`;
+      action.querySelector('button').onclick=()=>deleteRow(r);
+    }
+    tr.appendChild(action);
+
+    const keys=['first_name','father_name','last_name','card_number','phone','address','national_id'];
+    keys.forEach(k=>{
+      const td=document.createElement('td');
+      const inp=document.createElement('input');
+      inp.value=r[k]??'';inp.spellcheck=false;
+      if(k==='card_number'){
+        inp.readOnly=true;
+        inp.title='Numri i kartelës caktohet automatikisht nga serveri';
+      }else{
+        inp.addEventListener('input',()=>{
+          r[k]=inp.value;
+          if(!r._isDraft)scheduleSave(r);
+        });
+      }
+      td.appendChild(inp);tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+
   $('count').textContent=`${filtered.length.toLocaleString('sq-AL')} / ${rows.length.toLocaleString('sq-AL')} pacientë`;
   $('pageInfo').textContent=`Faqja ${currentPage+1} nga ${pages} · ${visible.length} pacientë të shfaqur`;
-  $('prevPage').disabled=currentPage===0;$('nextPage').disabled=currentPage>=pages-1;
+  $('prevPage').disabled=currentPage===0;
+  $('nextPage').disabled=currentPage>=pages-1;
 }
-function scheduleSave(r){if(timers.has(r.id))clearTimeout(timers.get(r.id));timers.set(r.id,setTimeout(async()=>{const payload={first_name:r.first_name,father_name:r.father_name,last_name:r.last_name,phone:r.phone,address:r.address,national_id:r.national_id};const {error}=await db.from('gvm_patient_registry').update(payload).eq('id',r.id);if(error){status('Gabim gjatë ruajtjes: '+error.message);return}status('✓ Ndryshimet u ruajtën dhe u shpërndanë te përdoruesit e tjerë.');timers.delete(r.id)},500))}
-async function deleteRow(r){if(!confirm(`Të fshihet pacienti ${[r.first_name,r.last_name].filter(Boolean).join(' ')}?`))return;const {error}=await db.from('gvm_patient_registry').delete().eq('id',r.id);if(error){status('Gabim gjatë fshirjes: '+error.message);return}rows=rows.filter(x=>x.id!==r.id);render();status('Pacienti u fshi.')}
-async function addPatient(){const {data,error}=await db.from('gvm_patient_registry').insert({first_name:'',father_name:'',last_name:'',source:'MANUAL'}).select().single();if(error){status('Nuk u shtua pacienti: '+error.message);return}rows.unshift(data);sortRows();currentPage=0;render();const first=$('body tr:first-child input');if(first)first.focus();status('✓ U krijua pacienti me numër kartele automatik. Plotëso të dhënat.')}
-function subscribe(){if(channel)db.removeChannel(channel);channel=db.channel('gvm-patient-registry-live').on('postgres_changes',{event:'*',schema:'public',table:'gvm_patient_registry'},()=>{if(isEditingRegistry()){refreshPending=true;return}fetchAll().catch(e=>status(e.message))}).subscribe()}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='Duke hyrë...';const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginError').textContent='Hyrja dështoi: '+error.message;return}showApp(data.user)});
-async function showApp(user){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('userLabel').textContent=user.email||'';try{await fetchAll();subscribe()}catch(e){status('Gabim gjatë leximit. Kontrollo SQL/RLS: '+e.message)}}
-$('logoutBtn').onclick=async()=>{await db.auth.signOut();if(channel)db.removeChannel(channel);$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('userLabel').textContent=''};
-$('addBtn').onclick=addPatient;$('search').addEventListener('input',()=>{currentPage=0;render()});$('prevPage').onclick=()=>{if(currentPage>0){currentPage--;render()}};$('nextPage').onclick=()=>{currentPage++;render()};
-$('excelBtn').onclick=()=>{const head=['Emër','Atësi','Mbiemër','Nr. i kartelës','Nr. telefoni','Adresa','Nr. ID'];const keys=['first_name','father_name','last_name','card_number','phone','address','national_id'];const csv=[head,...rows.map(r=>keys.map(k=>r[k]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='Spitali_GVM_Regjistri_Pacienteve.csv';a.click();URL.revokeObjectURL(a.href)};
-(async()=>{const {data}=await db.auth.getSession();if(data.session)showApp(data.session.user)})();
-</script></body></html>
+
+function scheduleSave(r){
+  if(timers.has(r.id))clearTimeout(timers.get(r.id));
+  timers.set(r.id,setTimeout(async()=>{
+    const payload={
+      first_name:r.first_name,father_name:r.father_name,last_name:r.last_name,
+      phone:r.phone,address:r.address,national_id:r.national_id
+    };
+    const {error}=await db.from('gvm_patient_registry').update(payload).eq('id',r.id);
+    if(error){status('Gabim gjatë ruajtjes: '+error.message);timers.delete(r.id);return}
+    status('✓ Ndryshimet u ruajtën dhe u shpërndanë te përdoruesit e tjerë.');
+    timers.delete(r.id);
+  },500));
+}
+
+async function deleteRow(r){
+  if(r._isDraft){
+    rows=rows.filter(x=>x.id!==r.id);render();
+    status('Regjistrimi i përkohshëm u anulua.');return;
+  }
+  if(!confirm(`Të fshihet pacienti ${[r.first_name,r.last_name].filter(Boolean).join(' ')}?`))return;
+  const {error}=await db.from('gvm_patient_registry').delete().eq('id',r.id);
+  if(error){status('Gabim gjatë fshirjes: '+error.message);return}
+  rows=rows.filter(x=>x.id!==r.id);render();status('Pacienti u fshi.');
+}
+
+/* Krijon vetëm një rresht lokal. Nuk dërgon INSERT në Supabase. */
+function addPatient(){
+  if(rows.some(r=>r._isDraft)){
+    status('Plotëso ose anulo fillimisht pacientin e ri që ke hapur.');
+    const pending=rows.find(r=>r._isDraft);
+    const tr=document.querySelector(`tr[data-row-id="${pending.id}"]`);
+    const first=tr?.querySelector('input');
+    if(first)first.focus();
+    return;
+  }
+  const draft={
+    id:'draft-'+Date.now()+'-'+Math.random().toString(36).slice(2),
+    first_name:'',father_name:'',last_name:'',card_number:'',
+    phone:'',address:'',national_id:'',source:'MANUAL',_isDraft:true
+  };
+  rows.push(draft);sortRows();currentPage=0;render();
+  const first=document.querySelector(`tr[data-row-id="${draft.id}"] input`);
+  if(first)first.focus();
+  status('Plotëso emrin e pacientit dhe shtyp Ruaj. Deri atëherë nuk krijohet kartelë në server.');
+}
+
+/* Ruajtja në server bëhet vetëm pas plotësimit të emrit dhe klikimit Ruaj. */
+async function saveDraftPatient(r){
+  if(r._saving)return;
+  if(!r.first_name||!r.first_name.trim()){
+    status('Duhet të vendosësh emrin e pacientit përpara ruajtjes.');
+    const first=document.querySelector(`tr[data-row-id="${r.id}"] input`);
+    if(first)first.focus();
+    return;
+  }
+  r._saving=true;
+  const tr=document.querySelector(`tr[data-row-id="${r.id}"]`);
+  tr?.querySelectorAll('input').forEach(input=>input.disabled=true);
+  const button=tr?.querySelector('.save-draft');
+  if(button){button.disabled=true;button.textContent='Po ruhet...';}
+
+  const payload={
+    first_name:r.first_name.trim(),
+    father_name:(r.father_name||'').trim(),
+    last_name:(r.last_name||'').trim(),
+    phone:(r.phone||'').trim(),
+    address:(r.address||'').trim(),
+    national_id:(r.national_id||'').trim(),
+    source:'MANUAL'
+  };
+
+  try{
+    const {data,error}=await db.from('gvm_patient_registry').insert(payload).select().single();
+    if(error)throw error;
+    Object.assign(r,data);
+    delete r._isDraft;delete r._saving;
+    sortRows();render();
+    status('✓ Pacienti u regjistrua me sukses. Numri i kartelës: '+(data.card_number??'kontrollo regjistrin'));
+  }catch(error){
+    delete r._saving;
+    const currentTr=document.querySelector(`tr[data-row-id="${r.id}"]`);
+    currentTr?.querySelectorAll('input').forEach(input=>input.disabled=false);
+    const saveButton=currentTr?.querySelector('.save-draft');
+    if(saveButton){saveButton.disabled=false;saveButton.textContent='Ruaj';}
+    status('Gabim gjatë regjistrimit: '+error.message);
+  }
+}
+
+function subscribe(){
+  if(channel)db.removeChannel(channel);
+  channel=db.channel('gvm-patient-registry-live')
+    .on('postgres_changes',{event:'*',schema:'public',table:'gvm_patient_registry'},()=>{
+      if(isEditingRegistry()){refreshPending=true;return}
+      fetchAll().catch(e=>status(e.message));
+    }).subscribe();
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginError').textContent='Duke hyrë...';
+  const {data,error}=await db.auth.signInWithPassword({
+    email:$('email').value.trim(),password:$('password').value
+  });
+  if(error){$('loginError').textContent='Hyrja dështoi: '+error.message;return}
+  showApp(data.user);
+});
+
+async function showApp(user){
+  $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');
+  $('logoutBtn').classList.remove('hidden');$('userLabel').textContent=user.email||'';
+  try{await fetchAll();subscribe()}
+  catch(e){status('Gabim gjatë leximit. Kontrollo SQL/RLS: '+e.message)}
+}
+
+$('logoutBtn').onclick=async()=>{
+  await db.auth.signOut();
+  if(channel)db.removeChannel(channel);
+  $('appView').classList.add('hidden');$('loginView').classList.remove('hidden');
+  $('logoutBtn').classList.add('hidden');$('userLabel').textContent='';
+};
+$('addBtn').onclick=addPatient;
+$('search').addEventListener('input',()=>{currentPage=0;render()});
+$('prevPage').onclick=()=>{if(currentPage>0){currentPage--;render()}};
+$('nextPage').onclick=()=>{currentPage++;render()};
+
+$('excelBtn').onclick=()=>{
+  const head=['Emër','Atësi','Mbiemër','Nr. i kartelës','Nr. telefoni','Adresa','Nr. ID'];
+  const keys=['first_name','father_name','last_name','card_number','phone','address','national_id'];
+  const csv=[head,...rows.filter(r=>!r._isDraft).map(r=>keys.map(k=>r[k]??''))]
+    .map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+  a.download='Spitali_GVM_Regjistri_Pacienteve.csv';a.click();URL.revokeObjectURL(a.href);
+};
+
+(async()=>{
+  const {data}=await db.auth.getSession();
+  if(data.session)showApp(data.session.user);
+})();
+</script></body>
+</html>
